@@ -47,6 +47,11 @@
 .recipe table { width: auto; border-collapse: separate; border-spacing: .25rem; }
 .recipe td { width: 2.6rem; height: 2.6rem; padding: .3rem; text-align: center; vertical-align: middle; border: 1px solid var(--line); border-radius: .35rem; background: var(--panel); }
 .recipe ul { margin-top: .2rem; }
+.recipe-diagram { width: min(100%, 22.5rem); margin-block: 1rem; }
+.recipe-diagram img { width: 100%; image-rendering: pixelated; }
+.wiki-article .recipe-materials { display: flex; flex-wrap: wrap; gap: .45rem; margin-block: 0 .55rem; padding: 0; list-style: none; }
+.wiki-article .recipe-materials li { display: inline-flex; align-items: baseline; gap: .5rem; margin: 0; padding: .27rem .65rem; border: 1px solid var(--line); border-radius: .4rem; background: var(--panel); }
+.recipe-count { color: var(--accent); font-family: ui-monospace, Consolas, monospace; font-weight: 700; white-space: nowrap; }
 
 .wiki-search { padding: 1rem; border: 1px solid var(--line); border-radius: .85rem; background: var(--panel); }
 .wiki-search label { display: block; margin-bottom: .45rem; font-weight: 680; }
