@@ -1,0 +1,23 @@
+{
+  "order": 80,
+  "cost": 600,
+  "potential": [
+    {
+      "type": "ideologies_enabled",
+      "hidden": true
+    }
+  ],
+  "conditions": [
+    {
+      "type": "villagers",
+      "min": 3
+    }
+  ],
+  "cooldown": 60,
+  "effects": [
+    {
+      "type": "sway",
+      "percent": 20
+    }
+  ]
+}

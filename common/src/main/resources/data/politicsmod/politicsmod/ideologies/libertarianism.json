@@ -1,0 +1,22 @@
+{
+  "order": 60,
+  "color": "F59E22",
+  "position": [
+    80,
+    0,
+    80,
+    0
+  ],
+  "modifiers": {
+    "tax_income": -10,
+    "embassy_income": 30,
+    "upkeep": -15
+  },
+  "likes": [
+    "free_trade"
+  ],
+  "dislikes": [
+    "martial_law",
+    "closed_borders"
+  ]
+}

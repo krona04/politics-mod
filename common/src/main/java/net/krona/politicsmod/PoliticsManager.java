@@ -62,6 +62,8 @@ public class PoliticsManager extends SavedData {
     private final Map<String, Set<ChunkPos>>                lostCores    = new HashMap<>();
     /** Economy cycles run in this world since 0.5. */
     private long                                            cycleCount   = 0;
+    /** Political views of players (0.5.2). */
+    private final Map<UUID, net.krona.politicsmod.ideology.PersonViews> views = new HashMap<>();
     /** Daily samples for the Ledger tab, oldest first; the layout is in net.krona.politicsmod.realm.Realm. */
     private final Map<String, List<int[]>>                  history      = new HashMap<>();
 
@@ -73,9 +75,10 @@ public class PoliticsManager extends SavedData {
      * 1 = up to 0.3 (not written), 2 = 0.4 (wallets, salaries, plots, protection flags),
      * 3 = 0.4 (news, loans, laws, elections), 4 = 0.5 (cores, cycle count, ledger history; land from
      * older worlds counts as core), 5 = 0.5.1 (statecraft, villager citizens and mayors, city modifiers; nothing to
-     * migrate, older countries simply have none).
+     * migrate, older countries simply have none), 6 = 0.5.2 (ideologies, parties, views; older countries start in the
+     * centre).
      */
-    public static final int FORMAT_VERSION = 5;
+    public static final int FORMAT_VERSION = 6;
 
     public PoliticsManager() {}
 
@@ -235,6 +238,14 @@ public class PoliticsManager extends SavedData {
         }
         tag.put("history", historyTag);
 
+        ListTag viewList = new ListTag();
+        for (Map.Entry<UUID, net.krona.politicsmod.ideology.PersonViews> e : views.entrySet()) {
+            CompoundTag t = e.getValue().save();
+            t.putUUID("player", e.getKey());
+            viewList.add(t);
+        }
+        tag.put("views", viewList);
+
         return tag;
     }
 
@@ -288,6 +299,12 @@ public class PoliticsManager extends SavedData {
         for (int i = 0; i < plotList.size(); i++) {
             Plot p = Plot.load(plotList.getCompound(i));
             m.plots.put(p.pos, p);
+        }
+
+        ListTag viewList = tag.getList("views", Tag.TAG_COMPOUND);
+        for (int i = 0; i < viewList.size(); i++) {
+            CompoundTag t = viewList.getCompound(i);
+            if (t.hasUUID("player")) m.views.put(t.getUUID("player"), net.krona.politicsmod.ideology.PersonViews.load(t));
         }
 
         ListTag guideList = tag.getList("guideGiven", Tag.TAG_COMPOUND);
@@ -484,6 +501,18 @@ public class PoliticsManager extends SavedData {
             setDirty();
             return new Wallet(PoliticsConfig.get().walletStartBalance);
         });
+    }
+
+    // ── POLITICAL VIEWS ──────────────────────────────────────────────────
+
+    /** The player's views, or null when they have not taken the test or chosen. */
+    public net.krona.politicsmod.ideology.PersonViews getViews(UUID player) {
+        return views.get(player);
+    }
+
+    public void setViews(UUID player, net.krona.politicsmod.ideology.PersonViews v) {
+        views.put(player, v);
+        setDirty();
     }
 
     // ── PROTECTION FLAGS ─────────────────────────────────────────────────
@@ -963,8 +992,9 @@ public class PoliticsManager extends SavedData {
         for (Country country : countries.values()) {
             for (String partner : country.embassyLinks.values()) {
                 if (countries.containsKey(partner) && !isAtWar(country.getName(), partner)) {
-                    country.balance += embassyIncome(country);
-                    net.krona.politicsmod.economy.DailyReport.income(country, "gui.politicsmod.economy.line_embassies", embassyIncome(country));
+                    int income = embassyIncome(country, countries.get(partner));
+                    country.balance += income;
+                    net.krona.politicsmod.economy.DailyReport.income(country, "gui.politicsmod.economy.line_embassies", income);
                 }
             }
         }
@@ -1018,6 +1048,9 @@ public class PoliticsManager extends SavedData {
         // ── Realm: stability, legitimacy, prestige, cores
         Realm.cycle(this);
 
+        // ── Ideologies: positions move before events look at them
+        net.krona.politicsmod.ideology.IdeologyService.cycle(this);
+
         // ── Statecraft: events, goals; then who lives in the cities for the next cycle
         net.krona.politicsmod.statecraft.StatecraftService.cycle(this);
         net.krona.politicsmod.villagers.VillagerCitizens.census(this, level);
@@ -1025,9 +1058,10 @@ public class PoliticsManager extends SavedData {
         setDirty();
     }
 
-    /** Income of one active embassy for a country: free trade and prestige raise it. */
-    public static int embassyIncome(Country country) {
-        return Realm.apply(PoliticsConfig.get().embassyIncomeBonus, Realm.percent(country, ModifierType.EMBASSY_INCOME));
+    /** Income of one active embassy: free trade, prestige and a partner of a close ideology raise it. */
+    public static int embassyIncome(Country country, Country partner) {
+        return Realm.apply(PoliticsConfig.get().embassyIncomeBonus, Realm.percent(country, ModifierType.EMBASSY_INCOME)
+                + net.krona.politicsmod.ideology.IdeologyService.embassyPercent(country, partner));
     }
 
     /** Upkeep of the country's land per cycle, after modifiers. */
@@ -1072,6 +1106,9 @@ public class PoliticsManager extends SavedData {
         newCountry.foundedCycle = cycleCount;
         newCountry.balance = old.cityBalances.getOrDefault(cityName, 0);
         newCountry.taxBlocks.addAll(transferTax);
+        // The new country starts with the politics it knows
+        newCountry.axes = net.krona.politicsmod.ideology.Views.copy(old.axes);
+        newCountry.ideology = old.ideology;
         countries.put(cityName, newCountry);
 
         // Transfer the chunks: the city's cores are the new country's homeland and the old one's lost cores

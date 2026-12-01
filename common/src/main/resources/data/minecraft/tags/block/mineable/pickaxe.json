@@ -6,6 +6,8 @@
     "politicsmod:tax_block",
     "politicsmod:embassy_block",
     "politicsmod:radar_block",
-    "politicsmod:vault_block"
+    "politicsmod:vault_block",
+    "politicsmod:printing_press",
+    "politicsmod:monument"
   ]
 }

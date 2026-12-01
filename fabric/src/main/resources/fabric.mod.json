@@ -22,6 +22,9 @@
     "client": [
       "net.krona.politicsmod.fabric.client.PoliticsmodFabricClient"
     ],
+    "modmenu": [
+      "net.krona.politicsmod.fabric.client.ModMenuIntegration"
+    ],
     "journeymap": [
       "net.krona.politicsmod.integration.journeymap.PoliticsJourneyMapPlugin"
     ]
@@ -41,6 +44,7 @@
   "suggests": {
     "bluemap": "*",
     "dynmap": "*",
-    "journeymap": "*"
+    "journeymap": "*",
+    "modmenu": "*"
   }
 }

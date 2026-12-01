@@ -1,0 +1,43 @@
+{
+  "mean_time": 130,
+  "conditions": [
+    {
+      "type": "ideologies_enabled",
+      "hidden": true
+    },
+    {
+      "type": "population",
+      "min": 4
+    }
+  ],
+  "options": [
+    {
+      "effects": [
+        {
+          "type": "shift_axis",
+          "axis": "diplomacy",
+          "amount": -15
+        },
+        {
+          "type": "modifier",
+          "modifier": "siege_defense",
+          "value": 20,
+          "cycles": 40
+        }
+      ]
+    },
+    {
+      "effects": [
+        {
+          "type": "shift_axis",
+          "axis": "diplomacy",
+          "amount": 10
+        },
+        {
+          "type": "stability",
+          "amount": -5
+        }
+      ]
+    }
+  ]
+}

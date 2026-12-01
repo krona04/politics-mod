@@ -34,6 +34,14 @@ public final class ModBlockEntities {
             BLOCK_ENTITIES.register("flagpole", () -> BlockEntityType.Builder
                     .of(net.krona.politicsmod.block.entity.FlagpoleEntity::new, ModBlocks.FLAGPOLE.get()).build(null));
 
+    public static final RegistrySupplier<BlockEntityType<net.krona.politicsmod.block.entity.MonumentEntity>> MONUMENT_BE =
+            BLOCK_ENTITIES.register("monument", () -> BlockEntityType.Builder
+                    .of(net.krona.politicsmod.block.entity.MonumentEntity::new, ModBlocks.MONUMENT.get()).build(null));
+
+    public static final RegistrySupplier<BlockEntityType<net.krona.politicsmod.block.entity.PrintingPressEntity>> PRINTING_PRESS_BE =
+            BLOCK_ENTITIES.register("printing_press", () -> BlockEntityType.Builder
+                    .of(net.krona.politicsmod.block.entity.PrintingPressEntity::new, ModBlocks.PRINTING_PRESS.get()).build(null));
+
     private ModBlockEntities() {
     }
 

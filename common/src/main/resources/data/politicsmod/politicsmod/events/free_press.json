@@ -1,0 +1,49 @@
+{
+  "mean_time": 130,
+  "conditions": [
+    {
+      "type": "ideologies_enabled",
+      "hidden": true
+    },
+    {
+      "type": "population",
+      "min": 3
+    }
+  ],
+  "options": [
+    {
+      "effects": [
+        {
+          "type": "shift_axis",
+          "axis": "state",
+          "amount": 15
+        },
+        {
+          "type": "legitimacy",
+          "amount": 3
+        },
+        {
+          "type": "stability",
+          "amount": -5
+        }
+      ]
+    },
+    {
+      "effects": [
+        {
+          "type": "shift_axis",
+          "axis": "state",
+          "amount": -15
+        },
+        {
+          "type": "legitimacy",
+          "amount": -5
+        },
+        {
+          "type": "stability",
+          "amount": 10
+        }
+      ]
+    }
+  ]
+}

@@ -50,7 +50,18 @@ public final class PoliticsmodClient {
                 BlockEntityRendererRegistry.register(type, context -> new FoundingStoneRenderer()));
         ModBlockEntities.FLAGPOLE_BE.listen(type ->
                 BlockEntityRendererRegistry.register(type, FlagpoleRenderer::new));
+        ModBlockEntities.PRINTING_PRESS_BE.listen(type ->
+                BlockEntityRendererRegistry.register(type, PrintingPressRenderer::new));
 
         RenderHooks.registerWorldRenderer();
+
+        // The monument's banner takes the colour of its country's ideology (0.5.2)
+        dev.architectury.registry.client.rendering.ColorHandlerRegistry.registerBlockColors((state, level, pos, tint) -> {
+            if (tint != 0 || level == null || pos == null) return 0xFFFFFFFF;
+            return level.getBlockEntity(pos) instanceof net.krona.politicsmod.block.entity.MonumentEntity m
+                    ? 0xFF000000 | m.color() : 0xFF000000 | net.krona.politicsmod.block.entity.MonumentEntity.NO_COLOR;
+        }, net.krona.politicsmod.registry.ModBlocks.MONUMENT);
+        dev.architectury.registry.client.rendering.ColorHandlerRegistry.registerItemColors(
+                (stack, tint) -> tint == 0 ? 0xFFC9A227 : 0xFFFFFFFF, net.krona.politicsmod.registry.ModItems.MONUMENT);
     }
 }

@@ -65,6 +65,23 @@ public final class ModBlocks {
             () -> new net.krona.politicsmod.block.FlagpoleBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.WOOD).strength(1.5f).sound(SoundType.WOOD).noOcclusion()));
 
+    // ── Political blocks (0.5.2) ──
+    public static final RegistrySupplier<Block> PARTY_HEADQUARTERS = BLOCKS.register("party_headquarters",
+            () -> new net.krona.politicsmod.block.PoliticalBlockTypes.PartyHeadquarters(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD).strength(2.5f).sound(SoundType.WOOD).noOcclusion()));
+
+    public static final RegistrySupplier<Block> PRINTING_PRESS = BLOCKS.register("printing_press",
+            () -> new net.krona.politicsmod.block.PoliticalBlockTypes.PrintingPress(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL).strength(3.0f).requiresCorrectToolForDrops().noOcclusion()));
+
+    public static final RegistrySupplier<Block> TRIBUNE = BLOCKS.register("tribune",
+            () -> new net.krona.politicsmod.block.PoliticalBlockTypes.Tribune(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD).strength(2.0f).sound(SoundType.WOOD).noOcclusion()));
+
+    public static final RegistrySupplier<Block> MONUMENT = BLOCKS.register("monument",
+            () -> new net.krona.politicsmod.block.PoliticalBlockTypes.Monument(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.QUARTZ).strength(4.0f).requiresCorrectToolForDrops().noOcclusion()));
+
     private ModBlocks() {
     }
 

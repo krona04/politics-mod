@@ -1,0 +1,18 @@
+{
+  "order": 100,
+  "color": "D8D2B0",
+  "position": [
+    -10,
+    0,
+    -70,
+    -90
+  ],
+  "modifiers": {
+    "unrest": -10,
+    "embassy_income": -20
+  },
+  "likes": [
+    "closed_borders"
+  ],
+  "flag": "faith"
+}

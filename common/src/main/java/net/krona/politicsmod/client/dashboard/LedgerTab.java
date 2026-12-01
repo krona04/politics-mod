@@ -19,10 +19,10 @@ import java.util.Locale;
  * Click a column to sort, click a country to compare it on the graph.
  */
 public class LedgerTab extends DashboardTab {
-    private static final int ROW = 11, NUM_COL = 40;
+    private static final int ROW = 11, NUM_COL = 36, IDEOLOGY_COL = 72;
 
     private enum Column {
-        COUNTRY, LAND, CITIZENS, DEVELOPMENT, STABILITY, PRESTIGE;
+        COUNTRY, LAND, CITIZENS, DEVELOPMENT, STABILITY, PRESTIGE, IDEOLOGY;
 
         String key() {
             return "gui.politicsmod.ledger.col." + name().toLowerCase(Locale.ROOT);
@@ -30,7 +30,7 @@ public class LedgerTab extends DashboardTab {
 
         int value(CountryDetailsPayload.LedgerRow r) {
             return switch (this) {
-                case COUNTRY -> 0;
+                case COUNTRY, IDEOLOGY -> 0;
                 case LAND -> r.chunks();
                 case CITIZENS -> r.citizens();
                 case DEVELOPMENT -> r.development();
@@ -95,20 +95,39 @@ public class LedgerTab extends DashboardTab {
 
     private List<CountryDetailsPayload.LedgerRow> sortedRows(CountryDetailsPayload d) {
         List<CountryDetailsPayload.LedgerRow> rows = new ArrayList<>(d.ledger());
+        if (sort == Column.IDEOLOGY && !d.ideology().enabled()) sort = Column.LAND;
         Comparator<CountryDetailsPayload.LedgerRow> cmp = sort == Column.COUNTRY
                 ? Comparator.comparing(CountryDetailsPayload.LedgerRow::country, String.CASE_INSENSITIVE_ORDER)
+                : sort == Column.IDEOLOGY ? Comparator.comparing(r -> ideologyName(d, r.country()).getString(),
+                        String.CASE_INSENSITIVE_ORDER)
                 : Comparator.comparingInt(sort::value);
         if (descending) cmp = cmp.reversed();
         rows.sort(cmp.thenComparing(CountryDetailsPayload.LedgerRow::country, String.CASE_INSENSITIVE_ORDER));
         return rows;
     }
 
+    /** The ideology column is there only when ideologies are on. */
+    private boolean ideologies() {
+        CountryDetailsPayload d = details();
+        return d != null && d.ideology().enabled();
+    }
+
     private int nameW() {
-        return w - NUM_COL * 5 - 6;
+        return w - NUM_COL * 5 - 6 - (ideologies() ? IDEOLOGY_COL : 0);
     }
 
     private int columnX(Column c) {
         return c == Column.COUNTRY ? x + 4 : x + nameW() + NUM_COL * (c.ordinal() - 1);
+    }
+
+    private int columnW(Column c) {
+        return c == Column.COUNTRY ? nameW() : c == Column.IDEOLOGY ? IDEOLOGY_COL : NUM_COL;
+    }
+
+    private static Component ideologyName(CountryDetailsPayload d, String country) {
+        net.krona.politicsmod.ideology.IdeologyView.Nation n = d.ideology().nation(country);
+        net.krona.politicsmod.ideology.IdeologyView.Entry e = n == null ? null : d.ideology().entry(n.ideology());
+        return e == null ? Component.literal("—") : Component.translatable(e.name()).withStyle(s -> s.withColor(e.color()));
     }
 
     @Override
@@ -128,6 +147,7 @@ public class LedgerTab extends DashboardTab {
         UiKit.card(g, x, y, w, tableH);
         // Header: click to sort; the sorted column is underlined, the direction is in its tooltip
         for (Column c : Column.values()) {
+            if (c == Column.IDEOLOGY && !ideologies()) continue;
             Component label = Component.translatable(c.key());
             int color = c == sort ? UiKit.ACCENT : UiKit.TEXT_DIM;
             int lx, lw;
@@ -135,6 +155,10 @@ public class LedgerTab extends DashboardTab {
                 lw = Math.min(font.width(label), nameW() - 8);
                 lx = columnX(c);
                 UiKit.text(g, font, label, lx, y + 3, nameW() - 8, color);
+            } else if (c == Column.IDEOLOGY) {
+                lw = Math.min(font.width(label), IDEOLOGY_COL - 8);
+                lx = columnX(c) + 4;
+                UiKit.text(g, font, label, lx, y + 3, IDEOLOGY_COL - 8, color);
             } else {
                 var fitted = UiKit.fit(font, label, NUM_COL - 4);
                 lw = font.width(fitted);
@@ -142,7 +166,7 @@ public class LedgerTab extends DashboardTab {
                 g.drawString(font, fitted, lx, y + 3, color, false);
             }
             if (c == sort) g.fill(lx, y + 12, lx + lw, y + 13, UiKit.ACCENT);
-            hover(c == Column.COUNTRY ? x : columnX(c), y, c == Column.COUNTRY ? nameW() : NUM_COL, ROW + 1,
+            hover(c == Column.COUNTRY ? x : columnX(c), y, columnW(c), ROW + 1,
                     List.of(Component.translatable(c.key()).withStyle(ChatFormatting.GOLD),
                             Component.translatable(c == sort && descending ? "gui.politicsmod.ledger.sorted_desc"
                                     : c == sort ? "gui.politicsmod.ledger.sorted_asc" : "gui.politicsmod.ledger.sort_hint")
@@ -168,8 +192,11 @@ public class LedgerTab extends DashboardTab {
             number(g, Column.DEVELOPMENT, ry, String.valueOf(r.development()), text);
             number(g, Column.STABILITY, ry, UiKit.signed(r.stability()), UiKit.stability(r.stability()));
             number(g, Column.PRESTIGE, ry, UiKit.signed(r.prestige()), r.prestige() < 0 ? UiKit.BAD : text);
+            if (ideologies()) UiKit.text(g, font, ideologyName(d, r.country()), columnX(Column.IDEOLOGY) + 4, ry + 1,
+                    IDEOLOGY_COL - 6, UiKit.TEXT);
             List<Component> tip = new ArrayList<>();
             tip.add(Component.literal(r.country()).withStyle(ChatFormatting.GOLD));
+            if (ideologies()) tip.add(ideologyName(d, r.country()));
             tip.add(Component.translatable("gui.politicsmod.ledger.row_cities", r.cities()).withStyle(ChatFormatting.GRAY));
             tip.add(Component.translatable("gui.politicsmod.ledger.row_legitimacy", r.legitimacy()).withStyle(ChatFormatting.GRAY));
             if (!own) tip.add(Component.translatable("gui.politicsmod.ledger.row_compare").withStyle(ChatFormatting.DARK_GRAY));
@@ -298,13 +325,14 @@ public class LedgerTab extends DashboardTab {
         if (d == null || button != 0 || !UiKit.inside(mx, my, x, y, w, tableH)) return false;
         if (my < y + ROW + 2) {
             for (Column c : Column.values()) {
+                if (c == Column.IDEOLOGY && !ideologies()) continue;
                 int cx = columnX(c);
-                int cw = c == Column.COUNTRY ? nameW() : NUM_COL;
+                int cw = columnW(c);
                 if (mx >= cx && mx < cx + cw) {
                     if (sort == c) descending = !descending;
                     else {
                         sort = c;
-                        descending = c != Column.COUNTRY;
+                        descending = c != Column.COUNTRY && c != Column.IDEOLOGY;
                     }
                     return true;
                 }

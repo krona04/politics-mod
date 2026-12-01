@@ -33,7 +33,7 @@ public class MapTab extends DashboardTab {
 
     /** What the colours show. Realm modes need the realm layer, Settlements needs MineColonies or Millénaire. */
     private enum Mode {
-        RELATIONS, POLITICAL, INCOME, STABILITY, UNREST, CORES, SETTLEMENTS;
+        RELATIONS, POLITICAL, IDEOLOGIES, INCOME, STABILITY, UNREST, CORES, SETTLEMENTS;
 
         String key() {
             return name().toLowerCase(java.util.Locale.ROOT);
@@ -44,6 +44,7 @@ public class MapTab extends DashboardTab {
             return switch (this) {
                 case STABILITY, UNREST, CORES -> d.realm().enabled();
                 case SETTLEMENTS -> d.settlementsEnabled();
+                case IDEOLOGIES -> d.ideology().enabled();
                 default -> true;
             };
         }
@@ -377,6 +378,10 @@ public class MapTab extends DashboardTab {
                 if (income == null || income == 0) yield (MAP_EMPTY & 0xFFFFFF) | 0x99000000;
                 yield (blend(0xFF2E5E3A, 0xFF7CF08F, income / (float) md.maxIncome()) & 0xFFFFFF) | 0xAA000000;
             }
+            case IDEOLOGIES -> {
+                net.krona.politicsmod.ideology.IdeologyView.Entry e = ideologyOf(info.country());
+                yield e == null ? faint : (e.color() & 0xFFFFFF) | 0xAA000000;
+            }
             case STABILITY -> {
                 Integer level = md.stability().get(info.country());
                 yield level == null ? faint : (UiKit.stability(level) & 0xFFFFFF) | 0x99000000;
@@ -514,6 +519,7 @@ public class MapTab extends DashboardTab {
                         "gui.politicsmod.map.legend_own");
                 UiKit.wrap(g, font, Component.translatable("gui.politicsmod.map.legend_political"), sideX, ly + 10, sideW, 3, UiKit.TEXT_MUTED);
             }
+            case IDEOLOGIES -> renderIdeologyLegend(g, ly);
             case INCOME -> {
                 legend(g, ly, 0xFF7CF08F, "gui.politicsmod.map.legend_income_high");
                 legend(g, ly + 9, 0xFF2E5E3A, "gui.politicsmod.map.legend_income_low");
@@ -582,6 +588,10 @@ public class MapTab extends DashboardTab {
             case INCOME -> {
                 if (own) return Component.translatable("gui.politicsmod.map.info_income", md.income().getOrDefault(p.toLong(), 0));
             }
+            case IDEOLOGIES -> {
+                net.krona.politicsmod.ideology.IdeologyView.Entry e = info == null ? null : ideologyOf(info.country());
+                if (e != null) return Component.translatable(e.name());
+            }
             case STABILITY -> {
                 Integer level = info == null ? null : md.stability().get(info.country());
                 if (level != null) return Component.translatable("gui.politicsmod.map.info_stability", UiKit.signed(level));
@@ -607,6 +617,32 @@ public class MapTab extends DashboardTab {
     private void legend(GuiGraphics g, int ly, int color, String key) {
         g.fill(sideX, ly, sideX + 7, ly + 7, color);
         UiKit.text(g, font, Component.translatable(key), sideX + 11, ly, sideW - 11, UiKit.TEXT_DIM);
+    }
+
+    private net.krona.politicsmod.ideology.IdeologyView.Entry ideologyOf(String country) {
+        CountryDetailsPayload d = details();
+        if (d == null) return null;
+        net.krona.politicsmod.ideology.IdeologyView.Nation n = d.ideology().nation(country);
+        return n == null ? null : d.ideology().entry(n.ideology());
+    }
+
+    /** The ideologies countries follow, the most widespread first; as many as fit. */
+    private void renderIdeologyLegend(GuiGraphics g, int ly) {
+        CountryDetailsPayload d = details();
+        if (d == null) return;
+        Map<net.krona.politicsmod.ideology.IdeologyView.Entry, Integer> counts = new java.util.LinkedHashMap<>();
+        for (net.krona.politicsmod.ideology.IdeologyView.Nation n : d.ideology().nations()) {
+            net.krona.politicsmod.ideology.IdeologyView.Entry e = d.ideology().entry(n.ideology());
+            if (e != null) counts.merge(e, 1, Integer::sum);
+        }
+        counts.entrySet().stream().sorted((a, b) -> b.getValue() - a.getValue()).limit(5).forEach(new java.util.function.Consumer<>() {
+            private int row = 0;
+
+            @Override
+            public void accept(Map.Entry<net.krona.politicsmod.ideology.IdeologyView.Entry, Integer> e) {
+                legend(g, ly + 9 * row++, 0xFF000000 | e.getKey().color(), e.getKey().name());
+            }
+        });
     }
 
     // ── Input ────────────────────────────────────────────────────────────

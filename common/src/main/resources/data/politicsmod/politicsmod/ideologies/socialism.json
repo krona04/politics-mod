@@ -1,0 +1,17 @@
+{
+  "order": 40,
+  "color": "D93A2B",
+  "position": [
+    -60,
+    30,
+    -10,
+    40
+  ],
+  "modifiers": {
+    "unrest": -10,
+    "embassy_income": -10
+  },
+  "dislikes": [
+    "free_trade"
+  ]
+}

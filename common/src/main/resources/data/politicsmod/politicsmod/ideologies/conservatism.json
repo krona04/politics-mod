@@ -1,0 +1,14 @@
+{
+  "order": 20,
+  "color": "2E5FB8",
+  "position": [
+    40,
+    -30,
+    -20,
+    -50
+  ],
+  "modifiers": {
+    "tax_income": 5,
+    "land_price": 10
+  }
+}

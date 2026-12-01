@@ -1,0 +1,22 @@
+{
+  "order": 80,
+  "color": "7A5230",
+  "position": [
+    0,
+    -80,
+    -50,
+    -30
+  ],
+  "modifiers": {
+    "siege_defense": 50,
+    "embassy_income": -20
+  },
+  "likes": [
+    "closed_borders",
+    "martial_law"
+  ],
+  "dislikes": [
+    "free_trade"
+  ],
+  "prestige": 2
+}

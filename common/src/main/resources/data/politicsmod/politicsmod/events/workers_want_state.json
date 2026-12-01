@@ -1,0 +1,54 @@
+{
+  "mean_time": 140,
+  "conditions": [
+    {
+      "type": "ideologies_enabled",
+      "hidden": true
+    },
+    {
+      "type": "development",
+      "min": 5
+    },
+    {
+      "type": "axis",
+      "axis": "economy",
+      "max": 40
+    }
+  ],
+  "options": [
+    {
+      "effects": [
+        {
+          "type": "treasury",
+          "amount": -300
+        },
+        {
+          "type": "modifier",
+          "modifier": "tax_income",
+          "value": 8,
+          "cycles": 60
+        },
+        {
+          "type": "shift_axis",
+          "axis": "economy",
+          "amount": -20
+        }
+      ]
+    },
+    {
+      "effects": [
+        {
+          "type": "modifier",
+          "modifier": "unrest",
+          "value": 8,
+          "cycles": 30
+        },
+        {
+          "type": "shift_axis",
+          "axis": "economy",
+          "amount": 5
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "mean_time": 130,
+  "conditions": [
+    {
+      "type": "ideologies_enabled",
+      "hidden": true
+    },
+    {
+      "type": "population",
+      "min": 4
+    }
+  ],
+  "options": [
+    {
+      "effects": [
+        {
+          "type": "shift_axis",
+          "axis": "society",
+          "amount": 15
+        },
+        {
+          "type": "modifier",
+          "modifier": "unrest",
+          "value": -5,
+          "cycles": 30
+        }
+      ]
+    },
+    {
+      "effects": [
+        {
+          "type": "shift_axis",
+          "axis": "society",
+          "amount": -10
+        },
+        {
+          "type": "stability",
+          "amount": 5
+        }
+      ]
+    }
+  ]
+}

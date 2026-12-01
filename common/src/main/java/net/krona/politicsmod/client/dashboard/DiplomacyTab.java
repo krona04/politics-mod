@@ -135,8 +135,18 @@ public class DiplomacyTab extends DashboardTab {
             int ry = listTop + 1 + r * ROW_H;
             UiKit.row(g, x + 1, ry, lw - 2, ROW_H - 1, index == selected, UiKit.inside(mx, my, x, ry, lw, ROW_H));
             Component status = Component.translatable("gui.politicsmod.diplomacy.status." + rel.status().toLowerCase());
-            UiKit.text(g, font, Component.literal(rel.country()), x + 6, ry + 2, lw - font.width(status) - 16, UiKit.TEXT);
+            UiKit.text(g, font, Component.literal(rel.country()), x + 6, ry + 2, lw - font.width(status) - 24, UiKit.TEXT);
             UiKit.textRight(g, font, status, x + lw - 6, ry + 2, statusColor(rel.status()));
+            net.krona.politicsmod.ideology.IdeologyView.Nation nation = d.ideology().nation(rel.country());
+            net.krona.politicsmod.ideology.IdeologyView.Nation own = d.ideology().nation(screen.countryName());
+            if (nation != null && own != null) {
+                int percent = net.krona.politicsmod.ideology.IdeologyService.embassyPercent(own.stance(), nation.stance());
+                Component effect = Component.translatable(percent > 0 ? "gui.politicsmod.ideology.embassy_close"
+                        : percent < 0 ? "gui.politicsmod.ideology.embassy_distant" : "gui.politicsmod.ideology.embassy_neutral",
+                        Math.abs(percent)).withStyle(percent > 0 ? net.minecraft.ChatFormatting.GREEN
+                        : percent < 0 ? net.minecraft.ChatFormatting.RED : net.minecraft.ChatFormatting.GRAY);
+                ideologyMark(g, nation.ideology(), x + lw - font.width(status) - 14, ry + 3, x, ry, lw, ROW_H - 1, effect);
+            }
         }
 
         // Sieges

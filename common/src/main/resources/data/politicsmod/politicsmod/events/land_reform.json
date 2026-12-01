@@ -1,0 +1,52 @@
+{
+  "mean_time": 120,
+  "conditions": [
+    {
+      "type": "ideologies_enabled",
+      "hidden": true
+    }
+  ],
+  "city": true,
+  "city_conditions": [
+    {
+      "type": "city_villagers",
+      "min": 3
+    }
+  ],
+  "options": [
+    {
+      "effects": [
+        {
+          "type": "treasury",
+          "amount": -300
+        },
+        {
+          "type": "city_modifier",
+          "modifier": "unrest",
+          "value": -10,
+          "cycles": 40
+        },
+        {
+          "type": "shift_axis",
+          "axis": "economy",
+          "amount": -15
+        }
+      ]
+    },
+    {
+      "effects": [
+        {
+          "type": "city_modifier",
+          "modifier": "unrest",
+          "value": 10,
+          "cycles": 40
+        },
+        {
+          "type": "shift_axis",
+          "axis": "economy",
+          "amount": 5
+        }
+      ]
+    }
+  ]
+}

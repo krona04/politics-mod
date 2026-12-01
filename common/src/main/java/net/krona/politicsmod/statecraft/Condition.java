@@ -4,6 +4,10 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
+import net.krona.politicsmod.ideology.Axis;
+import net.krona.politicsmod.ideology.Ideologies;
+import net.krona.politicsmod.ideology.Ideology;
+import net.krona.politicsmod.ideology.IdeologyService;
 import net.krona.politicsmod.politics.DiplomacyStatus;
 import net.krona.politicsmod.politics.ElectionService;
 import net.krona.politicsmod.politics.Law;
@@ -70,6 +74,11 @@ public interface Condition {
             Map.entry("rank", s -> s.country.statecraft.rank),
             Map.entry("petition", s -> s.country.petition.size()),
             Map.entry("villager_mayors", s -> s.country.villagerMayors.size()),
+            Map.entry("parties", s -> s.country.parties.size()),
+            // Embassy partners whose ideology is far from ours
+            Map.entry("distant_partners", Scope::distantPartners),
+            // Percent of citizens agreeing with the country's ideology; -1 when too few have views
+            Map.entry("agreement", s -> s.country.ideologyAgreement),
             Map.entry("country_age", Scope::countryAge),
             Map.entry("city_unrest", s -> s.cityStats() == null ? 0 : s.cityStats().unrestValue()),
             Map.entry("city_development", s -> s.cityStats() == null ? 0 : s.cityStats().development()),
@@ -118,6 +127,45 @@ public interface Condition {
                 String flag = string(o, "flag");
                 yield new Flagged(s -> s.country.statecraft.hasFlag(flag, s.cycle()) == want, true, "", flag);
             }
+            case "ideology", "official_ideology" -> {
+                boolean official = type.equals("official_ideology");
+                String id = string(o, "ideology");
+                String full = id.contains(":") ? id : "politicsmod:" + id;
+                yield new Flagged(s -> full.equals(official ? s.country.officialIdeology : ideologyOf(s)) == want, hidden,
+                        want ? "statecraft.politicsmod.need.ideology" : "statecraft.politicsmod.need.no_ideology",
+                        NewsEntry.TRANSLATE_PREFIX + "ideology." + full.replace(':', '.').replace('/', '.') + ".name");
+            }
+            case "axis" -> {
+                Axis axis = Axis.byKey(string(o, "axis"));
+                if (axis == null) throw new JsonParseException("Unknown axis " + o.get("axis"));
+                Integer min = o.has("min") ? o.get("min").getAsInt() : null;
+                Integer max = o.has("max") ? o.get("max").getAsInt() : null;
+                if (min == null && max == null) throw new JsonParseException("'axis' needs min or max");
+                // A minimum asks for the high pole, a maximum for the low one
+                String pole = NewsEntry.TRANSLATE_PREFIX + axis.poleKey(min != null);
+                yield new Flagged(s -> {
+                    float v = s.country.axes[axis.ordinal()];
+                    return Ideologies.enabled() && (min == null || v >= min) && (max == null || v <= max);
+                }, hidden, min != null ? "statecraft.politicsmod.need.axis_min" : "statecraft.politicsmod.need.axis_max",
+                        pole, String.valueOf(min != null ? min : max));
+            }
+            case "ideology_share" -> {
+                // Percent of citizens holding an ideology; without "ideology", the country's own
+                String id = o.has("ideology") ? o.get("ideology").getAsString() : "";
+                int min = o.has("min") ? o.get("min").getAsInt() : 0;
+                int max = o.has("max") ? o.get("max").getAsInt() : 100;
+                String name = id.isEmpty() ? "ideology.politicsmod.own"
+                        : "ideology." + (id.contains(":") ? id : "politicsmod:" + id).replace(':', '.').replace('/', '.') + ".name";
+                yield new Flagged(s -> {
+                    Ideology i = id.isEmpty() ? Ideologies.of(s.country) : Ideologies.get(id);
+                    if (!Ideologies.enabled() || i == null) return false;
+                    int share = IdeologyService.share(s.mgr, s.country, i);
+                    return share >= min && share <= max;
+                }, hidden, "statecraft.politicsmod.need.ideology_share", NewsEntry.TRANSLATE_PREFIX + name,
+                        String.valueOf(min), String.valueOf(max));
+            }
+            case "has_official" -> new Flagged(s -> !s.country.officialIdeology.isEmpty() == want, true, "");
+            case "ideologies_enabled" -> new Flagged(s -> Ideologies.enabled() == want, true, "");
             case "bankrupt" -> new Flagged(s -> s.country.isBankrupt() == want, hidden,
                     want ? "statecraft.politicsmod.need.bankrupt" : "statecraft.politicsmod.need.not_bankrupt");
             case "goal_done" -> {
@@ -143,6 +191,11 @@ public interface Condition {
                     true, "");
             default -> throw new JsonParseException("Unknown condition type '" + type + "'");
         };
+    }
+
+    private static String ideologyOf(Scope s) {
+        Ideology i = Ideologies.of(s.country);
+        return i == null ? "" : i.id();
     }
 
     private static List<Condition> parseList(JsonArray array) {

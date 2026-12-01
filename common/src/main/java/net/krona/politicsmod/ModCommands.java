@@ -75,6 +75,10 @@ public class ModCommands {
                     return 0;
                 }))
 
+            // The settings screen; everyone may open it, only operators may change the server values
+            .then(Commands.literal("config")
+                .executes(ctx -> sendBorderSettings(ctx, BorderSettingsPayload.OPEN_CONFIG)))
+
             .then(Commands.literal("borders")
                 .requires(src -> Permissions.command(src, "borders"))
                 .executes(ctx -> sendBorderSettings(ctx, BorderSettingsPayload.TOGGLE))
@@ -1077,7 +1081,9 @@ public class ModCommands {
                         if (mgr.isAtWar(mine, linked)) {
                             msg = Component.translatable("gui.politicsmod.embassy_info.entry_war", bp.getX(), bp.getZ(), linked);
                         } else {
-                            msg = Component.translatable("gui.politicsmod.embassy_info.entry_active", bp.getX(), bp.getZ(), linked, PoliticsConfig.get().embassyIncomeBonus);
+                            net.krona.politicsmod.politics.Country partner = mgr.getCountry(linked);
+                            int income = partner == null ? 0 : PoliticsManager.embassyIncome(country, partner);
+                            msg = Component.translatable("gui.politicsmod.embassy_info.entry_active", bp.getX(), bp.getZ(), linked, income);
                         }
                     } else {
                         msg = Component.translatable("gui.politicsmod.embassy_info.entry_unlinked", bp.getX(), bp.getZ());

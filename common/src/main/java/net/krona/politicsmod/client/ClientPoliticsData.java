@@ -165,6 +165,8 @@ public class ClientPoliticsData {
         myWallet = 0;
         plotHere = false;
         plotOwner = "";
+        plotSale = 0;
+        plotRent = 0;
         radarAlert = "";
         radarAlertExpiry = 0L;
         countryDetails = null;

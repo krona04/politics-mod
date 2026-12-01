@@ -66,6 +66,14 @@ public final class Scope {
         return n;
     }
 
+    public int distantPartners() {
+        int n = 0;
+        for (String partner : country.embassyLinks.values()) {
+            if (net.krona.politicsmod.ideology.IdeologyService.embassyPercent(country, mgr.getCountry(partner)) < 0) n++;
+        }
+        return n;
+    }
+
     public int maxUnrest() {
         int max = 0;
         for (Realm.CityStats s : cities().values()) max = Math.max(max, s.unrestValue());

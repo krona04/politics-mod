@@ -1,0 +1,41 @@
+{
+  "order": 110,
+  "cost": 0,
+  "potential": [
+    {
+      "type": "ideologies_enabled",
+      "hidden": true
+    }
+  ],
+  "conditions": [
+    {
+      "type": "axis",
+      "axis": "economy",
+      "max": 70
+    }
+  ],
+  "cooldown": 150,
+  "effects": [
+    {
+      "type": "treasury",
+      "amount": 1500
+    },
+    {
+      "type": "shift_axis",
+      "axis": "economy",
+      "amount": 25
+    },
+    {
+      "type": "modifier",
+      "modifier": "upkeep",
+      "value": -10,
+      "cycles": 100
+    },
+    {
+      "type": "modifier",
+      "modifier": "unrest",
+      "value": 5,
+      "cycles": 40
+    }
+  ]
+}

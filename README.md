@@ -8,7 +8,7 @@
 
 > ⚠️ **EARLY DEVELOPMENT WARNING**
 >
-> This mod is currently in **Early Access (v0.5.1)**. Features are subject to change and bugs may occur.
+> This mod is currently in **Early Access (v0.5.2)**. Features are subject to change and bugs may occur.
 >
 > * **Minecraft 1.21.1:** NeoForge & Fabric
 > * **Minecraft 1.20.1:** Forge & Fabric

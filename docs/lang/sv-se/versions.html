@@ -33,7 +33,7 @@
     <form class="version-filters" aria-label="Släpp filter" hidden>
       <div><label for="minecraft">Minecraft-version</label><select name="minecraft" id="minecraft"><option value="">Alla versioner</option><option value="1.21.1">1.21.1</option><option value="1.20.1">1.20.1</option></select></div>
       <div><label for="loader">Moddladdare</label><select name="loader" id="loader"><option value="">Alla lastare</option><option value="fabric">Fabric</option><option value="forge">Forge</option><option value="neoforge">NeoForge</option></select></div>
-      <div><label for="release">PoliticsMod-version</label><select name="release" id="release"><option value="">Alla utgåvor</option><option value="v0-5-1">0.5.1</option><option value="v0-5">0.5</option><option value="v0-4-1">0.4.1</option><option value="v0-4">0.4</option><option value="v0-3">0.3</option><option value="v0-2">0.2</option><option value="v0-1">0.1</option></select></div>
+      <div><label for="release">PoliticsMod-version</label><select name="release" id="release"><option value="">Alla utgåvor</option><option value="v0-5-2">0.5.2</option><option value="v0-5-1">0.5.1</option><option value="v0-5">0.5</option><option value="v0-4-1">0.4.1</option><option value="v0-4">0.4</option><option value="v0-3">0.3</option><option value="v0-2">0.2</option><option value="v0-1">0.1</option></select></div>
       <button type="reset" class="button secondary">Återställ</button>
     </form>
     <div class="versions-subhead">
@@ -42,6 +42,20 @@
     </div>
     <div class="empty-releases" hidden><p>Det finns inga sammansättningar för dessa filter. Välj en annan version eller återställ filter.</p></div>
     <div class="release-list">
+      <!-- Draft of the next release. On release: set the date in <time>, move the "latest" badge here from 0.5.1. -->
+      <article id="v0-5-2" class="release-card" data-release="v0-5-2" aria-labelledby="title-v0-5-2">
+        <header class="release-header">
+          <div class="release-meta"><span class="release-badge">Under utveckling</span></div>
+          <h2 id="title-v0-5-2">PoliticsMod 0.5.2</h2>
+          <p>Ideologier</p>
+        </header>
+        <ul class="release-files" aria-label="Filer för nedladdning"><li data-build data-minecraft="1.20.1" data-loader="fabric"><span><strong>Fabric</strong><span class="build-mc">Minecraft 1.20.1</span></span><a href="https://github.com/krona04/politics-mod/releases/download/v0.5.2/politicsmod-fabric-1.20.1-0.5.2.jar" aria-label="Ladda ner PoliticsMod 0.5.2 för Fabric and Minecraft 1.20.1" title="politicsmod-fabric-1.20.1-0.5.2.jar">Ladda ner .jar</a></li><li data-build data-minecraft="1.21.1" data-loader="fabric"><span><strong>Fabric</strong><span class="build-mc">Minecraft 1.21.1</span></span><a href="https://github.com/krona04/politics-mod/releases/download/v0.5.2/politicsmod-fabric-1.21.1-0.5.2.jar" aria-label="Ladda ner PoliticsMod 0.5.2 för Fabric and Minecraft 1.21.1" title="politicsmod-fabric-1.21.1-0.5.2.jar">Ladda ner .jar</a></li><li data-build data-minecraft="1.20.1" data-loader="forge"><span><strong>Forge</strong><span class="build-mc">Minecraft 1.20.1</span></span><a href="https://github.com/krona04/politics-mod/releases/download/v0.5.2/politicsmod-forge-1.20.1-0.5.2.jar" aria-label="Ladda ner PoliticsMod 0.5.2 för Forge och Minecraft 1.20.1" title="politicsmod-forge-1.20.1-0.5.2.jar"> Ladda ner .jar</a></li><li data-build data-minecraft="1.21.1" data-loader="neoforge"><span><strong>NeoForge</strong><span class="build-mc">Minecraft 1.21.1</span></span><a href="https://github.com/krona04/politics-mod/releases/download/v0.5.2/politicsmod-neoforge-1.21.1-0.5.2.jar" aria-label="Ladda ner PoliticsMod 0.5.2 för NeoForge och Minecraft 1.21.1" title="politicsmod-neoforge-1.21.1-0.5.2.jar">Ladda ner .jar</a></li></ul>
+        <details class="release-changes">
+          <summary>Ändringslogg</summary>
+          <ul><li>Länder och människor har nu politiska åsikter på fyra axlar. Lagar, skatter, krig och allianser flyttar ett land, och varje förskjutning förklaras.</li><li>Tretton verkliga ideologier med egna för- och nackdelar. Ledaren kan utropa en officiell kurs.</li><li>Nytt dynamiskt läge: 167 zoner uppkallade efter verkliga politiska riktningar och effekter som följer landets exakta position.</li><li>Ett politiskt test med 20 påståenden, spelarpartier, bybor med åsikter samt händelser och beslut om ideologier.</li><li>Ett inställningsfönster för hela moddet och kommentarer över varje värde i konfigurationsfilerna.</li><li>Allt nytt är översatt till alla 20 språk.</li></ul>
+          <a href="https://github.com/krona04/politics-mod/releases/tag/v0.5.2">Fullständig lista över ändringar på GitHub</a>
+        </details>
+      </article>
       <article id="v0-5-1" class="release-card" data-release="v0-5-1" aria-labelledby="title-v0-5-1">
         <header class="release-header">
           <div class="release-meta"><time datetime="2026-11-17">2026-11-17</time><span class="release-badge">Senaste utgåvan</span></div>

@@ -13,7 +13,7 @@ public final class GeneralCommands {
 
     /** Help lines, in the order shown: gui.politicsmod.help.&lt;key&gt;. */
     private static final String[] HELP = {"dashboard", "info", "realm", "statecraft", "wallet", "salary", "claim", "plot", "flag",
-            "diplomacy", "election", "law", "siege", "loan", "news", "settlement", "market", "exchange", "hud", "delete", "guide"};
+            "diplomacy", "election", "ideology", "party", "law", "siege", "loan", "news", "settlement", "market", "exchange", "hud", "config", "delete", "guide"};
 
     private GeneralCommands() {
     }

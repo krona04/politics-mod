@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "PLP",
+    "QQQ"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "L": {
+      "item": "minecraft:lectern"
+    },
+    "Q": {
+      "item": "minecraft:quartz_slab"
+    }
+  },
+  "result": {
+    "id": "politicsmod:tribune",
+    "count": 1
+  }
+}

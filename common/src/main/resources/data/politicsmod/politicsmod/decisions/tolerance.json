@@ -1,0 +1,29 @@
+{
+  "order": 90,
+  "cost": 400,
+  "potential": [
+    {
+      "type": "ideologies_enabled",
+      "hidden": true
+    }
+  ],
+  "cooldown": 80,
+  "effects": [
+    {
+      "type": "modifier",
+      "modifier": "unrest",
+      "value": -5,
+      "cycles": 60
+    },
+    {
+      "type": "shift_axis",
+      "axis": "state",
+      "amount": 10
+    },
+    {
+      "type": "shift_axis",
+      "axis": "diplomacy",
+      "amount": 5
+    }
+  ]
+}

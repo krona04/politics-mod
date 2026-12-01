@@ -166,7 +166,7 @@ public final class VillagerCitizens {
             program = incumbent.program();
         } else {
             runner = locals.get(RANDOM.nextInt(locals.size()));
-            program = MayorProgram.values()[RANDOM.nextInt(MayorProgram.values().length)];
+            program = programFor(runner);
         }
         String name = runner.name;
         for (String taken : e.candidates.values()) if (taken.equalsIgnoreCase(name)) name = name + " " + (1 + RANDOM.nextInt(9));
@@ -175,6 +175,17 @@ public final class VillagerCitizens {
         mgr.setDirty();
         Notify.members(c, Component.translatable("message.politicsmod.election.villager_runs", name, e.city,
                 Component.translatable(program.nameKey())).withStyle(ChatFormatting.YELLOW));
+    }
+
+    /** A program close to the villager's views; any program when ideologies are off or its views don't point anywhere. */
+    private static MayorProgram programFor(VillagerCitizen v) {
+        if (net.krona.politicsmod.ideology.Ideologies.enabled()) {
+            float[] views = net.krona.politicsmod.ideology.IdeologyService.views(v);
+            if (views[net.krona.politicsmod.ideology.Axis.STATE.ordinal()] <= -20) return MayorProgram.ORDER;
+            if (views[net.krona.politicsmod.ideology.Axis.ECONOMY.ordinal()] <= -25) return MayorProgram.TAXES;
+            if (views[net.krona.politicsmod.ideology.Axis.SOCIETY.ordinal()] >= 15) return MayorProgram.BUILDER;
+        }
+        return MayorProgram.values()[RANDOM.nextInt(MayorProgram.values().length)];
     }
 
     /** The program a candidate runs on, or null for players. */

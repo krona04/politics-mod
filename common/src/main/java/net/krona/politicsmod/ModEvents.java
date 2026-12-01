@@ -71,6 +71,7 @@ public final class ModEvents {
                     net.krona.politicsmod.commands.StateCommands.register(dispatcher);
                     net.krona.politicsmod.commands.RealmCommands.register(dispatcher);
                     net.krona.politicsmod.commands.StatecraftCommands.register(dispatcher);
+                    net.krona.politicsmod.commands.IdeologyCommands.register(dispatcher);
                 });
 
         BlockEvent.BREAK.register(

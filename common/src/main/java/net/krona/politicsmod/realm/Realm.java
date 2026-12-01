@@ -2,6 +2,10 @@ package net.krona.politicsmod.realm;
 
 import net.krona.politicsmod.PoliticsManager;
 import net.krona.politicsmod.config.PoliticsConfig;
+import net.krona.politicsmod.ideology.Ideologies;
+import net.krona.politicsmod.ideology.Ideology;
+import net.krona.politicsmod.ideology.IdeologyEffects;
+import net.krona.politicsmod.ideology.IdeologyService;
 import net.krona.politicsmod.politics.Country;
 import net.krona.politicsmod.politics.CountryRole;
 import net.krona.politicsmod.politics.Law;
@@ -91,6 +95,9 @@ public final class Realm {
             case UPKEEP, UNREST -> {
             }
         }
+        IdeologyEffects ideology = IdeologyEffects.of(c);
+        // Unrest is counted per city, see unrest()
+        if (ideology != null && type != ModifierType.UNREST) ideology.explain(type, b);
         long now = System.currentTimeMillis();
         for (TimedModifier m : c.modifiers) {
             if (m.type() == type && !m.expired(now)) b.add(m.value(), "realm.politicsmod.source.named", m.name());
@@ -189,6 +196,11 @@ public final class Realm {
         net.krona.politicsmod.villagers.VillagerMayor vm = c.villagerMayors.get(city);
         if (vm != null) b.add(vm.program().unrest, "realm.politicsmod.unrest.program",
                 NewsEntry.TRANSLATE_PREFIX + vm.program().nameKey());
+        IdeologyEffects ideology = IdeologyEffects.of(c);
+        if (ideology != null) {
+            ideology.explain(ModifierType.UNREST, b);
+            IdeologyService.cityUnrest(c, city, b);
+        }
         long now = System.currentTimeMillis();
         for (TimedModifier m : c.modifiers) {
             if (m.type() == ModifierType.UNREST && !m.expired(now)) b.add(m.value(), "realm.politicsmod.source.named", m.name());
@@ -315,6 +327,7 @@ public final class Realm {
         }
         if (c.isBankrupt()) b.add(-5, "realm.politicsmod.legitimacy.bankrupt");
         if (c.stability <= -2) b.add(-5, "realm.politicsmod.legitimacy.disorder");
+        IdeologyService.legitimacy(c, b);
         return b.build();
     }
 

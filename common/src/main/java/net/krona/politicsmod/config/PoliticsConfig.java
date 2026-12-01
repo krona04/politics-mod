@@ -34,244 +34,289 @@ public final class PoliticsConfig {
     public int configVersion = CURRENT_VERSION;
 
     // ── Territory ────────────────────────────────────────────────────────
-    /** Treasury of a newly founded country, $. */
+    @ConfigSection("territory")
+    @ConfigDoc("Treasury of a newly founded country, $.")
     public int startingTreasury = 2_500;
-    /** Price of a country chunk while the country is small, $. */
+    @ConfigDoc("Price of a country chunk while the country is small, $.")
     public int countryChunkPrice = 300;
-    /** Each chunk the country owns above chunkPriceGrowthStart makes the next one this much dearer, %. */
+    @ConfigDoc("Each chunk the country owns above chunkPriceGrowthStart makes the next one this much dearer, %.")
     public int chunkPriceGrowthPercent = 2;
-    /** Size (chunks) up to which the chunk price stays at countryChunkPrice. A new country owns 25. */
+    @ConfigDoc("Size (chunks) up to which the chunk price stays at countryChunkPrice. A new country owns 25.")
     public int chunkPriceGrowthStart = 25;
-    /** Upper limit of a country chunk price, $. */
+    @ConfigDoc("Upper limit of a country chunk price, $.")
     public int maxChunkPrice = 5_000;
-    /** A chunk that does not touch the country's land (an outpost) costs this many times more. */
+    @ConfigDoc("A chunk that does not touch the country's land (an outpost) costs this many times more.")
     public int outpostPriceMultiplier = 3;
-    /** Price of adding a chunk to a city, $. */
+    @ConfigDoc("Price of adding a chunk to a city, $.")
     public int cityChunkPrice = 100;
-    /** Upkeep per chunk per economy cycle, $. */
+    @ConfigDoc("Upkeep per chunk per economy cycle, $.")
     public int upkeepPerChunk = 2;
-    /** Chunks every country keeps without upkeep (the capital's core). */
+    @ConfigDoc("Chunks every country keeps without upkeep (the capital's core).")
     public int upkeepFreeChunks = 9;
 
     // ── Economy ──────────────────────────────────────────────────────────
-    /** Economy cycle length in ticks (20 ticks = 1 second): 3 minutes. */
+    @ConfigSection("economy")
+    @ConfigDoc("Economy cycle length in ticks (20 ticks = 1 second): 3 minutes.")
     public int economyCycleTicks = 3_600;
-    /** At dawn every country gets one chat report with the totals of the past day's cycles. */
+    @ConfigDoc("At dawn every country gets one chat report with the totals of the past day's cycles.")
     public boolean economyDailyReport = true;
-    /** Income per tax block per cycle, $. */
+    @ConfigDoc("Income per tax block per cycle, $.")
     public int incomePerTaxBlock = 16;
-    /** Maximum tax blocks per chunk. */
+    @ConfigDoc("Maximum tax blocks per chunk.")
     public int maxTaxBlocksPerChunk = 2;
-    /** Treasury limit without vaults, $. */
+    @ConfigDoc("Treasury limit without vaults, $.")
     public int baseMaxBalance = 10_000;
-    /** Treasury limit bonus per vault, $. */
+    @ConfigDoc("Treasury limit bonus per vault, $.")
     public int vaultBalanceBonus = 10_000;
-    /** Income per active embassy per cycle, $. */
+    @ConfigDoc("Income per active embassy per cycle, $.")
     public int embassyIncomeBonus = 40;
 
     // ── Diplomacy ────────────────────────────────────────────────────────
-    /** Cost of declaring war, $. */
+    @ConfigSection("diplomacy")
+    @ConfigDoc("Cost of declaring war, $.")
     public int warCost = 500;
-    /** Cooldown between war declarations, minutes. */
+    @ConfigDoc("Cooldown between war declarations, minutes.")
     public int warCooldownMinutes = 10;
-    /** Tribute after surrender, % of income. */
+    @ConfigDoc("Tribute after surrender, % of income.")
     public int tributeRateDefault = 20;
-    /** Federal tax (%) at which mayors may secede. */
+    @ConfigDoc("Federal tax (%) at which mayors may secede.")
     public int secedeThresholdPercent = 80;
 
     // ── Market (trade warehouse) ─────────────────────────────────────────
-    /** Market fee taken from the seller, %. Allies trade without a fee. */
+    @ConfigSection("market")
+    @ConfigDoc("Market fee taken from the seller, %. Allies trade without a fee.")
     public int marketFeePercent = 5;
-    /** Maximum active listings per country. */
+    @ConfigDoc("Maximum active listings per country.")
     public int maxListingsPerCountry = 27;
-    /** Maximum active personal listings per player. */
+    @ConfigDoc("Maximum active personal listings per player.")
     public int maxListingsPerPlayer = 9;
-    /** Maximum listing price, $. */
+    @ConfigDoc("Maximum listing price, $.")
     public int maxListingPrice = 1_000_000;
 
     // ── Personal wallets ─────────────────────────────────────────────────
-    /** Money a player starts with the first time a wallet is created, $. */
+    @ConfigSection("wallets")
+    @ConfigDoc("Money a player starts with the first time a wallet is created, $.")
     public int walletStartBalance = 100;
-    /** Upper limit of a single wallet, $. */
+    @ConfigDoc("Upper limit of a single wallet, $.")
     public int walletMaxBalance = 10_000_000;
-    /** How many operations each wallet keeps in its history. */
+    @ConfigDoc("How many operations each wallet keeps in its history.")
     public int walletHistorySize = 50;
-    /** Maximum salary the leader can assign to one citizen per cycle, $. */
+    @ConfigDoc("Maximum salary the leader can assign to one citizen per cycle, $.")
     public int maxSalary = 10_000;
-    /** Income tax a new country starts with, %. */
+    @ConfigDoc("Income tax a new country starts with, %.")
     public int defaultIncomeTaxPercent = 10;
-    /** Highest income tax a leader can set, %. */
+    @ConfigDoc("Highest income tax a leader can set, %.")
     public int maxIncomeTaxPercent = 50;
 
     // ── Currency exchange ────────────────────────────────────────────────
-    /** Players can turn an item into wallet money (command or right-click on a vault). */
+    @ConfigSection("economy")
+    @ConfigDoc("Players can turn an item into wallet money (command or right-click on a vault).")
     public boolean exchangeEnabled = true;
-    /** Item accepted by the exchange. */
+    @ConfigDoc("Item accepted by the exchange.")
     public String exchangeItem = "minecraft:emerald";
-    /** Money per item, $. */
+    @ConfigDoc("Money per item, $.")
     public int exchangeRate = 10;
-    /** Allow turning money back into items. Off by default: tax income would otherwise mint items. */
+    @ConfigDoc("Allow turning money back into items. Off by default: tax income would otherwise mint items.")
     public boolean exchangeWithdrawEnabled = false;
 
     // ── Protection ───────────────────────────────────────────────────────
-    /** Creative players ignore territory protection (0.3 behaviour). Operators always do. */
+    @ConfigSection("protection")
+    @ConfigDoc("Creative players ignore territory protection (0.3 behaviour). Operators always do.")
     public boolean creativeBypassesProtection = false;
-    /** Server defaults for protection flags; each country and city can override them. */
+    @ConfigDoc("Default for the PvP flag: players may fight each other on a country's land. Countries and cities can change it.")
     public boolean flagDefaultPvp = true;
+    @ConfigDoc("Default for the explosions flag: TNT and other blocks may blow up on a country's land. Countries and cities can change it.")
     public boolean flagDefaultExplosions = false;
+    @ConfigDoc("Default for the mob explosions flag: creepers and other mobs may damage a country's land. Countries and cities can change it.")
     public boolean flagDefaultMobExplosions = false;
+    @ConfigDoc("Default for the fire flag: fire may spread on a country's land. Countries and cities can change it.")
     public boolean flagDefaultFireSpread = false;
+    @ConfigDoc("Default for the item pickup flag: strangers may pick up items on a country's land. Countries and cities can change it.")
     public boolean flagDefaultItemPickup = true;
+    @ConfigDoc("Default for the entry flag: strangers may enter a country's land. Countries and cities can change it.")
     public boolean flagDefaultEntry = true;
 
     // ── Plots ────────────────────────────────────────────────────────────
-    /** Maximum plots one player can own or rent across the server. */
+    @ConfigSection("protection")
+    @ConfigDoc("Maximum plots one player can own or rent across the server.")
     public int maxPlotsPerPlayer = 3;
 
     // ── Roles ────────────────────────────────────────────────────────────
-    /**
-     * What each role may do besides building. The leader can always do everything.
-     * Actions: INVITE, KICK, CLAIM_CITY, MANAGE_EMBASSIES, SPEND_TREASURY, BUY_TERRITORY, MANAGE_PLOTS, SELL_FOR_STATE.
-     */
+    @ConfigSection("protection")
+    @ConfigDoc("What each role may do besides building. The leader can always do everything. Actions: INVITE, KICK, CLAIM_CITY, MANAGE_EMBASSIES, SPEND_TREASURY, BUY_TERRITORY, MANAGE_PLOTS, SELL_FOR_STATE.")
     public java.util.Map<String, java.util.List<String>> rolePermissions = defaultRolePermissions();
 
     // ── Elections ────────────────────────────────────────────────────────
-    /** How long an election lasts, minutes. */
+    @ConfigSection("politics")
+    @ConfigDoc("How long an election lasts, minutes.")
     public int electionDurationMinutes = 10;
-    /** Minimum time between two elections in one country, minutes. */
+    @ConfigDoc("Minimum time between two elections in one country, minutes.")
     public int electionCooldownMinutes = 60;
-    /** Share of citizens (%) whose petition starts a leader election. */
+    @ConfigDoc("Share of citizens (%) whose petition starts a leader election.")
     public int petitionPercent = 50;
 
     // ── Laws ─────────────────────────────────────────────────────────────
-    /** Minimum time between two law changes in one country, minutes. */
+    @ConfigSection("politics")
+    @ConfigDoc("Minimum time between two law changes in one country, minutes.")
     public int lawChangeCooldownMinutes = 30;
-    /** Martial law: tax income is lowered by this share, %. */
+    @ConfigDoc("Martial law: tax income is lowered by this share, %.")
     public int martialLawIncomePenaltyPercent = 30;
-    /** Martial law: sieges against the country take this many times longer. */
+    @ConfigDoc("Martial law: sieges against the country take this many times longer.")
     public int martialLawSiegeMultiplier = 2;
-    /** Free trade: embassy income is raised by this share, %. */
+    @ConfigDoc("Free trade: embassy income is raised by this share, %.")
     public int freeTradeEmbassyBonusPercent = 50;
 
     // ── Sieges ───────────────────────────────────────────────────────────
-    /** Cost of starting a siege, $. */
+    @ConfigSection("diplomacy")
+    @ConfigDoc("Cost of starting a siege, $.")
     public int siegeCost = 250;
-    /** How long attackers must hold a chunk to capture it, seconds. */
+    @ConfigDoc("How long attackers must hold a chunk to capture it, seconds.")
     public int siegeHoldSeconds = 180;
-    /** A siege fails after this many seconds without attackers in the chunk. */
+    @ConfigDoc("A siege fails after this many seconds without attackers in the chunk.")
     public int siegeGraceSeconds = 60;
-    /** Sieges one country can run at the same time. */
+    @ConfigDoc("Sieges one country can run at the same time.")
     public int maxSiegesPerCountry = 1;
 
     // ── Debt and loans ───────────────────────────────────────────────────
-    /** How far a treasury may go below zero, $. Upkeep and loan payments stop at this limit. */
+    @ConfigSection("economy")
+    @ConfigDoc("How far a treasury may go below zero, $. Upkeep and loan payments stop at this limit.")
     public int maxDebt = 50_000;
-    /** Highest interest a loan may have, %. */
+    @ConfigDoc("Highest interest a loan may have, %.")
     public int maxLoanInterestPercent = 50;
-    /** Longest repayment period of a loan, economy cycles. */
+    @ConfigDoc("Longest repayment period of a loan, economy cycles.")
     public int maxLoanCycles = 140;
 
     // ── News ─────────────────────────────────────────────────────────────
-    /** How many news entries the server keeps. */
+    @ConfigSection("other")
+    @ConfigDoc("How many news entries the server keeps.")
     public int newsMaxEntries = 100;
 
     // ── Maps ─────────────────────────────────────────────────────────────
-    /** Show country borders on BlueMap and Dynmap when they are installed. */
+    @ConfigSection("maps")
+    @ConfigDoc("Show country borders on BlueMap and Dynmap when they are installed.")
     public boolean webMapsEnabled = true;
-    /** How often web map layers are refreshed after a change, seconds. */
+    @ConfigDoc("How often web map layers are refreshed after a change, seconds.")
     public int webMapUpdateSeconds = 30;
 
     // ── Settlement mods (NeoForge) ───────────────────────────────────────
-    /** MineColonies: colonies count as settlements of the country their owner belongs to. */
+    @ConfigSection("settlements")
+    @ConfigDoc("MineColonies: colonies count as settlements of the country their owner belongs to.")
     public boolean minecoloniesEnabled = true;
-    /** Tax a colony of a citizen pays per colonist each cycle, $. */
+    @ConfigDoc("Tax a colony of a citizen pays per colonist each cycle, $.")
     public int colonyTaxPerCitizen = 4;
-    /** Happy colonies pay more: ×0.5 at happiness 0, ×1 at 5, ×1.5 at 10. */
+    @ConfigDoc("Happy colonies pay more: ×0.5 at happiness 0, ×1 at 5, ×1.5 at 10.")
     public boolean colonyTaxFollowsHappiness = true;
-    /** Citizens and allies get the Friend rank in a citizen's colony, enemies at war the Hostile one (its guards attack them). */
+    @ConfigDoc("Citizens and allies get the Friend rank in a citizen's colony, enemies at war the Hostile one (its guards attack them).")
     public boolean colonyRanksFollowDiplomacy = true;
-    /** Millénaire: villages a citizen controls count as settlements of their country. */
+    @ConfigDoc("Millénaire: villages a citizen controls count as settlements of their country.")
     public boolean millenaireEnabled = true;
-    /** Tax a Millénaire village a citizen controls pays per villager each cycle, $. */
+    @ConfigDoc("Tax a Millénaire village a citizen controls pays per villager each cycle, $.")
     public int villageTaxPerVillager = 2;
-    /** Reputation a citizen needs in a village before the leader can annex it (8192 = friend of the village). */
+    @ConfigDoc("Reputation a citizen needs in a village before the leader can annex it (8192 = friend of the village).")
     public int villageAnnexReputation = 8192;
-    /** An annexed village breaks away when no citizen keeps at least this reputation there (1024 = regular visitor). */
+    @ConfigDoc("An annexed village breaks away when no citizen keeps at least this reputation there (1024 = regular visitor).")
     public int villageKeepReputation = 1024;
-    /** Annexed villages pay this share of the full village tax, %. */
+    @ConfigDoc("Annexed villages pay this share of the full village tax, %.")
     public int annexedVillageTributePercent = 50;
-    /** Countries cannot claim the land of other players' colonies or of Millénaire villages they don't control. */
+    @ConfigDoc("Countries cannot claim the land of other players' colonies or of Millénaire villages they don't control.")
     public boolean settlementsBlockClaims = true;
 
     // ── Realm: stability, legitimacy, prestige, cores, development (0.5) ─
-    /** The whole layer. Off: no stability, legitimacy, prestige, cores, development or unrest, the economy works as in 0.4. */
+    @ConfigSection("realm")
+    @ConfigDoc("The whole layer. Off: no stability, legitimacy, prestige, cores, development or unrest, the economy works as in 0.4.")
     public boolean realmEnabled = true;
-    /** Stability of a newly founded country, −3…+3. */
+    @ConfigDoc("Stability of a newly founded country, −3…+3.")
     public int startingStability = 1;
-    /** Tax income per stability level, %: +3 gives +15%, −3 gives −15%. */
+    @ConfigDoc("Tax income per stability level, %: +3 gives +15%, −3 gives −15%.")
     public int stabilityTaxPercent = 5;
-    /** Progress points that move stability one level. Peace, war, debt and the rest add or take points every cycle. */
+    @ConfigDoc("Progress points that move stability one level. Peace, war, debt and the rest add or take points every cycle.")
     public int stabilityProgressPerLevel = 100;
-    /** Price of the leader's "restore order" action, $; multiplied by (stability + 4), so it is cheapest in a crisis. */
+    @ConfigDoc("Price of the leader's \"restore order\" action, $; multiplied by (stability + 4), so it is cheapest in a crisis.")
     public int stabilizeBaseCost = 1_000;
-    /** Stability progress that action gives. */
+    @ConfigDoc("Stability progress that action gives.")
     public int stabilizeProgress = 50;
-    /** Minimum time between two "restore order" actions, minutes. */
+    @ConfigDoc("Minimum time between two \"restore order\" actions, minutes.")
     public int stabilizeCooldownMinutes = 60;
-    /** Economy cycles a new chunk needs to become a core (80 = 4 hours at the default cycle). Lost cores stay remembered. */
+    @ConfigDoc("Economy cycles a new chunk needs to become a core (80 = 4 hours at the default cycle). Lost cores stay remembered.")
     public int coreCycles = 80;
-    /** Tax blocks on land that is not yet a core bring this share of their income, %. */
+    @ConfigDoc("Tax blocks on land that is not yet a core bring this share of their income, %.")
     public int nonCoreTaxPercent = 50;
-    /** Price of the first development level of a city, $; level n costs n times as much. */
+    @ConfigDoc("Price of the first development level of a city, $; level n costs n times as much.")
     public int developmentCost = 400;
-    /** Highest development a city can buy; tax blocks add up to 5 more on their own (one per two blocks). */
+    @ConfigDoc("Highest development a city can buy; tax blocks add up to 5 more on their own (one per two blocks).")
     public int maxDevelopment = 10;
-    /** Tax income of a city's tax blocks per development level, %. */
+    @ConfigDoc("Tax income of a city's tax blocks per development level, %.")
     public int developmentTaxPercent = 3;
-    /** Unrest (0–100) at which a city's mayor may secede whatever the federal tax. */
+    @ConfigDoc("Unrest (0–100) at which a city's mayor may secede whatever the federal tax.")
     public int unrestSecedeThreshold = 75;
-    /** Prestige moves toward zero by this many tenths of a percent every cycle (2 = 0.2%). */
+    @ConfigDoc("Prestige moves toward zero by this many tenths of a percent every cycle (2 = 0.2%).")
     public int prestigeDecayPerMille = 2;
-    /** How many in-game days the Ledger tab keeps for its graphs. */
+    @ConfigDoc("How many in-game days the Ledger tab keeps for its graphs.")
     public int ledgerHistoryDays = 30;
 
     // ── Statecraft: events, decisions, goals (0.5.1) ─────────────────────
-    /** Events, decisions and goals from datapacks. Off: none fire, none can be taken, ranks stay as they are. */
+    @ConfigSection("statecraft")
+    @ConfigDoc("Events, decisions and goals from datapacks. Off: none fire, none can be taken, ranks stay as they are.")
     public boolean statecraftEnabled = true;
-    /** At least this many economy cycles between two events of one country (10 = 30 minutes). */
+    @ConfigDoc("At least this many economy cycles between two events of one country (10 = 30 minutes).")
     public int eventMinGapCycles = 10;
-    /** Cycles the leader has to answer an event before its default option happens, unless the event sets its own. */
+    @ConfigDoc("Cycles the leader has to answer an event before its default option happens, unless the event sets its own.")
     public int eventTimeoutCycles = 10;
-    /** Events of one country that may wait for an answer at the same time. */
+    @ConfigDoc("Events of one country that may wait for an answer at the same time.")
     public int maxPendingEvents = 2;
-    /** Events fire only while at least one member of the country is online. */
+    @ConfigDoc("Events fire only while at least one member of the country is online.")
     public boolean eventsNeedOnlineMember = true;
-    /** Scales how often events happen, %: 200 = twice as often, 50 = half as often. */
+    @ConfigDoc("Scales how often events happen, %: 200 = twice as often, 50 = half as often.")
     public int eventFrequencyPercent = 100;
 
     // ── Villagers as citizens (0.5.1) ────────────────────────────────────
-    /** Vanilla villagers living inside a city become its citizens. */
+    @ConfigSection("villagers")
+    @ConfigDoc("Vanilla villagers living inside a city become its citizens.")
     public boolean villagerCitizensEnabled = true;
-    /** Tax every villager citizen brings its city per economy cycle, $ (before modifiers and the federal tax). */
+    @ConfigDoc("Tax every villager citizen brings its city per economy cycle, $ (before modifiers and the federal tax).")
     public int villagerTaxPerCycle = 2;
-    /** A villager runs in every mayor election of a city with at least villagerCandidateMinVillagers villagers. */
+    @ConfigDoc("A villager runs in every mayor election of a city with at least villagerCandidateMinVillagers villagers.")
     public boolean villagerCandidates = true;
+    @ConfigDoc("Villagers a city needs before a villager runs for mayor there.")
     public int villagerCandidateMinVillagers = 3;
 
+    // ── Ideologies and parties (0.5.2) ───────────────────────────────────
+    @ConfigSection("ideologies")
+    @ConfigDoc("Ideologies, political views and parties. Off: no ideology effects, no new parties, views are kept.")
+    public boolean ideologiesEnabled = true;
+    @ConfigDoc("\"classic\": a dozen ideologies with fixed effects. \"dynamic\": a country's ideology is named by the zone of its position among many (ideology_zones in datapacks), and its effects follow the position on each axis.")
+    @ConfigChoices({"classic", "dynamic"})
+    public String ideologyMode = "classic";
+    @ConfigDoc("Price of founding a party, $ from the founder's wallet to the treasury.")
+    public int partyCreationCost = 100;
+    @ConfigDoc("Most parties one country may have.")
+    public int maxPartiesPerCountry = 8;
+    @ConfigDoc("Economy cycles before a player may take the test or choose an ideology again.")
+    public int ideologyTestCooldownCycles = 20;
+    @ConfigDoc("Price of proclaiming an official ideology, $ from the treasury.")
+    public int ideologyProclaimCost = 1500;
+    @ConfigDoc("Economy cycles between two proclamations of a country.")
+    public int ideologyProclaimCooldownCycles = 100;
+    @ConfigDoc("Treasury money a printing press costs every economy cycle, $. Without the money it stands idle.")
+    public int printingPressCost = 10;
+
     // ── Guide ────────────────────────────────────────────────────────────
-    /** Give the in-game guide book to every player the first time they join. */
+    @ConfigSection("other")
+    @ConfigDoc("Give the in-game guide book to every player the first time they join.")
     public boolean giveGuideOnFirstJoin = true;
 
     // ── Updates ──────────────────────────────────────────────────────────
-    /** Once per launch the client asks Modrinth for a newer release of the mod and says so in chat. */
+    @ConfigSection("other")
+    @ConfigDoc("Once per launch the client asks Modrinth for a newer release of the mod and says so in chat.")
     public boolean checkForUpdates = true;
-    /** On joining a world or a server: a welcome the first time, then a line about supporting the mod on Ko-fi. */
+    @ConfigDoc("On joining a world or a server: a welcome the first time, then a line about supporting the mod on Ko-fi.")
     public boolean showSupportMessage = true;
 
     // ── Radar ────────────────────────────────────────────────────────────
-    /** Radar detection radius, chunks. */
+    @ConfigSection("maps")
+    @ConfigDoc("Radar detection radius, chunks.")
     public int radarRangeChunks = 5;
-    /** How often radars check for enemies, ticks. */
+    @ConfigDoc("How often radars check for enemies, ticks.")
     public int radarCheckTicks = 100;
 
     public static PoliticsConfig get() {
@@ -425,6 +470,17 @@ public final class PoliticsConfig {
         ledgerHistoryDays      = clamp(ledgerHistoryDays, 2, 365);
         radarRangeChunks       = clamp(radarRangeChunks, 1, 32);
         radarCheckTicks        = Math.max(20, radarCheckTicks);
+        partyCreationCost      = Math.max(0, partyCreationCost);
+        maxPartiesPerCountry   = clamp(maxPartiesPerCountry, 0, 50);
+        ideologyTestCooldownCycles = Math.max(0, ideologyTestCooldownCycles);
+        ideologyProclaimCost   = Math.max(0, ideologyProclaimCost);
+        ideologyProclaimCooldownCycles = Math.max(0, ideologyProclaimCooldownCycles);
+        printingPressCost      = Math.max(0, printingPressCost);
+        if (!"dynamic".equalsIgnoreCase(ideologyMode)) ideologyMode = "classic";
+    }
+
+    public boolean isDynamicIdeologies() {
+        return "dynamic".equalsIgnoreCase(ideologyMode);
     }
 
     private static java.util.Map<String, java.util.List<String>> defaultRolePermissions() {
@@ -443,10 +499,150 @@ public final class PoliticsConfig {
         try {
             Files.createDirectories(path.getParent());
             try (Writer writer = Files.newBufferedWriter(path, StandardCharsets.UTF_8)) {
-                GSON.toJson(config, writer);
+                writer.write(commented(config));
             }
         } catch (IOException e) {
             Politicsmod.LOGGER.error("Could not write {}", path, e);
+        }
+    }
+
+    // ── Sections, comments and the settings screen ───────────────────────
+
+    /** Section ids in the order of the file and the settings screen. */
+    public static final java.util.List<String> SECTIONS = java.util.List.of("territory", "economy", "wallets", "market",
+            "diplomacy", "protection", "politics", "realm", "statecraft", "villagers", "ideologies", "settlements", "maps", "other");
+
+    /** English section titles for the file. */
+    private static final java.util.Map<String, String> SECTION_TITLES = java.util.Map.ofEntries(
+            java.util.Map.entry("territory", "Territory"), java.util.Map.entry("economy", "Economy, exchange and debt"),
+            java.util.Map.entry("wallets", "Personal wallets and salaries"), java.util.Map.entry("market", "Market"),
+            java.util.Map.entry("diplomacy", "Diplomacy, war and sieges"), java.util.Map.entry("protection", "Protection, plots and roles"),
+            java.util.Map.entry("politics", "Elections and laws"), java.util.Map.entry("realm", "Realm: stability, legitimacy, prestige, development"),
+            java.util.Map.entry("statecraft", "Events, decisions and goals"), java.util.Map.entry("villagers", "Villagers as citizens"),
+            java.util.Map.entry("ideologies", "Ideologies and parties"), java.util.Map.entry("settlements", "Settlement mods (MineColonies, Millénaire)"),
+            java.util.Map.entry("maps", "Maps and radar"), java.util.Map.entry("other", "News, guide and updates"));
+
+    /**
+     * One value of the config.
+     *
+     * @param choices words a text value may take, empty for any
+     */
+    public record Entry(java.lang.reflect.Field field, String section, String doc, String[] choices) {
+        public String name() {
+            return field.getName();
+        }
+
+        public Class<?> type() {
+            return field.getType();
+        }
+
+        public Object get(PoliticsConfig c) {
+            try {
+                return field.get(c);
+            } catch (IllegalAccessException e) {
+                throw new IllegalStateException(e);
+            }
+        }
+    }
+
+    private static java.util.List<Entry> entries;
+
+    /** Every documented value, in the order of the class. */
+    public static java.util.List<Entry> entries() {
+        if (entries == null) {
+            java.util.List<Entry> list = new java.util.ArrayList<>();
+            String section = "other";
+            for (java.lang.reflect.Field f : PoliticsConfig.class.getDeclaredFields()) {
+                ConfigDoc doc = f.getAnnotation(ConfigDoc.class);
+                if (doc == null || java.lang.reflect.Modifier.isStatic(f.getModifiers())) continue;
+                ConfigSection sec = f.getAnnotation(ConfigSection.class);
+                if (sec != null) section = sec.value();
+                ConfigChoices choices = f.getAnnotation(ConfigChoices.class);
+                list.add(new Entry(f, section, doc.value(), choices == null ? new String[0] : choices.value()));
+            }
+            entries = java.util.List.copyOf(list);
+        }
+        return entries;
+    }
+
+    /** The file: JSON with a comment above every value (Gson reads comments in lenient mode). */
+    private static String commented(PoliticsConfig config) {
+        com.google.gson.JsonObject tree = GSON.toJsonTree(config).getAsJsonObject();
+        StringBuilder out = new StringBuilder("{\n");
+        comment(out, "PoliticsMod server config. Lines starting with // are comments and are ignored.");
+        comment(out, "Change a value, save the file and run /politicsmod reload (or restart). Operators can also edit everything in game: /politicsmod config.");
+        comment(out, "Do not change configVersion: it tells the mod which defaults this file was written with.");
+        out.append("  \"configVersion\": ").append(config.configVersion);
+        for (String section : SECTIONS) {
+            boolean first = true;
+            for (Entry e : entries()) {
+                if (!e.section().equals(section) || !tree.has(e.name())) continue;
+                out.append(",\n");
+                if (first) {
+                    out.append("\n  // ── ").append(SECTION_TITLES.getOrDefault(section, section)).append(" ──\n");
+                    first = false;
+                }
+                comment(out, e.doc() + (e.choices().length > 0 ? " Values: " + String.join(", ", e.choices()) + "." : "")
+                        + " Default: " + GSON.toJson(GSON.toJsonTree(e.get(DEFAULTS))).replaceAll("\\s+", " ") + ".");
+                out.append("  \"").append(e.name()).append("\": ").append(GSON.toJson(tree.get(e.name())).replace("\n", "\n  "));
+            }
+        }
+        return out.append("\n}\n").toString();
+    }
+
+    private static final PoliticsConfig DEFAULTS = new PoliticsConfig();
+
+    /** Adds "  // text" lines, wrapped at about 110 characters. */
+    private static void comment(StringBuilder out, String text) {
+        StringBuilder line = new StringBuilder();
+        String[] words = text.split(" ");
+        for (int i = 0; i < words.length; i++) {
+            String word = words[i];
+            // Keep a short tail ("Default: 2.") on the line instead of leaving it alone below
+            int rest = 0;
+            for (int k = i; k < words.length; k++) rest += words[k].length() + 1;
+            boolean tail = rest <= 16 && line.length() + rest <= 120;
+            if (line.length() > 0 && line.length() + word.length() + 1 > 106 && !tail) {
+                out.append("  // ").append(line).append('\n');
+                line.setLength(0);
+            }
+            if (line.length() > 0) line.append(' ');
+            line.append(word);
+        }
+        if (line.length() > 0) out.append("  // ").append(line).append('\n');
+    }
+
+    /** The current values as compact JSON, for the settings screen. */
+    public static String toJson() {
+        return new Gson().toJson(instance);
+    }
+
+    /** The default values as compact JSON. */
+    public static String defaultsJson() {
+        return new Gson().toJson(new PoliticsConfig());
+    }
+
+    /**
+     * Applies values changed in the settings screen (a JSON object of field name -> value), checks them like a
+     * loaded file and saves. Returns null when done, otherwise what went wrong.
+     */
+    public static String apply(String changes) {
+        try {
+            com.google.gson.JsonObject delta = JsonParser.parseString(changes).getAsJsonObject();
+            com.google.gson.JsonObject tree = GSON.toJsonTree(instance).getAsJsonObject();
+            java.util.Set<String> known = new java.util.HashSet<>();
+            for (Entry e : entries()) known.add(e.name());
+            for (java.util.Map.Entry<String, com.google.gson.JsonElement> e : delta.entrySet()) {
+                if (known.contains(e.getKey())) tree.add(e.getKey(), e.getValue());
+            }
+            PoliticsConfig next = GSON.fromJson(tree, PoliticsConfig.class);
+            next.configVersion = CURRENT_VERSION;
+            next.validate();
+            instance = next;
+            save(PlatformHelper.getConfigDirectory().resolve(FILE_NAME), next);
+            return null;
+        } catch (RuntimeException e) {
+            return String.valueOf(e.getMessage());
         }
     }
 }

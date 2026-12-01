@@ -164,21 +164,48 @@ public final class ClientHudSettings {
             if (json.has("hudPosition")) position = Position.valueOf(json.get("hudPosition").getAsString().toUpperCase(Locale.ROOT));
             if (json.has("hudStyle")) style = Style.valueOf(json.get("hudStyle").getAsString().toUpperCase(Locale.ROOT));
             if (json.has("hudScale")) scale = Math.max(50, Math.min(200, json.get("hudScale").getAsInt()));
+            if (json.has("borderStyle")) ClientPoliticsData.setBorderStyle(Math.max(0, json.get("borderStyle").getAsInt()));
         } catch (Exception e) {
             Politicsmod.LOGGER.warn("Could not read {}: {}", FILE_NAME, e.getMessage());
         }
     }
 
+    /** Border look (0 lines, 1 walls, 2 corners), kept with the HUD settings. */
+    public static int borderStyle() {
+        if (!loaded) load();
+        return ClientPoliticsData.borderStyle;
+    }
+
+    public static void setBorderStyle(int style) {
+        if (!loaded) load(); // so the other settings are not lost when this one is saved
+        ClientPoliticsData.setBorderStyle(style);
+        save();
+    }
+
     private static void save() {
-        JsonObject json = new JsonObject();
-        json.addProperty("hudMode", mode.key());
-        json.addProperty("hudPosition", position.name().toLowerCase(Locale.ROOT));
-        json.addProperty("hudStyle", style.name().toLowerCase(Locale.ROOT));
-        json.addProperty("hudScale", scale);
+        String text = """
+                {
+                  // PoliticsMod settings of this player (client side). Lines starting with // are comments.
+                  // They can also be changed in game: the HUD key (H by default) or the mod settings screen.
+
+                  // When the country panel shows: always, territory (only on a country's land), banner (only a big
+                  // name when entering a country or city), off.
+                  "hudMode": "%s",
+                  // Where the panel sits: top_left, top_center, top_right, middle_left, middle_right, bottom_right.
+                  "hudPosition": "%s",
+                  // How the panel looks: card, compact (one line), text (no background).
+                  "hudStyle": "%s",
+                  // Panel size, %% (50-200).
+                  "hudScale": %d,
+                  // How country borders are drawn: 0 lines, 1 walls, 2 corners.
+                  "borderStyle": %d
+                }
+                """.formatted(mode.key(), position.name().toLowerCase(Locale.ROOT), style.name().toLowerCase(Locale.ROOT),
+                scale, ClientPoliticsData.borderStyle);
         try {
             Files.createDirectories(path().getParent());
             try (Writer writer = Files.newBufferedWriter(path(), StandardCharsets.UTF_8)) {
-                GSON.toJson(json, writer);
+                writer.write(text);
             }
         } catch (Exception e) {
             Politicsmod.LOGGER.warn("Could not write {}: {}", FILE_NAME, e.getMessage());

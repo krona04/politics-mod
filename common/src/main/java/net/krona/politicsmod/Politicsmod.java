@@ -28,6 +28,7 @@ public final class Politicsmod {
         ModNetworking.register();
         ModEvents.register();
         net.krona.politicsmod.statecraft.Statecraft.register();
+        net.krona.politicsmod.ideology.Ideologies.register();
 
         LOGGER.info("PoliticsMod initialised");
     }

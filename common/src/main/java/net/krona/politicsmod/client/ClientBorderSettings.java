@@ -19,7 +19,7 @@ public final class ClientBorderSettings {
     }
 
     public static void cycleStyle() {
-        ClientPoliticsData.setBorderStyle(ClientPoliticsData.borderStyle + 1);
+        ClientHudSettings.setBorderStyle(ClientHudSettings.borderStyle() + 1);
         String styleKey = switch (ClientPoliticsData.borderStyle) {
             case 1 -> "command.politicsmod.borders.style.walls";
             case 2 -> "command.politicsmod.borders.style.corners";

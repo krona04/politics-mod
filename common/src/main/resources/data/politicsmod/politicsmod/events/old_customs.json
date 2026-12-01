@@ -1,0 +1,41 @@
+{
+  "mean_time": 130,
+  "conditions": [
+    {
+      "type": "ideologies_enabled",
+      "hidden": true
+    },
+    {
+      "type": "treasury",
+      "min": 300
+    }
+  ],
+  "options": [
+    {
+      "effects": [
+        {
+          "type": "treasury",
+          "amount": -300
+        },
+        {
+          "type": "shift_axis",
+          "axis": "society",
+          "amount": -15
+        },
+        {
+          "type": "legitimacy",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "effects": [
+        {
+          "type": "shift_axis",
+          "axis": "society",
+          "amount": 5
+        }
+      ]
+    }
+  ]
+}

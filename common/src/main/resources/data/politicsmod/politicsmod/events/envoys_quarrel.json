@@ -1,0 +1,41 @@
+{
+  "mean_time": 150,
+  "conditions": [
+    {
+      "type": "ideologies_enabled",
+      "hidden": true
+    },
+    {
+      "type": "distant_partners",
+      "min": 1
+    }
+  ],
+  "options": [
+    {
+      "effects": [
+        {
+          "type": "treasury",
+          "amount": -200
+        },
+        {
+          "type": "shift_axis",
+          "axis": "diplomacy",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "effects": [
+        {
+          "type": "prestige",
+          "amount": 2
+        },
+        {
+          "type": "shift_axis",
+          "axis": "diplomacy",
+          "amount": -10
+        }
+      ]
+    }
+  ]
+}

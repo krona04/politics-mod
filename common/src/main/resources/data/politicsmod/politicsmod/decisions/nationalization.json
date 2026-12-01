@@ -1,0 +1,35 @@
+{
+  "order": 100,
+  "cost": 1500,
+  "potential": [
+    {
+      "type": "ideologies_enabled",
+      "hidden": true
+    }
+  ],
+  "conditions": [
+    {
+      "type": "axis",
+      "axis": "economy",
+      "min": -70
+    }
+  ],
+  "cooldown": 150,
+  "effects": [
+    {
+      "type": "shift_axis",
+      "axis": "economy",
+      "amount": -25
+    },
+    {
+      "type": "modifier",
+      "modifier": "tax_income",
+      "value": 10,
+      "cycles": 100
+    },
+    {
+      "type": "stability",
+      "amount": -10
+    }
+  ]
+}

@@ -33,7 +33,7 @@
     <form class="version-filters" aria-label="Libérer les filtres" hidden>
       <div><label for="minecraft">Version Minecraft</label><select name="minecraft" id="minecraft"><option value="">Toutes les versions</option><option value="1.21.1">1.21.1</option><option value="1.20.1">1.20.1</option></select></div>
       <div><label for="loader">Chargeur de mods</label><select name="loader" id="loader"><option value="">Tous les chargeurs</option><option value="fabric">Fabric</option><option value="forge">Forge</option><option value="neoforge">NeoForge</option></select></div>
-      <div><label for="release">PolitiqueVersion Mod</label><select name="release" id="release"><option value="">Toutes les versions</option><option value="v0-5-1">0.5.1</option><option value="v0-5">0.5</option><option value="v0-4-1">0.4.1</option><option value="v0-4">0.4</option><option value="v0-3">0.3</option><option value="v0-2">0.2</option><option value="v0-1">0.1</option></select></div>
+      <div><label for="release">PolitiqueVersion Mod</label><select name="release" id="release"><option value="">Toutes les versions</option><option value="v0-5-2">0.5.2</option><option value="v0-5-1">0.5.1</option><option value="v0-5">0.5</option><option value="v0-4-1">0.4.1</option><option value="v0-4">0.4</option><option value="v0-3">0.3</option><option value="v0-2">0.2</option><option value="v0-1">0.1</option></select></div>
       <button type="reset" class="button secondary">Réinitialiser</button>
     </form>
     <div class="versions-subhead">
@@ -42,6 +42,20 @@
     </div>
     <div class="empty-releases" hidden><p>Il n'y a pas d'assemblages pour ces filtres. Choisissez une autre version ou réinitialisez les filtres.</p></div>
     <div class="release-list">
+      <!-- Draft of the next release. On release: set the date in <time>, move the "latest" badge here from 0.5.1. -->
+      <article id="v0-5-2" class="release-card" data-release="v0-5-2" aria-labelledby="title-v0-5-2">
+        <header class="release-header">
+          <div class="release-meta"><span class="release-badge">En développement</span></div>
+          <h2 id="title-v0-5-2">PoliticsMod 0.5.2</h2>
+          <p>Idéologies</p>
+        </header>
+        <ul class="release-files" aria-label="Fichiers à télécharger"><li data-build data-minecraft="1.20.1" data-loader="fabric"><span><strong>Fabric</strong><span class="build-mc">Minecraft 1.20.1</span></span><a href="https://github.com/krona04/politics-mod/releases/download/v0.5.2/politicsmod-fabric-1.20.1-0.5.2.jar" aria-label="Téléchargez PoliticsMod 0.5.2 pour Fabric et Minecraft 1.20.1" title="politicsmod-fabric-1.20.1-0.5.2.jar">Télécharger .jar</a></li><li data-build data-minecraft="1.21.1" data-loader="fabric"><span><strong>Fabric</strong><span class="build-mc">Minecraft 1.21.1</span></span><a href="https://github.com/krona04/politics-mod/releases/download/v0.5.2/politicsmod-fabric-1.21.1-0.5.2.jar" aria-label="Téléchargez PoliticsMod 0.5.2 pour Fabric et Minecraft 1.21.1" title="politicsmod-fabric-1.21.1-0.5.2.jar">Télécharger .jar</a></li><li data-build data-minecraft="1.20.1" data-loader="forge"><span><strong>Forge</strong><span class="build-mc">Minecraft 1.20.1</span></span><a href="https://github.com/krona04/politics-mod/releases/download/v0.5.2/politicsmod-forge-1.20.1-0.5.2.jar" aria-label="Téléchargez PoliticsMod 0.5.2 pour Forge et Minecraft 1.20.1" title="politicsmod-forge-1.20.1-0.5.2.jar">Télécharger .jar</a></li><li data-build data-minecraft="1.21.1" data-loader="neoforge"><span><strong>NeoForge</strong><span class="build-mc">Minecraft 1.21.1</span></span><a href="https://github.com/krona04/politics-mod/releases/download/v0.5.2/politicsmod-neoforge-1.21.1-0.5.2.jar" aria-label="Téléchargez PoliticsMod 0.5.2 pour NeoForge et Minecraft 1.21.1" title="politicsmod-neoforge-1.21.1-0.5.2.jar">Télécharger .jar</a></li></ul>
+        <details class="release-changes">
+          <summary>Journal des modifications</summary>
+          <ul><li>Les pays et les gens ont désormais des opinions politiques sur quatre axes. Lois, impôts, guerres et alliances déplacent un pays, et chaque changement est expliqué.</li><li>Treize idéologies réelles avec leurs propres bonus et malus. Le dirigeant peut proclamer un cap officiel.</li><li>Nouveau mode dynamique : 167 zones nommées d'après de vrais courants politiques, et des effets qui suivent la position exacte du pays.</li><li>Un test politique de 20 affirmations, des partis de joueurs, des villageois avec des opinions, ainsi que des événements et décisions sur les idéologies.</li><li>Une fenêtre de paramètres pour tout le mod, et des commentaires au-dessus de chaque valeur dans les fichiers de configuration.</li><li>Toutes les nouveautés sont traduites dans les 20 langues.</li></ul>
+          <a href="https://github.com/krona04/politics-mod/releases/tag/v0.5.2">Liste complète des modifications sur GitHub</a>
+        </details>
+      </article>
       <article id="v0-5-1" class="release-card" data-release="v0-5-1" aria-labelledby="title-v0-5-1">
         <header class="release-header">
           <div class="release-meta"><time datetime="2026-11-17">2026-11-17</time><span class="release-badge">Dernière version</span></div>

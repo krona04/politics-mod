@@ -33,6 +33,7 @@ public abstract class DashboardTab {
         this.y = y;
         this.w = w;
         this.h = h;
+        widgets.clear();
         addWidgets();
         update();
     }
@@ -88,6 +89,10 @@ public abstract class DashboardTab {
 
     /** Called by the screen after everything else: the tooltip of the area under the mouse, the last one drawn wins. */
     public final void renderHover(GuiGraphics g, int mx, int my) {
+        // A widget under the mouse (a button with its own tooltip) wins over the card behind it
+        for (AbstractWidget wdg : widgets) {
+            if (wdg.visible && wdg.isMouseOver(mx, my)) return;
+        }
         for (int i = hovers.size() - 1; i >= 0; i--) {
             Hover h = hovers.get(i);
             if (mx >= h.x && mx < h.x + h.w && my >= h.y && my < h.y + h.h) {
@@ -100,7 +105,10 @@ public abstract class DashboardTab {
         }
     }
 
+    private final List<AbstractWidget> widgets = new ArrayList<>();
+
     protected <T extends AbstractWidget> T add(T widget) {
+        widgets.add(widget);
         return screen.addTabWidget(widget);
     }
 
@@ -110,6 +118,21 @@ public abstract class DashboardTab {
 
     protected void loading(GuiGraphics g) {
         g.drawCenteredString(font, Component.translatable("gui.politicsmod.dashboard.loading"), x + w / 2, y + h / 2 - 4, 0xFF9AA0AA);
+    }
+
+    /**
+     * A small square in an ideology's colour, with its name on hover over the given area. Nothing when ideologies are
+     * off or the id is empty.
+     */
+    protected void ideologyMark(GuiGraphics g, String id, int mx, int my, int hx, int hy, int hw, int hh, Component... more) {
+        CountryDetailsPayload d = details();
+        net.krona.politicsmod.ideology.IdeologyView.Entry e = d == null ? null : d.ideology().entry(id);
+        if (e == null) return;
+        g.fill(mx, my, mx + 5, my + 5, 0xFF000000 | e.color());
+        List<Component> lines = new ArrayList<>();
+        lines.add(Component.translatable(e.name()).withStyle(s -> s.withColor(e.color())));
+        lines.addAll(List.of(more));
+        hover(hx, hy, hw, hh, lines);
     }
 
     protected static int clampScroll(int scroll, int size, int rows) {

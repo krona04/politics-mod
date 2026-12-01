@@ -1,0 +1,17 @@
+{
+  "order": 30,
+  "color": "E8577E",
+  "position": [
+    -30,
+    40,
+    40,
+    40
+  ],
+  "modifiers": {
+    "unrest": -8,
+    "tax_income": -5
+  },
+  "dislikes": [
+    "martial_law"
+  ]
+}

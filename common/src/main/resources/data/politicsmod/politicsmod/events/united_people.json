@@ -1,0 +1,43 @@
+{
+  "mean_time": 110,
+  "conditions": [
+    {
+      "type": "ideologies_enabled",
+      "hidden": true
+    },
+    {
+      "type": "agreement",
+      "min": 70
+    },
+    {
+      "type": "population",
+      "min": 5
+    }
+  ],
+  "options": [
+    {
+      "effects": [
+        {
+          "type": "treasury",
+          "amount": -300
+        },
+        {
+          "type": "legitimacy",
+          "amount": 5
+        },
+        {
+          "type": "prestige",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "effects": [
+        {
+          "type": "legitimacy",
+          "amount": 1
+        }
+      ]
+    }
+  ]
+}

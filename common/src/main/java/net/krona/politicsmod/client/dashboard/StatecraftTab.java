@@ -20,7 +20,7 @@ import java.util.List;
  */
 public class StatecraftTab extends DashboardTab {
     private static final int PAGE_EVENTS = 0, PAGE_DECISIONS = 1, PAGE_GOALS = 2;
-    private static final int MAX_OPTIONS = 4;
+    private static final int MAX_OPTIONS = 6;
     private static final int BTN_H = 15;
     private static final int ROW_H = 13;
 

@@ -1,0 +1,49 @@
+{
+  "mean_time": 130,
+  "conditions": [
+    {
+      "type": "ideologies_enabled",
+      "hidden": true
+    },
+    {
+      "type": "treasury",
+      "min": 400
+    }
+  ],
+  "options": [
+    {
+      "effects": [
+        {
+          "type": "treasury",
+          "amount": -400
+        },
+        {
+          "type": "prestige",
+          "amount": 3
+        },
+        {
+          "type": "shift_axis",
+          "axis": "diplomacy",
+          "amount": -10
+        }
+      ]
+    },
+    {
+      "effects": [
+        {
+          "type": "treasury",
+          "amount": -400
+        },
+        {
+          "type": "shift_axis",
+          "axis": "society",
+          "amount": 10
+        },
+        {
+          "type": "legitimacy",
+          "amount": 3
+        }
+      ]
+    }
+  ]
+}

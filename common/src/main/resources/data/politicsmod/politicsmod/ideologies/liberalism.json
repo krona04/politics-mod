@@ -1,0 +1,21 @@
+{
+  "order": 10,
+  "color": "F2C230",
+  "position": [
+    40,
+    50,
+    50,
+    40
+  ],
+  "modifiers": {
+    "embassy_income": 20,
+    "siege_defense": -10
+  },
+  "likes": [
+    "free_trade"
+  ],
+  "dislikes": [
+    "martial_law",
+    "closed_borders"
+  ]
+}

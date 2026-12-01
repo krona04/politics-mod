@@ -121,6 +121,11 @@ public class CountryDashboardScreen extends PoliticsScreen {
         refreshInTicks = REFRESH_DELAY_TICKS;
     }
 
+    /** Lays out the current tab again, for tabs that switch between pages. */
+    public void rebuildTab() {
+        rebuildWidgets();
+    }
+
     /** Asks for fresh data shortly, after the server has handled a packet. */
     public void refreshSoon() {
         refreshInTicks = REFRESH_DELAY_TICKS;

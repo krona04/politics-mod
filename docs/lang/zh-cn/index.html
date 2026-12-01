@@ -3,84 +3,89 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="PoliticsMod 在 Minecraft Java 版中添加了国家、城市、经济和外交。特点、安装和成品组件。">
   <meta name="theme-color" content="#0c1110">
-  <title>PoliticsMod — 在 Minecraft 中建立国家</title>
+  <meta name="description" content="PoliticsMod将国家,城市,经济,选举,意识形态和外交添加到 Minecraft. Fabric, Forge和 NeoForge, Minecraft 1.21.1和 1.20.1.">
+  <title>PoliticsMod 建立自己的国家 Minecraft</title>
   <link rel="icon" href="../../assets/icon.webp" type="image/webp">
   <link rel="stylesheet" href="../../styles.css">
-<link rel="alternate" hreflang="cs-cz" href="../cs-cz/index.html"><link rel="alternate" hreflang="de-de" href="../de-de/index.html"><link rel="alternate" hreflang="en-us" href="../en-us/index.html"><link rel="alternate" hreflang="es-es" href="../es-es/index.html"><link rel="alternate" hreflang="fr-fr" href="../fr-fr/index.html"><link rel="alternate" hreflang="id-id" href="../id-id/index.html"><link rel="alternate" hreflang="it-it" href="../it-it/index.html"><link rel="alternate" hreflang="ja-jp" href="../ja-jp/index.html"><link rel="alternate" hreflang="ko-kr" href="../ko-kr/index.html"><link rel="alternate" hreflang="nl-nl" href="../nl-nl/index.html"><link rel="alternate" hreflang="pl-pl" href="../pl-pl/index.html"><link rel="alternate" hreflang="pt-br" href="../pt-br/index.html"><link rel="alternate" hreflang="pt-pt" href="../pt-pt/index.html"><link rel="alternate" hreflang="ru-ru" href="../ru-ru/index.html"><link rel="alternate" hreflang="sv-se" href="../sv-se/index.html"><link rel="alternate" hreflang="tr-tr" href="../tr-tr/index.html"><link rel="alternate" hreflang="uk-ua" href="../uk-ua/index.html"><link rel="alternate" hreflang="vi-vn" href="../vi-vn/index.html"><link rel="alternate" hreflang="zh-cn" href="index.html"><link rel="alternate" hreflang="zh-tw" href="../zh-tw/index.html"><script src="../../language.js" defer data-site-root="../../" data-page="index.html" data-auto-locale="false"></script></head>
+  <link rel="stylesheet" href="../../site.css">
+<link rel="alternate" hreflang="cs-cz" href="../cs-cz/index.html"><link rel="alternate" hreflang="de-de" href="../de-de/index.html"><link rel="alternate" hreflang="en-us" href="../en-us/index.html"><link rel="alternate" hreflang="es-es" href="../es-es/index.html"><link rel="alternate" hreflang="fr-fr" href="../fr-fr/index.html"><link rel="alternate" hreflang="id-id" href="../id-id/index.html"><link rel="alternate" hreflang="it-it" href="../it-it/index.html"><link rel="alternate" hreflang="ja-jp" href="../ja-jp/index.html"><link rel="alternate" hreflang="ko-kr" href="../ko-kr/index.html"><link rel="alternate" hreflang="nl-nl" href="../nl-nl/index.html"><link rel="alternate" hreflang="pl-pl" href="../pl-pl/index.html"><link rel="alternate" hreflang="pt-br" href="../pt-br/index.html"><link rel="alternate" hreflang="pt-pt" href="../pt-pt/index.html"><link rel="alternate" hreflang="ru-ru" href="../ru-ru/index.html"><link rel="alternate" hreflang="sv-se" href="../sv-se/index.html"><link rel="alternate" hreflang="tr-tr" href="../tr-tr/index.html"><link rel="alternate" hreflang="uk-ua" href="../uk-ua/index.html"><link rel="alternate" hreflang="vi-vn" href="../vi-vn/index.html"><link rel="alternate" hreflang="zh-cn" href="../zh-cn/index.html"><link rel="alternate" hreflang="zh-tw" href="../zh-tw/index.html"><script src="../../language.js" defer data-site-root="../../" data-page="index.html" data-auto-locale="false"></script></head>
 <body class="landing">
-  <a class="skip-link" href="#main">前往内容</a>
+  <a class="skip-link" href="#main">跳转到内容</a>
   <header class="site-header" id="top">
     <div class="wrap header-inner">
       <a class="brand" href="#top"><img src="../../assets/icon.webp" width="36" height="36" alt="">PoliticsMod</a>
-      <nav aria-label="主导航">
-        <a href="#features">特点</a>
+      <nav aria-label="主要导航">
+        <a href="#features">特性</a>
         <a href="./versions.html">版本</a>
         <a href="./wiki/index.html">维基</a>
         <a href="#install">安装</a>
         <a href="https://github.com/krona04/politics-mod">GitHub</a>
       </nav>
-    <details class="language-menu"><summary aria-label="语言: 简体中文"><span lang="zh-cn">简体中文</span></summary><ul><li><a lang="cs-cz" hreflang="cs-cz" href="../cs-cz/index.html" aria-label="Čeština" data-locale="cs-cz">Čeština</a></li><li><a lang="de-de" hreflang="de-de" href="../de-de/index.html" aria-label="Deutsch" data-locale="de-de">Deutsch</a></li><li><a lang="en-us" hreflang="en-us" href="../en-us/index.html" aria-label="English" data-locale="en-us">English</a></li><li><a lang="es-es" hreflang="es-es" href="../es-es/index.html" aria-label="Español" data-locale="es-es">Español</a></li><li><a lang="fr-fr" hreflang="fr-fr" href="../fr-fr/index.html" aria-label="Français" data-locale="fr-fr">Français</a></li><li><a lang="id-id" hreflang="id-id" href="../id-id/index.html" aria-label="Bahasa Indonesia" data-locale="id-id">Bahasa Indonesia</a></li><li><a lang="it-it" hreflang="it-it" href="../it-it/index.html" aria-label="Italiano" data-locale="it-it">Italiano</a></li><li><a lang="ja-jp" hreflang="ja-jp" href="../ja-jp/index.html" aria-label="日本語" data-locale="ja-jp">日本語</a></li><li><a lang="ko-kr" hreflang="ko-kr" href="../ko-kr/index.html" aria-label="한국어" data-locale="ko-kr">한국어</a></li><li><a lang="nl-nl" hreflang="nl-nl" href="../nl-nl/index.html" aria-label="Nederlands" data-locale="nl-nl">Nederlands</a></li><li><a lang="pl-pl" hreflang="pl-pl" href="../pl-pl/index.html" aria-label="Polski" data-locale="pl-pl">Polski</a></li><li><a lang="pt-br" hreflang="pt-br" href="../pt-br/index.html" aria-label="Português (Brasil)" data-locale="pt-br">Português (Brasil)</a></li><li><a lang="pt-pt" hreflang="pt-pt" href="../pt-pt/index.html" aria-label="Português (Portugal)" data-locale="pt-pt">Português (Portugal)</a></li><li><a lang="ru-ru" hreflang="ru-ru" href="../ru-ru/index.html" aria-label="Русский" data-locale="ru-ru">Русский</a></li><li><a lang="sv-se" hreflang="sv-se" href="../sv-se/index.html" aria-label="Svenska" data-locale="sv-se">Svenska</a></li><li><a lang="tr-tr" hreflang="tr-tr" href="../tr-tr/index.html" aria-label="Türkçe" data-locale="tr-tr">Türkçe</a></li><li><a lang="uk-ua" hreflang="uk-ua" href="../uk-ua/index.html" aria-label="Українська" data-locale="uk-ua">Українська</a></li><li><a lang="vi-vn" hreflang="vi-vn" href="../vi-vn/index.html" aria-label="Tiếng Việt" data-locale="vi-vn">Tiếng Việt</a></li><li><a lang="zh-cn" hreflang="zh-cn" href="index.html" aria-label="简体中文" data-locale="zh-cn" aria-current="true">简体中文</a></li><li><a lang="zh-tw" hreflang="zh-tw" href="../zh-tw/index.html" aria-label="繁體中文" data-locale="zh-tw">繁體中文</a></li></ul></details></div>
+    <details class="language-menu"><summary aria-label="语言: 简体中文"><span lang="zh-cn">简体中文</span></summary><ul><li><a lang="cs-cz" hreflang="cs-cz" href="../cs-cz/index.html" aria-label="Čeština" data-locale="cs-cz">Čeština</a></li><li><a lang="de-de" hreflang="de-de" href="../de-de/index.html" aria-label="Deutsch" data-locale="de-de">Deutsch</a></li><li><a lang="en-us" hreflang="en-us" href="../en-us/index.html" aria-label="English" data-locale="en-us">English</a></li><li><a lang="es-es" hreflang="es-es" href="../es-es/index.html" aria-label="Español" data-locale="es-es">Español</a></li><li><a lang="fr-fr" hreflang="fr-fr" href="../fr-fr/index.html" aria-label="Français" data-locale="fr-fr">Français</a></li><li><a lang="id-id" hreflang="id-id" href="../id-id/index.html" aria-label="Bahasa Indonesia" data-locale="id-id">Bahasa Indonesia</a></li><li><a lang="it-it" hreflang="it-it" href="../it-it/index.html" aria-label="Italiano" data-locale="it-it">Italiano</a></li><li><a lang="ja-jp" hreflang="ja-jp" href="../ja-jp/index.html" aria-label="日本語" data-locale="ja-jp">日本語</a></li><li><a lang="ko-kr" hreflang="ko-kr" href="../ko-kr/index.html" aria-label="한국어" data-locale="ko-kr">한국어</a></li><li><a lang="nl-nl" hreflang="nl-nl" href="../nl-nl/index.html" aria-label="Nederlands" data-locale="nl-nl">Nederlands</a></li><li><a lang="pl-pl" hreflang="pl-pl" href="../pl-pl/index.html" aria-label="Polski" data-locale="pl-pl">Polski</a></li><li><a lang="pt-br" hreflang="pt-br" href="../pt-br/index.html" aria-label="Português (Brasil)" data-locale="pt-br">Português (Brasil)</a></li><li><a lang="pt-pt" hreflang="pt-pt" href="../pt-pt/index.html" aria-label="Português (Portugal)" data-locale="pt-pt">Português (Portugal)</a></li><li><a lang="ru-ru" hreflang="ru-ru" href="../ru-ru/index.html" aria-label="Русский" data-locale="ru-ru">Русский</a></li><li><a lang="sv-se" hreflang="sv-se" href="../sv-se/index.html" aria-label="Svenska" data-locale="sv-se">Svenska</a></li><li><a lang="tr-tr" hreflang="tr-tr" href="../tr-tr/index.html" aria-label="Türkçe" data-locale="tr-tr">Türkçe</a></li><li><a lang="uk-ua" hreflang="uk-ua" href="../uk-ua/index.html" aria-label="Українська" data-locale="uk-ua">Українська</a></li><li><a lang="vi-vn" hreflang="vi-vn" href="../vi-vn/index.html" aria-label="Tiếng Việt" data-locale="vi-vn">Tiếng Việt</a></li><li><a lang="zh-cn" hreflang="zh-cn" href="../zh-cn/index.html" aria-label="简体中文" data-locale="zh-cn" aria-current="true">简体中文</a></li><li><a lang="zh-tw" hreflang="zh-tw" href="../zh-tw/index.html" aria-label="繁體中文" data-locale="zh-tw">繁體中文</a></li></ul></details></div>
   </header>
 
   <main id="main">
     <section class="wrap hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow">Minecraft Java 版 Mod</p>
+        <p class="eyebrow">适用于Minecraft:Java Edition的模特</p>
         <h1 id="hero-title">建立你自己的 <em>国家</em></h1>
-        <p class="intro">建立城市、管理国库，并与邻国谈判。PoliticsMod 为 Minecraft 加入了政治和经济模拟。</p>
+        <p class="intro">建立一个国家,建立城市,征收税收,支付工资,举行选举,通过法律,回答事件,选择意识形态,通过贸易,联盟或围攻与邻居进行交易.</p>
         <div class="actions">
-          <a class="button primary" href="#install">下载模组</a>
-          <a class="button secondary" href="./wiki/index.html">打开维基</a>
+          <a class="button primary" href="#install">下载</a>
+          <a class="button secondary" href="./wiki/start.html">如何开始</a>
         </div>
-        <p class="hero-note">生存、创意和RP服务器</p>
+        <p class="hero-note">生存,创意和角色扮演服务器 ·单机玩家也可以使用</p>
       </div>
       <figure class="hero-media">
-        <img src="../../assets/flag.png" alt="Minecraft 世界中旗杆上的国旗">
-        <figcaption><a href="https://modrinth.com/mod/politicsmod/gallery"> 画廊 PoliticsMod</a> 的屏幕截图</figcaption>
+        <img src="../../assets/flag.png" alt="在 Minecraft 的旗杆上设有国家的国旗">
       </figure>
     </section>
 
     <div class="compat">
       <dl class="wrap compat-inner">
-        <div><dt>Minecraft</dt><dd>1.21.1 和 1.20.1</dd></div>
-        <div><dt>模组加载器</dt><dd>Fabric, Forge, NeoForge</dd></div>
-        <div><dt>安装</dt><dd>客户端和服务器</dd></div>
+        <div><dt>Minecraft</dt><dd>1.21.1 · 1.20.1</dd></div>
+        <div><dt>模装器</dt><dd>Fabric, Forge, NeoForge</dd></div>
+        <div><dt>安装在</dt><dd>客户端和服务器</dd></div>
+        <div><dt>语言</dt><dd>20</dd></div>
       </dl>
     </div>
 
     <section class="wrap section" id="features" aria-labelledby="features-title">
-      <p class="eyebrow">特点</p>
-      <h2 id="features-title">国家如何生活</h2>
-      <div class="feature-grid">
-        <article><h3><a href="./wiki/territory.html">城市和边界</a></h3><p>建立首都，任命市长，在地图上附加区块并制定保护领土的规则。</p></article>
-        <article><h3><a href="./wiki/economy.html">财政和贸易</a></h3><p>征税、支付工资并通过共同市场与其他国家进行贸易。</p></article>
-        <article><h3><a href="./wiki/diplomacy.html">外交</a></h3><p>开设大使馆，缔结联盟与和平条约。战争和围攻改变了地图上的边界。</p></article>
-        <article><h3><a href="./wiki/government.html">选举和活动</a></h3><p>进行选举、通过法律并决定如何应对城市骚乱和其他事件。</p></article>
-      </div>
+      <p class="eyebrow">特性</p>
+      <h2 id="features-title">一个生活自主的国家</h2>
+      <p class="section-lead">PoliticsMod 一个国家拥有土地,资金和人民. 它也稳定或动摇,受到尊重或怀疑,菜单中的每一个数字都显示了它是什么.</p>
+      <div class="feature-grid"><article><h3><a href="./wiki/territory.html">土地和城市</a></h3><p>找到了一个拥有基石的国家,增加城市,在地图上购买碎片,</p></article><article><h3><a href="./wiki/economy.html">财政部和市场</a></h3><p>税收,工资和所得税,个人钱包,每个国家的市场,</p></article><article><h3><a href="./wiki/realm.html">稳定性和声誉</a></h3><p>城市的发展或动荡,新土地必须成为核心.</p></article><article><h3><a href="./wiki/events.html">事件和决定</a></h3><p>收获,瘟疫,罢工,使者和丑闻,领导人必须回答.</p></article><article><h3><a href="./wiki/ideologies.html">意识形态和政党</a></h3><p>四个政治观点的轴,20个声明的测试,13个真正的意识形态或167个命名区域,</p></article><article><h3><a href="./wiki/diplomacy.html">外交与战争</a></h3><p>一场战争是通过边境地区的围攻赢得的,失败者可能会付出礼物.</p></article><article><h3><a href="./wiki/citizens.html">公民和选举</a></h3><p>领导人,市长和公民,有自己的权利,选举领导人和市长,请愿书,</p></article><article><h3><a href="./wiki/interface.html">清晰的菜单</a></h3><p>全国菜单 (<kbd>K</kbd>):地图模式,图表,新闻,警报和提示的账本.地图和网页地图显示边界.</p></article></div>
+      <dl class="stats"><div><dt>事件</dt><dd>64</dd></div><div><dt>决策</dt><dd>11</dd></div><div><dt>目标</dt><dd>11</dd></div><div><dt>思想</dt><dd>13</dd></div><div><dt>动态模式的命名区域</dt><dd>167</dd></div><div><dt>服务器设置</dt><dd>108</dd></div></dl>
+    </section>
+
+    <section class="wrap section gallery-section" id="gallery" aria-labelledby="gallery-title">
+      <p class="eyebrow">截图</p>
+      <h2 id="gallery-title">这样看起来</h2>
+      <div class="gallery"><figure><a href="../../assets/shots/overview.webp"><img src="../../assets/shots/overview.webp" alt="国家菜单:财政,稳定性,合法性,声望和城市" loading="lazy"></a><figcaption>国家菜单:财政,稳定性,合法性,声望和城市</figcaption></figure><figure><a href="../../assets/shots/map.webp"><img src="../../assets/shots/map.webp" alt="在动荡模式下的地图表表表:土地索赔,城市发展,切换地图模式" loading="lazy"></a><figcaption>在动荡模式下的地图表表表:土地索赔,城市发展,切换地图模式</figcaption></figure><figure><a href="../../assets/shots/ideologies.webp"><img src="../../assets/shots/ideologies.webp" alt="意识形态:以动态模式区域涂装的 компас" loading="lazy"></a><figcaption>意识形态:以动态模式区域涂装的 компас</figcaption></figure><figure><a href="../../assets/shots/events.webp"><img src="../../assets/shots/events.webp" alt="决定表格:一个事件等待领导人的答案" loading="lazy"></a><figcaption>决定表格:一个事件等待领导人的答案</figcaption></figure><figure><a href="../../assets/shots/world.webp"><img src="../../assets/shots/world.webp" alt="一个城市的政治区块:税收区块,印刷机, – 台,纪念碑和旗杆" loading="lazy"></a><figcaption>一个城市的政治区块:税收区块,印刷机, – 台,纪念碑和旗杆</figcaption></figure><figure><a href="../../assets/shots/settings.webp"><img src="../../assets/shots/settings.webp" alt="设置屏幕:每个服务器设置按节目" loading="lazy"></a><figcaption>设置屏幕:每个服务器设置按节目</figcaption></figure></div>
+    </section>
+
+    <section class="wrap section" id="loop" aria-labelledby="loop-title">
+      <p class="eyebrow">如何玩</p>
+      <h2 id="loop-title">一个国家的单一周期</h2>
+      <ol class="steps loop"><li><h3>税收收收到</h3><p>每个经济周期 (默认3分钟) 税收区,大使馆和村民都带来了钱,土地,工资和贷款都花费了钱.</p></li><li><h3>国家的变化</h3><p>稳定性,合法性和声望移动. 新的土地定居到核心,城市变得更加平静或更加不安.</p></li><li><h3>发生了什么事.</h3><p>现在有时会发生一个事件,领导人决定如何回答. 每个答案都改变了财政,人民或国家的进程.</p></li><li><h3>观景转移</h3><p>税收,法律,战争和盟友把国家拖在四个政治轴心上.</p></li></ol>
       <aside class="first-step">
-        <div><h3>游戏的第一步</h3><p>将奠基石放置在 5 × 5 块的自由区域的中心。右键单击石头并输入国家/地区名称。用<kbd>K</kbd>键打开控制面板。</p></div>
-        <a class="button secondary" href="./wiki/start.html">快速入门</a>
+        <div><h3>你的第一个国家</h3><p>创建一个基石,把它放在5 × 5的自由块中.右键点击它,给你的国家命名,然后按下 <kbd>K</kbd>为国家菜单.</p></div>
+        <a class="button secondary" href="./wiki/start.html">步骤指南</a>
       </aside>
     </section>
 
     <section class="install section" id="install" aria-labelledby="install-title">
       <div class="wrap">
         <p class="eyebrow">安装</p>
-        <h2 id="install-title">选择您的版本</h2>
+        <h2 id="install-title">选择你的结构</h2>
         <div class="install-grid">
           <div class="download-panel">
-            <h3><a href="https://github.com/krona04/politics-mod/releases/tag/v0.5.1">版本0.5.1</a></h3>
-            <p class="release-note">抢先体验。机制可能会改变并且可能会出现错误。</p>
+            <h3><a href="https://github.com/krona04/politics-mod/releases/tag/v0.5.1">释放 0.5.1</a></h3>
+            <p class="release-note">早期访问:机械仍然可以改变,</p>
             <table>
-              <thead><tr><th scope="col">Minecraft</th><th scope="col">模组加载器</th><th scope="col">文件</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">1.21.1</th><td>Fabric</td><td><a href="https://github.com/krona04/politics-mod/releases/download/v0.5.1/politicsmod-fabric-1.21.1-0.5.1.jar" aria-label="下载适用于 Fabric 和 Minecraft 1.21.1 的 PoliticsMod">下载<span>.jar</span></a></td></tr>
-                <tr><th scope="row">1.21.1</th><td>NeoForge</td><td><a href="https://github.com/krona04/politics-mod/releases/download/v0.5.1/politicsmod-neoforge-1.21.1-0.5.1.jar" aria-label="下载适用于 NeoForge 和 Minecraft 1.21.1 的 PoliticsMod">下载<span>.jar</span></a></td></tr>
-                <tr><th scope="row">1.20.1</th><td>Fabric</td><td><a href="https://github.com/krona04/politics-mod/releases/download/v0.5.1/politicsmod-fabric-1.20.1-0.5.1.jar" aria-label="下载适用于 Fabric 和 Minecraft 1.20.1 的 PoliticsMod">下载<span>.jar</span></a></td></tr>
-                <tr><th scope="row">1.20.1</th><td>Forge</td><td><a href="https://github.com/krona04/politics-mod/releases/download/v0.5.1/politicsmod-forge-1.20.1-0.5.1.jar" aria-label="下载适用于 Forge 和 Minecraft 1.20.1 的 PoliticsMod">下载<span>.jar</span></a></td></tr>
-              </tbody>
+              <thead><tr><th scope="col">Minecraft</th><th scope="col">模装器</th><th scope="col">文件</th></tr></thead>
+              <tbody><tr><th scope="row">1.21.1</th><td>Fabric</td><td><a href="https://github.com/krona04/politics-mod/releases/download/v0.5.1/politicsmod-fabric-1.21.1-0.5.1.jar" aria-label="下载PoliticsMod为Fabric和Minecraft1.21.1">下载 <span>.jar</span></a></td></tr><tr><th scope="row">1.21.1</th><td>NeoForge</td><td><a href="https://github.com/krona04/politics-mod/releases/download/v0.5.1/politicsmod-neoforge-1.21.1-0.5.1.jar" aria-label="下载PoliticsMod为NeoForge和Minecraft1.21.1">下载 <span>.jar</span></a></td></tr><tr><th scope="row">1.20.1</th><td>Fabric</td><td><a href="https://github.com/krona04/politics-mod/releases/download/v0.5.1/politicsmod-fabric-1.20.1-0.5.1.jar" aria-label="下载PoliticsMod为Fabric和Minecraft1.20.1">下载 <span>.jar</span></a></td></tr><tr><th scope="row">1.20.1</th><td>Forge</td><td><a href="https://github.com/krona04/politics-mod/releases/download/v0.5.1/politicsmod-forge-1.20.1-0.5.1.jar" aria-label="下载PoliticsMod为Forge和Minecraft1.20.1">下载 <span>.jar</span></a></td></tr></tbody>
             </table>
             <div class="download-links">
               <a href="./versions.html">所有版本和变更</a>
@@ -89,9 +94,9 @@
             </div>
           </div>
           <ol class="steps">
-            <li><h3>选择模组加载器</h3><p>为您的 Minecraft 版本安装 Fabric、Forge 或 NeoForge，并从表中下载相应的 .jar。</p></li>
-            <li><h3>下载依赖项</h3><p>为相同的游戏版本和加载器添加 <a href="https://modrinth.com/mod/architectury-api">Architectury API</a> 和 <a href="https://modrinth.com/mod/geckolib">GeckoLib</a>。 Fabric 还需要 <a href="https://modrinth.com/mod/fabric-api">Fabric API</a>。</p></li>
-            <li><h3>将文件传输到 mods</h3><p>将 mod 和依赖项 .jar 放入游戏配置文件的 <code>mods</code> 文件夹中。对于在线游戏，请在服务器上为每个玩家安装相同的文件，然后重新启动游戏和服务器。</p></li>
+            <li><h3>选择一个模块装机</h3><p>在你的Minecraft版本中安装Fabric,Forge或NeoForge,然后从表中下载匹配的文件.</p></li>
+            <li><h3>添加依赖性</h3><p>设置<a href="https://modrinth.com/mod/architectury-api">Architectury API</a>和<a href="https://modrinth.com/mod/geckolib">GeckoLib</a>对同一个游戏版本和加载器旁边. Fabric也需要 <a href="https://modrinth.com/mod/fabric-api">Fabric API</a>.</p></li>
+            <li><h3>复制到模特中</h3><p>把文件放进 <code>mods</code> 对于多人玩家,服务器和每个玩家都需要相同的文件.</p></li>
           </ol>
         </div>
       </div>
@@ -99,11 +104,12 @@
   </main>
 
   <footer class="wrap footer">
-    <div><strong>PoliticsMod</strong><span>作者：Krona04</span></div>
+    <div><strong>PoliticsMod</strong><span>由 Krona04制造</span></div>
     <nav aria-label="项目链接">
       <a href="./wiki/index.html">维基</a>
-      <a href="https://github.com/krona04/politics-mod">存储库</a>
-      <a href="https://github.com/krona04/politics-mod/issues">报告错误</a>
+      <a href="https://github.com/krona04/politics-mod">源代码</a>
+      <a href="https://github.com/krona04/politics-mod/issues">报告问题</a>
+      <a href="https://ko-fi.com/krona04">Ko-fi</a>
       <a href="https://github.com/krona04/politics-mod/blob/main/LICENSE.txt">GPL-3.0</a>
     </nav>
   </footer>

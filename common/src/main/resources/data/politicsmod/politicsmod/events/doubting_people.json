@@ -1,0 +1,52 @@
+{
+  "mean_time": 80,
+  "conditions": [
+    {
+      "type": "ideologies_enabled",
+      "hidden": true
+    },
+    {
+      "type": "agreement",
+      "min": 0,
+      "max": 35
+    },
+    {
+      "type": "has_official"
+    }
+  ],
+  "default_option": 1,
+  "options": [
+    {
+      "effects": [
+        {
+          "type": "treasury",
+          "amount": -500
+        },
+        {
+          "type": "sway",
+          "percent": 15
+        },
+        {
+          "type": "stability",
+          "amount": -5
+        }
+      ]
+    },
+    {
+      "effects": [
+        {
+          "type": "set_ideology",
+          "ideology": "none"
+        },
+        {
+          "type": "legitimacy",
+          "amount": 8
+        },
+        {
+          "type": "stability",
+          "amount": -10
+        }
+      ]
+    }
+  ]
+}

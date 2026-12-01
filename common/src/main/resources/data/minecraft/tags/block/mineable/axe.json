@@ -3,6 +3,8 @@
   "values": [
     "politicsmod:residential_building",
     "politicsmod:trade_warehouse",
-    "politicsmod:flagpole"
+    "politicsmod:flagpole",
+    "politicsmod:party_headquarters",
+    "politicsmod:tribune"
   ]
 }

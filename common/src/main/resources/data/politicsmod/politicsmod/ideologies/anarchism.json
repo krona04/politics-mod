@@ -1,0 +1,19 @@
+{
+  "order": 70,
+  "color": "4A4A52",
+  "position": [
+    -70,
+    40,
+    90,
+    50
+  ],
+  "modifiers": {
+    "upkeep": -25,
+    "tax_income": -15,
+    "siege_defense": -25
+  },
+  "dislikes": [
+    "martial_law",
+    "closed_borders"
+  ]
+}

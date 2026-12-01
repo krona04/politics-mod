@@ -6,6 +6,9 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
 import net.krona.politicsmod.PoliticsManager;
 import net.krona.politicsmod.config.PoliticsConfig;
+import net.krona.politicsmod.ideology.Axis;
+import net.krona.politicsmod.ideology.Ideologies;
+import net.krona.politicsmod.ideology.IdeologyService;
 import net.krona.politicsmod.politics.Election;
 import net.krona.politicsmod.politics.ElectionService;
 import net.krona.politicsmod.politics.NewsEntry;
@@ -305,6 +308,61 @@ public interface Effect {
 
                     @Override
                     public void describe(Scope s, List<Line> out) {
+                    }
+                };
+            }
+            case "shift_axis" -> {
+                Axis axis = Axis.byKey(o.has("axis") ? o.get("axis").getAsString() : "");
+                if (axis == null) throw new JsonParseException("Unknown axis " + o.get("axis"));
+                int amount = intOf(o, "amount");
+                yield new Effect() {
+                    @Override
+                    public void apply(Scope s, String source) {
+                        if (Ideologies.enabled()) IdeologyService.shift(s.mgr, s.country, axis, amount);
+                    }
+
+                    @Override
+                    public void describe(Scope s, List<Line> out) {
+                        if (Ideologies.enabled()) out.add(Line.of("statecraft.politicsmod.effect.shift_axis", Line.NEUTRAL,
+                                NewsEntry.TRANSLATE_PREFIX + axis.poleKey(amount > 0), String.valueOf(Math.abs(amount))));
+                    }
+                };
+            }
+            case "set_ideology" -> {
+                String id = o.has("ideology") ? o.get("ideology").getAsString() : "";
+                if (id.isEmpty()) throw new JsonParseException("'set_ideology' needs 'ideology' (or \"none\")");
+                String full = id.contains(":") ? id : "politicsmod:" + id;
+                boolean none = id.equals("none");
+                yield new Effect() {
+                    @Override
+                    public void apply(Scope s, String source) {
+                        if (Ideologies.enabled()) IdeologyService.setOfficial(s.mgr, s.country, none ? "" : full);
+                    }
+
+                    @Override
+                    public void describe(Scope s, List<Line> out) {
+                        if (!Ideologies.enabled()) return;
+                        out.add(none ? Line.of("statecraft.politicsmod.effect.no_ideology", Line.NEUTRAL)
+                                : Line.of("statecraft.politicsmod.effect.set_ideology", Line.NEUTRAL, NewsEntry.TRANSLATE_PREFIX
+                                + "ideology." + full.replace(':', '.').replace('/', '.') + ".name"));
+                    }
+                };
+            }
+            case "sway" -> {
+                int percent = Math.max(-100, Math.min(100, intOf(o, "percent")));
+                yield new Effect() {
+                    @Override
+                    public void apply(Scope s, String source) {
+                        if (Ideologies.enabled()) IdeologyService.sway(s.mgr, s.country, percent);
+                    }
+
+                    @Override
+                    public void describe(Scope s, List<Line> out) {
+                        if (Ideologies.enabled() && !s.country.villagers.isEmpty()) {
+                            out.add(Line.of(percent >= 0 ? "statecraft.politicsmod.effect.sway"
+                                    : "statecraft.politicsmod.effect.sway_away", percent >= 0 ? Line.GOOD : Line.BAD,
+                                    String.valueOf(Math.abs(percent))));
+                        }
                     }
                 };
             }

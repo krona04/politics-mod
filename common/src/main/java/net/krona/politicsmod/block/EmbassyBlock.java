@@ -49,7 +49,8 @@ public class EmbassyBlock extends Block implements EntityBlock {
                     String linked = country.embassyLinks.get(pos.asLong());
                     if (linked != null) {
                         boolean atWar = manager.isAtWar(countryName, linked);
-                        int income = atWar ? 0 : PoliticsConfig.get().embassyIncomeBonus;
+                        Country partner = manager.getCountry(linked);
+                        int income = atWar || partner == null ? 0 : PoliticsManager.embassyIncome(country, partner);
                         player.sendSystemMessage(Component.translatable(
                                 "gui.politicsmod.embassy.status_linked", linked, income)
                                 .withStyle(atWar ? ChatFormatting.RED : ChatFormatting.GOLD));

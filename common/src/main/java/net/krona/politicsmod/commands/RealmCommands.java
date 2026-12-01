@@ -198,7 +198,10 @@ public final class RealmCommands {
         for (TimedModifier m : c.modifiers) {
             String left = m.expiresAt() == 0 ? "∞" : ((Math.max(0, m.expiresAt() - now) / 60_000) + 1) + "m";
             ctx.getSource().sendSuccess(() -> Component.literal(" [" + m.id() + "] ")
-                    .append(Component.translatable("realm.politicsmod.source.named", m.name()))
+                    // Names set by events and decisions are translation keys ('#'-prefixed)
+                    .append(Component.translatable("realm.politicsmod.source.named",
+                            m.name().startsWith(net.krona.politicsmod.politics.NewsEntry.TRANSLATE_PREFIX)
+                                    ? Component.translatable(m.name().substring(1)) : m.name()))
                     .append(" — ").append(Component.translatable(m.type().nameKey()))
                     .append(" " + Breakdown.format(m.value(), 1) + (m.type() == ModifierType.UNREST ? "" : "%") + ", " + left).withStyle(ChatFormatting.WHITE), false);
         }

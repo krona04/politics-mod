@@ -68,6 +68,7 @@ public final class ElectionService {
                 : country.getRole(id) == CountryRole.GUEST);
         e.votes.entrySet().removeIf(v -> country.getRole(v.getKey()) == CountryRole.GUEST || !e.candidates.containsKey(v.getValue()));
         if (e.type == Election.Type.MAYOR && !country.cities.contains(e.city)) return;
+        net.krona.politicsmod.ideology.IdeologyService.tallyParties(country, e);
 
         net.krona.politicsmod.villagers.VillagerMayor villagerIncumbent = country.villagerMayors.get(e.city);
         UUID incumbent = e.type == Election.Type.LEADER ? country.getLeader()

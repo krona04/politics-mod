@@ -294,6 +294,8 @@ public final class StatecraftService {
     public static final int AVAILABLE = 0, LOCKED = 1, TAKEN = 2, COOLDOWN = 3;
 
     public static View view(PoliticsManager mgr, Country c, UUID viewer) {
+        // Switched off: nothing waits for an answer and nothing can be taken, whatever the country remembers
+        if (!enabled()) return new View(false, c.statecraft.rank, false, false, List.of(), List.of(), List.of(), List.of());
         long cycle = mgr.getCycleCount();
         int cycleSeconds = PoliticsConfig.get().economyCycleTicks / 20;
         Scope base = new Scope(mgr, c, null);

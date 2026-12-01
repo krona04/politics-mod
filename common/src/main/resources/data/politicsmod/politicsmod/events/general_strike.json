@@ -1,0 +1,51 @@
+{
+  "mean_time": 130,
+  "conditions": [
+    {
+      "type": "ideologies_enabled",
+      "hidden": true
+    },
+    {
+      "type": "population",
+      "min": 5
+    },
+    {
+      "type": "federal_tax",
+      "min": 25
+    }
+  ],
+  "options": [
+    {
+      "effects": [
+        {
+          "type": "treasury",
+          "amount": -500
+        },
+        {
+          "type": "shift_axis",
+          "axis": "economy",
+          "amount": -15
+        },
+        {
+          "type": "legitimacy",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "effects": [
+        {
+          "type": "shift_axis",
+          "axis": "state",
+          "amount": -15
+        },
+        {
+          "type": "modifier",
+          "modifier": "unrest",
+          "value": 10,
+          "cycles": 30
+        }
+      ]
+    }
+  ]
+}

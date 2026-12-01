@@ -1,0 +1,18 @@
+{
+  "order": 120,
+  "color": "4CAF50",
+  "position": [
+    -30,
+    60,
+    30,
+    60
+  ],
+  "modifiers": {
+    "upkeep": -10,
+    "land_price": 10,
+    "unrest": -5
+  },
+  "dislikes": [
+    "martial_law"
+  ]
+}

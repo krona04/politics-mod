@@ -33,7 +33,7 @@
     <form class="version-filters" aria-label="释放过滤器" hidden>
       <div><label for="minecraft">我的世界版本</label><select name="minecraft" id="minecraft"><option value="">所有版本</option><option value="1.21.1">1.21.1</option><option value="1.20.1">1.20.1</option></select></div>
       <div><label for="loader">模组加载器</label><select name="loader" id="loader"><option value="">所有装载机</option><option value="fabric">Fabric</option><option value="forge">Forge</option><option value="neoforge">NeoForge</option></select></div>
-      <div><label for="release">政治模组版本</label><select name="release" id="release"><option value="">所有版本</option><option value="v0-5-1">0.5.1</option><option value="v0-5">0.5</option><option value="v0-4-1">0.4.1</option><option value="v0-4">0.4</option><option value="v0-3">0.3</option><option value="v0-2">0.2</option><option value="v0-1">0.1</option></select></div>
+      <div><label for="release">政治模组版本</label><select name="release" id="release"><option value="">所有版本</option><option value="v0-5-2">0.5.2</option><option value="v0-5-1">0.5.1</option><option value="v0-5">0.5</option><option value="v0-4-1">0.4.1</option><option value="v0-4">0.4</option><option value="v0-3">0.3</option><option value="v0-2">0.2</option><option value="v0-1">0.1</option></select></div>
       <button type="reset" class="button secondary">重置</button>
     </form>
     <div class="versions-subhead">
@@ -42,6 +42,20 @@
     </div>
     <div class="empty-releases" hidden><p>这些过滤器没有组件。选择其他版本或重置过滤器。</p></div>
     <div class="release-list">
+      <!-- Draft of the next release. On release: set the date in <time>, move the "latest" badge here from 0.5.1. -->
+      <article id="v0-5-2" class="release-card" data-release="v0-5-2" aria-labelledby="title-v0-5-2">
+        <header class="release-header">
+          <div class="release-meta"><span class="release-badge">开发中</span></div>
+          <h2 id="title-v0-5-2">PoliticsMod 0.5.2</h2>
+          <p>意识形态</p>
+        </header>
+        <ul class="release-files" aria-label="文件下载"><li data-build data-minecraft="1.20.1" data-loader="fabric"><span><strong>Fabric</strong><span class="build-mc">Minecraft 1.20.1</span></span><a href="https://github.com/krona04/politics-mod/releases/download/v0.5.2/politicsmod-fabric-1.20.1-0.5.2.jar" aria-label="下载适用于 Fabric 和 Minecraft 1.20.1 的 PoliticsMod 0.5.2" title="politicsmod-fabric-1.20.1-0.5.2.jar">下载.jar</a></li><li data-build data-minecraft="1.21.1" data-loader="fabric"><span><strong>Fabric</strong><span class="build-mc">Minecraft 1.21.1</span></span><a href="https://github.com/krona04/politics-mod/releases/download/v0.5.2/politicsmod-fabric-1.21.1-0.5.2.jar" aria-label="下载适用于 Fabric 和 Minecraft 1.21.1 的 PoliticsMod 0.5.2" title="politicsmod-fabric-1.21.1-0.5.2.jar">下载.jar</a></li><li data-build data-minecraft="1.20.1" data-loader="forge"><span><strong>Forge</strong><span class="build-mc">Minecraft 1.20.1</span></span><a href="https://github.com/krona04/politics-mod/releases/download/v0.5.2/politicsmod-forge-1.20.1-0.5.2.jar" aria-label="下载适用于 Forge 和 Minecraft 1.20.1 的 PoliticsMod 0.5.2" title="politicsmod-forge-1.20.1-0.5.2.jar">下载.jar</a></li><li data-build data-minecraft="1.21.1" data-loader="neoforge"><span><strong>NeoForge</strong><span class="build-mc">Minecraft 1.21.1</span></span><a href="https://github.com/krona04/politics-mod/releases/download/v0.5.2/politicsmod-neoforge-1.21.1-0.5.2.jar" aria-label="下载 NeoForge 和 Minecraft 1.21.1 的 PoliticsMod 0.5.2" title="politicsmod-neoforge-1.21.1-0.5.2.jar">下载.jar</a></li></ul>
+        <details class="release-changes">
+          <summary>变更日志</summary>
+          <ul><li>国家和人民现在在四条轴上拥有政治观点。法律、税收、战争和同盟会推动国家移动，每次变化都有解释。</li><li>十三种真实的意识形态，各有加成与惩罚。领袖可以宣布官方路线。</li><li>全新的动态模式：167 个以真实政治流派命名的区域，以及随国家精确立场变化的效果。</li><li>由 20 条陈述组成的政治测试、玩家政党、有观点的村民，以及有关意识形态的事件和决议。</li><li>整个模组的设置界面，以及配置文件中每个值上方的注释。</li><li>所有新内容都已翻译成全部 20 种语言。</li></ul>
+          <a href="https://github.com/krona04/politics-mod/releases/tag/v0.5.2">GitHub 上的完整更改列表</a>
+        </details>
+      </article>
       <article id="v0-5-1" class="release-card" data-release="v0-5-1" aria-labelledby="title-v0-5-1">
         <header class="release-header">
           <div class="release-meta"><time datetime="2026-11-17">2026-11-17</time><span class="release-badge">最新发布</span></div>

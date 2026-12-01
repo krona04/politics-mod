@@ -75,7 +75,8 @@ public record CountryDetailsPayload(
         List<History> history,      // daily samples; treasury and net only for the viewer's own country
         List<net.krona.politicsmod.realm.Alerts.Alert> alerts,
         net.krona.politicsmod.statecraft.StatecraftService.View statecraft, // events, decisions, goals, rank (0.5.1)
-        List<VillagerInfo> villagers // villager citizens, by city then name (0.5.1)
+        List<VillagerInfo> villagers, // villager citizens, by city then name (0.5.1)
+        net.krona.politicsmod.ideology.IdeologyView ideology // ideologies and parties (0.5.2)
 ) implements CustomPacketPayload {
 
     /** A villager citizen; profession is the id path ("farmer", "none"). */
@@ -294,7 +295,8 @@ public record CountryDetailsPayload(
                 history(mgr, countryName),
                 net.krona.politicsmod.realm.Alerts.of(mgr, country, me, economy, cityStats, trend),
                 net.krona.politicsmod.statecraft.StatecraftService.view(mgr, country, me),
-                villagers(country));
+                villagers(country),
+                net.krona.politicsmod.ideology.IdeologyView.of(mgr, country, me));
     }
 
     private static List<VillagerInfo> villagers(Country c) {
@@ -615,6 +617,7 @@ public record CountryDetailsPayload(
             b.writeUtf(v.city);
             b.writeUtf(v.profession);
         });
+        net.krona.politicsmod.ideology.IdeologyView.write(buf, p.ideology);
     }
 
     private static CountryDetailsPayload read(FriendlyByteBuf buf) {
@@ -688,6 +691,7 @@ public record CountryDetailsPayload(
         return new CountryDetailsPayload(members, relations, pendingFrom, pendingType, warCost, secedeThreshold, permissions,
                 economy, flags, flagDefaults, capital, cities, laws, lawCooldown, election, sieges, loans, offer, news,
                 siegeCost, maxLoanInterest, maxLoanCycles, landPrices, settlementsEnabled, annexReputation, settlements,
-                realm, nonCore, lostCores, chunkIncome, ledger, history, alerts, statecraft, villagers);
+                realm, nonCore, lostCores, chunkIncome, ledger, history, alerts, statecraft, villagers,
+                net.krona.politicsmod.ideology.IdeologyView.read(buf));
     }
 }

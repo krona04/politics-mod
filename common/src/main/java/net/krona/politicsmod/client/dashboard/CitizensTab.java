@@ -164,6 +164,13 @@ public class CitizensTab extends DashboardTab {
                 g.drawString(font, Component.translatable("gui.politicsmod.citizens.salary", m.salary()), x + w * 47 / 100, ry + 2, UiKit.WARN, false);
             }
             UiKit.textRight(g, font, CountryDashboardScreen.roleName(m.role()), x + w - 6, ry + 2, roleColor(m.role()));
+            net.krona.politicsmod.ideology.IdeologyView.Person views = d.ideology().person(m.name(), null);
+            if (views != null) {
+                int markX = x + w * 45 / 100 - 8;
+                if (views.party().isEmpty()) ideologyMark(g, views.ideology(), markX, ry + 3, x, ry, w, ROW_H - 1);
+                else ideologyMark(g, views.ideology(), markX, ry + 3, x, ry, w, ROW_H - 1,
+                        Component.translatable("gui.politicsmod.party.of", views.party()).withStyle(ChatFormatting.GRAY));
+            }
         }
         if (members.size() > rows) {
             UiKit.textRight(g, font, Component.literal((scroll + 1) + "–" + Math.min(members.size(), scroll + rows) + "/" + members.size()),
@@ -197,6 +204,8 @@ public class CitizensTab extends DashboardTab {
             UiKit.text(g, font, Component.translatable("entity.minecraft.villager." + v.profession()), profX, ry + 2,
                     x + w - 10 - cityW - profX, UiKit.TEXT_DIM);
             UiKit.text(g, font, city, x + w - 6 - cityW, ry + 2, cityW, UiKit.INFO);
+            net.krona.politicsmod.ideology.IdeologyView.Person views = d.ideology().person(v.name(), v.city());
+            if (views != null) ideologyMark(g, views.ideology(), profX - 7, ry + 3, x, ry, w, ROW_H - 1);
         }
         if (list.size() > rows) {
             UiKit.textRight(g, font, Component.literal((scroll + 1) + "–" + Math.min(list.size(), scroll + rows) + "/" + list.size()),

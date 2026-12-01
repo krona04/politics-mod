@@ -59,6 +59,9 @@ public class HudSettingsScreen extends PoliticsScreen {
 
         addRenderableWidget(new FlatButton(px + W - 8 - 60, py + H - BTN - 6, 60, BTN, Component.translatable("gui.done"),
                 FlatButton.Style.PRIMARY, this::onClose));
+        addRenderableWidget(new FlatButton(px + 8, py + H - BTN - 6, W - 16 - 60 - 4, BTN,
+                Component.translatable("gui.politicsmod.config.open"),
+                () -> minecraft.setScreen(new net.krona.politicsmod.client.config.ConfigScreen(this))));
         update();
     }
 

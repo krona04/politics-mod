@@ -161,8 +161,9 @@ public class OverviewTab extends DashboardTab {
         // Stability: level, progress toward the next one, trend per cycle
         int sx = x;
         UiKit.card(g, sx, ry, cw, REALM_H);
-        UiKit.text(g, font, Component.translatable("gui.politicsmod.realm.stability"), sx + 5, ry + 3, cw - 30, UiKit.TEXT_DIM);
-        trend(g, sx + cw - 5, ry + 3, r.trend().total(), 1);
+        UiKit.text(g, font, Component.translatable("gui.politicsmod.realm.stability"), sx + 5, ry + 3, cw - 30 - (barEnd > 5 ? 14 : 0), UiKit.TEXT_DIM);
+        // Left of the "restore order" button when the leader sees it
+        trend(g, sx + cw - (barEnd > 5 ? 19 : 5), ry + 3, r.trend().total(), 1);
         String level = UiKit.signed(r.stability());
         g.drawString(font, level, sx + 5, ry + 12, UiKit.stability(r.stability()), false);
         UiKit.centeredBar(g, sx + 22, ry + 15, cw - 22 - barEnd, 3, r.progress() / (float) r.perLevel());

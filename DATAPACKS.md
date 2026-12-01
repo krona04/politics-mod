@@ -1,4 +1,4 @@
-# Events, Decisions & Goals in Datapacks
+# Events, Decisions, Goals & Ideologies in Datapacks
 
 Since 0.5.1 every event, decision and goal of PoliticsMod is a JSON file. A server can add its own, change the built-in
 ones or switch them off with an ordinary datapack. `/reload` loads the changes.
@@ -53,7 +53,7 @@ because the news feed shows them without these values.
 | `city_conditions` | Requirements for that city (`city_unrest`, `city_villagers`, `is_capital`, …) | any city |
 | `timeout` | Cycles the leader has to answer | `eventTimeoutCycles` from the config |
 | `default_option` | Choice (1, 2, …) that happens when nobody answers | the last one |
-| `options` | Two or more choices: `effects`, optional `conditions` (the choice is greyed out when they fail) and `text` | — |
+| `options` | Two or more choices (the dashboard shows up to six): `effects`, optional `conditions` (the choice is greyed out when they fail) and `text` | — |
 
 Events happen only while a member of the country is online (`eventsNeedOnlineMember`), at most `maxPendingEvents`
 wait at a time, and at least `eventMinGapCycles` pass between two. `eventFrequencyPercent` scales how often they come.
@@ -117,6 +117,9 @@ A list means "all of these". Numbers take `min`, `max` or `value`:
 | `rank` | 0 principality, 1 kingdom, 2 empire |
 | `petition` | signatures |
 | `villager_mayors` | cities with a villager mayor |
+| `parties` | parties of the country |
+| `agreement` | % of citizens agreeing with the country's ideology; −1 while too few have views |
+| `distant_partners` | embassy partners with a very different ideology |
 | `country_age` | cycles since the country was founded (hidden) |
 | `city_unrest`, `city_development`, `city_villagers`, `city_chunks` | the event's or decision's city (else the capital) |
 
@@ -129,6 +132,11 @@ Others:
 | `flag` | `flag`, `value` (flags set by effects; never shown) |
 | `goal_done`, `decision_taken` | `goal` / `decision` id, `value` |
 | `election_ready` | no election running and the cooldown is over (hidden) |
+| `ideology`, `official_ideology` | `ideology`: id, `value`; the country's (or its proclaimed) ideology |
+| `has_official` | `value`: an official ideology is proclaimed (hidden) |
+| `axis` | `axis`: `economy`, `diplomacy`, `state`, `society`; `min` and/or `max` (−100…100) |
+| `ideology_share` | % of citizens holding `ideology` (without it, the country's own); `min`, `max` |
+| `ideologies_enabled` | the server has ideologies switched on (hidden) |
 | `any`, `all`, `not` | `conditions`: a list |
 
 Any condition takes `"hidden": true` to keep it out of the explanations.
@@ -150,9 +158,68 @@ Any condition takes `"hidden": true` to keep it out of the explanations.
 | `election` | — | Starts a leader election |
 | `set_flag`, `clear_flag` | `flag`, `cycles` | Flags for later conditions |
 | `news` | `key` | A line in the news feed (`%1$s` country, `%2$s` city) |
+| `shift_axis` | `axis`, `amount` | Moves the country along an axis |
+| `set_ideology` | `ideology` (or `none`) | Makes an ideology official, free of charge |
+| `sway` | `percent` | Villagers move that share of the way toward the country's ideology (negative: away) |
 
 Effects without a city of their own (development, city modifiers, city treasury) act on the event's or decision's
 city, else on the capital.
+
+## Ideologies
+
+```
+data/<namespace>/politicsmod/ideologies/<name>.json
+```
+
+```json
+{
+  "order": 10,
+  "color": "F2C230",
+  "position": [40, 50, 50, 40],
+  "modifiers": {"embassy_income": 20, "siege_defense": -10},
+  "likes": ["free_trade"],
+  "dislikes": ["martial_law"]
+}
+```
+
+| Field | Meaning | Default |
+|---|---|---|
+| `position` | Four numbers from −100 to 100: economy (market +), diplomacy (world +), state (liberty +), society (progress +) | required |
+| `color` | RGB hex for the compass and the map | AAAAAA |
+| `modifiers` | What a country of this ideology gets: the modifier names of the `modifier` effect | none |
+| `likes`, `dislikes` | Laws that raise or lower legitimacy | none |
+| `prestige` | Prestige per cycle in tenths | 0 |
+| `min_rank` | Countries need this rank | 0 |
+| `flag` | Countries need this flag (the built-in theocracy needs `faith`) | none |
+| `order` | Position in the lists | 100 |
+
+Names come from `ideology.<namespace>.<name>.name` and `.desc`, or from `name` and `description` in the file.
+`{"enabled": false}` removes a built-in ideology.
+
+## Ideology zones (dynamic mode)
+
+With `ideologyMode: "dynamic"` in the config, ideologies come from zones instead:
+
+```
+data/<namespace>/politicsmod/ideology_zones/<name>.json
+```
+
+```json
+{"order": 98, "economy": [67, 100], "state": [90, 100]}
+```
+
+| Field | Meaning | Default |
+|---|---|---|
+| `economy`, `diplomacy`, `state`, `society` | `[low, high]` on that axis, −100…100 | the whole axis |
+| `fallback` | A base zone: used only where no other zone fits | false |
+| `color` | RGB hex | worked out from the position |
+| `order` | Position in the lists; also wins between zones of the same size | 100 |
+
+A position takes the smallest non-fallback zone that contains it, otherwise the first fallback zone. Positions are
+rounded to whole numbers first. The built-in 167 zones cover every position; if yours leave a gap, the closest zone is
+used there. Names come from `ideology.<namespace>.<name>.name` or `name`. Zones have no `modifiers`: in this mode the
+country's effects follow its position on each axis. Conditions and effects that take an ideology id (`ideology`,
+`set_ideology`, …) use zone ids; the 13 classic ids are zones too.
 
 ## Testing
 

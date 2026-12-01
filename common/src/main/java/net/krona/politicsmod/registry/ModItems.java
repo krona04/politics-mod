@@ -33,6 +33,18 @@ public final class ModItems {
     public static final RegistrySupplier<Item> RADAR_BLOCK = ITEMS.register("radar_block",
             () -> new BlockItem(ModBlocks.RADAR_BLOCK.get(), new Item.Properties()));
 
+    public static final RegistrySupplier<Item> PARTY_HEADQUARTERS = ITEMS.register("party_headquarters",
+            () -> new BlockItem(ModBlocks.PARTY_HEADQUARTERS.get(), new Item.Properties()));
+
+    public static final RegistrySupplier<Item> PRINTING_PRESS = ITEMS.register("printing_press",
+            () -> new BlockItem(ModBlocks.PRINTING_PRESS.get(), new Item.Properties()));
+
+    public static final RegistrySupplier<Item> TRIBUNE = ITEMS.register("tribune",
+            () -> new BlockItem(ModBlocks.TRIBUNE.get(), new Item.Properties()));
+
+    public static final RegistrySupplier<Item> MONUMENT = ITEMS.register("monument",
+            () -> new BlockItem(ModBlocks.MONUMENT.get(), new Item.Properties()));
+
     public static final RegistrySupplier<Item> VAULT_BLOCK = ITEMS.register("vault_block",
             () -> new BlockItem(ModBlocks.VAULT_BLOCK.get(), new Item.Properties()));
 

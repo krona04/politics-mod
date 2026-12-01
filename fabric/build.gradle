@@ -45,6 +45,9 @@ dependencies {
     // Permission checks for LuckPerms and other permission mods; bundled into the jar
     modImplementation include("me.lucko:fabric-permissions-api:$rootProject.fabric_permissions_api_version")
 
+    // Mod Menu: the settings button in the mods list (optional, not bundled)
+    modCompileOnly("com.terraformersmc:modmenu:$rootProject.modmenu_version") { transitive false }
+
     common(project(path: ':common', configuration: 'namedElements')) { transitive false }
     shadowBundle project(path: ':common', configuration: 'transformProductionFabric')
 }

@@ -40,6 +40,7 @@ public final class ModNetworking {
         s2c(BorderSettingsPayload.TYPE, BorderSettingsPayload.CODEC, BorderSettingsPayload::handle);
         s2c(SyncFlagsPayload.TYPE, SyncFlagsPayload.CODEC, SyncFlagsPayload::handle);
         s2c(EventNoticePayload.TYPE, EventNoticePayload.CODEC, EventNoticePayload::handle);
+        s2c(ConfigPayload.TYPE, ConfigPayload.CODEC, ConfigPayload::handle);
 
         // ---- Client -> Server ----
         NetworkManager.registerReceiver(NetworkManager.Side.C2S,
@@ -60,6 +61,8 @@ public final class ModNetworking {
                 RequestCountryDetailsPayload.TYPE, RequestCountryDetailsPayload.CODEC, RequestCountryDetailsPayload::handle);
         NetworkManager.registerReceiver(NetworkManager.Side.C2S,
                 MarketActionPayload.TYPE, MarketActionPayload.CODEC, MarketActionPayload::handle);
+        NetworkManager.registerReceiver(NetworkManager.Side.C2S,
+                ConfigRequestPayload.TYPE, ConfigRequestPayload.CODEC, ConfigRequestPayload::handle);
     }
 
     /**

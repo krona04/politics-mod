@@ -80,6 +80,41 @@ public class Country {
     /** City -> the villager elected its mayor. A city has either a player mayor (cityMayors) or a villager one. */
     public final Map<String, net.krona.politicsmod.villagers.VillagerMayor> villagerMayors = new HashMap<>();
 
+    // Ideologies (0.5.2)
+    /** Position on the four axes, in net.krona.politicsmod.ideology.Axis order. */
+    public float[] axes = net.krona.politicsmod.ideology.Views.zero();
+    /** The ideology closest to the position; refreshed by IdeologyService. */
+    public String ideology = "";
+    /** Ideology the leader proclaimed, "" for none. */
+    public String officialIdeology = "";
+    /** Economy cycle of the last proclamation, for the cooldown. */
+    public long ideologyProclaimedCycle = -1_000_000L;
+    /** Percent of citizens with views who agree with the ideology; -1 when too few have views. */
+    public int ideologyAgreement = -1;
+    public final List<net.krona.politicsmod.ideology.Party> parties = new ArrayList<>();
+
+    /** The party of that name (case doesn't matter), or null. */
+    public net.krona.politicsmod.ideology.Party party(String name) {
+        for (net.krona.politicsmod.ideology.Party p : parties) if (p.name.equalsIgnoreCase(name)) return p;
+        return null;
+    }
+
+    /** The party the player belongs to, or null. */
+    public net.krona.politicsmod.ideology.Party partyOf(UUID player) {
+        for (net.krona.politicsmod.ideology.Party p : parties) if (p.members.contains(player)) return p;
+        return null;
+    }
+
+    /** Takes a player out of their party; the oldest member becomes its leader, an empty party is gone. */
+    public void leaveParty(UUID player) {
+        for (java.util.Iterator<net.krona.politicsmod.ideology.Party> it = parties.iterator(); it.hasNext(); ) {
+            net.krona.politicsmod.ideology.Party p = it.next();
+            if (!p.members.remove(player)) continue;
+            if (p.members.isEmpty()) it.remove();
+            else if (p.leader.equals(player)) p.leader = p.members.iterator().next();
+        }
+    }
+
     /** Villagers living in a city. */
     public int villagersIn(String city) {
         int n = 0;
@@ -92,6 +127,15 @@ public class Country {
     public final java.util.Map<Long, String> embassyLinks  = new java.util.HashMap<>();
     public final List<Long>           radarBlocks   = new ArrayList<>();
     public final List<Long>           vaultBlocks   = new ArrayList<>();
+    /**
+     * Political blocks of 0.5.2 by position: "press", "tribune", "monument" or "hq:" + party name.
+     * See ideology/PoliticalBlocks.
+     */
+    public final java.util.Map<Long, String> politicalBlocks = new java.util.LinkedHashMap<>();
+    /** Cities whose printing press was paid for in the last cycle (not saved). */
+    public final java.util.Set<String> pressCities = new java.util.HashSet<>();
+    /** Cities with a tribune at the last cycle, counted for legitimacy (not saved). */
+    public int tribuneCities;
 
     public Country(String name, UUID founder) {
         this.name = name;
@@ -123,6 +167,7 @@ public class Country {
             salaries.remove(player);
             petition.remove(player);
             cityMayors.values().removeIf(player::equals);
+            leaveParty(player);
         } else {
             members.put(player, role);
         }
@@ -209,6 +254,15 @@ public class Country {
         for (Long pos : radarBlocks) { CompoundTag pt = new CompoundTag(); pt.putLong("pos", pos); radarList.add(pt); }
         tag.put("radarBlocks", radarList);
 
+        ListTag politicalList = new ListTag();
+        for (java.util.Map.Entry<Long, String> e : politicalBlocks.entrySet()) {
+            CompoundTag pt = new CompoundTag();
+            pt.putLong("pos", e.getKey());
+            pt.putString("kind", e.getValue());
+            politicalList.add(pt);
+        }
+        tag.put("politicalBlocks", politicalList);
+
         // Vault blocks
         ListTag vaultList = new ListTag();
         for (Long pos : vaultBlocks) { CompoundTag pt = new CompoundTag(); pt.putLong("pos", pos); vaultList.add(pt); }
@@ -264,6 +318,16 @@ public class Country {
             vMayorList.add(e.getValue().save(e.getKey()));
         }
         tag.put("villagerMayors", vMayorList);
+
+        // Ideologies
+        net.krona.politicsmod.ideology.Views.save(tag, "axes", axes);
+        tag.putString("ideology", ideology);
+        tag.putString("officialIdeology", officialIdeology);
+        tag.putLong("ideologyProclaimed", ideologyProclaimedCycle);
+        tag.putInt("ideologyAgreement", ideologyAgreement);
+        ListTag partyList = new ListTag();
+        for (net.krona.politicsmod.ideology.Party p : parties) partyList.add(p.save());
+        tag.put("parties", partyList);
 
         // Protection flags
         tag.put("flags", saveFlags(flags));
@@ -342,6 +406,10 @@ public class Country {
             ListTag rl = tag.getList("radarBlocks", Tag.TAG_COMPOUND);
             for (int i = 0; i < rl.size(); i++) country.radarBlocks.add(rl.getCompound(i).getLong("pos"));
         }
+        if (tag.contains("politicalBlocks")) {
+            ListTag pl = tag.getList("politicalBlocks", Tag.TAG_COMPOUND);
+            for (int i = 0; i < pl.size(); i++) country.politicalBlocks.put(pl.getCompound(i).getLong("pos"), pl.getCompound(i).getString("kind"));
+        }
         if (tag.contains("vaultBlocks")) {
             ListTag vl = tag.getList("vaultBlocks", Tag.TAG_COMPOUND);
             for (int i = 0; i < vl.size(); i++) country.vaultBlocks.add(vl.getCompound(i).getLong("pos"));
@@ -400,6 +468,17 @@ public class Country {
             net.krona.politicsmod.villagers.VillagerMayor vm = net.krona.politicsmod.villagers.VillagerMayor.load(mt);
             String city = mt.getString("city");
             if (vm != null && country.cities.contains(city)) country.villagerMayors.put(city, vm);
+        }
+
+        country.axes = net.krona.politicsmod.ideology.Views.load(tag, "axes");
+        country.ideology = tag.getString("ideology");
+        country.officialIdeology = tag.getString("officialIdeology");
+        if (tag.contains("ideologyProclaimed")) country.ideologyProclaimedCycle = tag.getLong("ideologyProclaimed");
+        if (tag.contains("ideologyAgreement")) country.ideologyAgreement = tag.getInt("ideologyAgreement");
+        ListTag partyList = tag.getList("parties", Tag.TAG_COMPOUND);
+        for (int i = 0; i < partyList.size(); i++) {
+            net.krona.politicsmod.ideology.Party p = net.krona.politicsmod.ideology.Party.load(partyList.getCompound(i));
+            if (p != null) country.parties.add(p);
         }
 
         loadFlags(tag.getCompound("flags"), country.flags);

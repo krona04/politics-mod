@@ -1,0 +1,39 @@
+{
+  "mean_time": 110,
+  "conditions": [
+    {
+      "type": "ideologies_enabled",
+      "hidden": true
+    },
+    {
+      "type": "parties",
+      "min": 1
+    }
+  ],
+  "options": [
+    {
+      "effects": [
+        {
+          "type": "treasury",
+          "amount": -200
+        },
+        {
+          "type": "stability",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "effects": [
+        {
+          "type": "stability",
+          "amount": -10
+        },
+        {
+          "type": "legitimacy",
+          "amount": -2
+        }
+      ]
+    }
+  ]
+}

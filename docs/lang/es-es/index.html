@@ -3,14 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="PoliticsMod agrega estados, ciudades, economías y diplomacia a Minecraft Java Edition. Características, instalación y montajes terminados.">
   <meta name="theme-color" content="#0c1110">
-  <title>PoliticsMod — Funda países en Minecraft</title>
+  <meta name="description" content="PoliticsMod añade países, ciudades, economía, elecciones, ideologías y diplomacia a Minecraft. Fabric, Forge y NeoForge, Minecraft 1.21.1 y 1.20.1.">
+  <title>PoliticsMod –  construir su propia nación en Minecraft</title>
   <link rel="icon" href="../../assets/icon.webp" type="image/webp">
   <link rel="stylesheet" href="../../styles.css">
-<link rel="alternate" hreflang="cs-cz" href="../cs-cz/index.html"><link rel="alternate" hreflang="de-de" href="../de-de/index.html"><link rel="alternate" hreflang="en-us" href="../en-us/index.html"><link rel="alternate" hreflang="es-es" href="index.html"><link rel="alternate" hreflang="fr-fr" href="../fr-fr/index.html"><link rel="alternate" hreflang="id-id" href="../id-id/index.html"><link rel="alternate" hreflang="it-it" href="../it-it/index.html"><link rel="alternate" hreflang="ja-jp" href="../ja-jp/index.html"><link rel="alternate" hreflang="ko-kr" href="../ko-kr/index.html"><link rel="alternate" hreflang="nl-nl" href="../nl-nl/index.html"><link rel="alternate" hreflang="pl-pl" href="../pl-pl/index.html"><link rel="alternate" hreflang="pt-br" href="../pt-br/index.html"><link rel="alternate" hreflang="pt-pt" href="../pt-pt/index.html"><link rel="alternate" hreflang="ru-ru" href="../ru-ru/index.html"><link rel="alternate" hreflang="sv-se" href="../sv-se/index.html"><link rel="alternate" hreflang="tr-tr" href="../tr-tr/index.html"><link rel="alternate" hreflang="uk-ua" href="../uk-ua/index.html"><link rel="alternate" hreflang="vi-vn" href="../vi-vn/index.html"><link rel="alternate" hreflang="zh-cn" href="../zh-cn/index.html"><link rel="alternate" hreflang="zh-tw" href="../zh-tw/index.html"><script src="../../language.js" defer data-site-root="../../" data-page="index.html" data-auto-locale="false"></script></head>
+  <link rel="stylesheet" href="../../site.css">
+<link rel="alternate" hreflang="cs-cz" href="../cs-cz/index.html"><link rel="alternate" hreflang="de-de" href="../de-de/index.html"><link rel="alternate" hreflang="en-us" href="../en-us/index.html"><link rel="alternate" hreflang="es-es" href="../es-es/index.html"><link rel="alternate" hreflang="fr-fr" href="../fr-fr/index.html"><link rel="alternate" hreflang="id-id" href="../id-id/index.html"><link rel="alternate" hreflang="it-it" href="../it-it/index.html"><link rel="alternate" hreflang="ja-jp" href="../ja-jp/index.html"><link rel="alternate" hreflang="ko-kr" href="../ko-kr/index.html"><link rel="alternate" hreflang="nl-nl" href="../nl-nl/index.html"><link rel="alternate" hreflang="pl-pl" href="../pl-pl/index.html"><link rel="alternate" hreflang="pt-br" href="../pt-br/index.html"><link rel="alternate" hreflang="pt-pt" href="../pt-pt/index.html"><link rel="alternate" hreflang="ru-ru" href="../ru-ru/index.html"><link rel="alternate" hreflang="sv-se" href="../sv-se/index.html"><link rel="alternate" hreflang="tr-tr" href="../tr-tr/index.html"><link rel="alternate" hreflang="uk-ua" href="../uk-ua/index.html"><link rel="alternate" hreflang="vi-vn" href="../vi-vn/index.html"><link rel="alternate" hreflang="zh-cn" href="../zh-cn/index.html"><link rel="alternate" hreflang="zh-tw" href="../zh-tw/index.html"><script src="../../language.js" defer data-site-root="../../" data-page="index.html" data-auto-locale="false"></script></head>
 <body class="landing">
-  <a class="skip-link" href="#main">Ir al contenido</a>
+  <a class="skip-link" href="#main">Salta al contenido</a>
   <header class="site-header" id="top">
     <div class="wrap header-inner">
       <a class="brand" href="#top"><img src="../../assets/icon.webp" width="36" height="36" alt="">PoliticsMod</a>
@@ -21,66 +22,70 @@
         <a href="#install">Instalación</a>
         <a href="https://github.com/krona04/politics-mod">GitHub</a>
       </nav>
-    <details class="language-menu"><summary aria-label="Idioma: Español"><span lang="es-es">Español</span></summary><ul><li><a lang="cs-cz" hreflang="cs-cz" href="../cs-cz/index.html" aria-label="Čeština" data-locale="cs-cz">Čeština</a></li><li><a lang="de-de" hreflang="de-de" href="../de-de/index.html" aria-label="Deutsch" data-locale="de-de">Deutsch</a></li><li><a lang="en-us" hreflang="en-us" href="../en-us/index.html" aria-label="English" data-locale="en-us">English</a></li><li><a lang="es-es" hreflang="es-es" href="index.html" aria-label="Español" data-locale="es-es" aria-current="true">Español</a></li><li><a lang="fr-fr" hreflang="fr-fr" href="../fr-fr/index.html" aria-label="Français" data-locale="fr-fr">Français</a></li><li><a lang="id-id" hreflang="id-id" href="../id-id/index.html" aria-label="Bahasa Indonesia" data-locale="id-id">Bahasa Indonesia</a></li><li><a lang="it-it" hreflang="it-it" href="../it-it/index.html" aria-label="Italiano" data-locale="it-it">Italiano</a></li><li><a lang="ja-jp" hreflang="ja-jp" href="../ja-jp/index.html" aria-label="日本語" data-locale="ja-jp">日本語</a></li><li><a lang="ko-kr" hreflang="ko-kr" href="../ko-kr/index.html" aria-label="한국어" data-locale="ko-kr">한국어</a></li><li><a lang="nl-nl" hreflang="nl-nl" href="../nl-nl/index.html" aria-label="Nederlands" data-locale="nl-nl">Nederlands</a></li><li><a lang="pl-pl" hreflang="pl-pl" href="../pl-pl/index.html" aria-label="Polski" data-locale="pl-pl">Polski</a></li><li><a lang="pt-br" hreflang="pt-br" href="../pt-br/index.html" aria-label="Português (Brasil)" data-locale="pt-br">Português (Brasil)</a></li><li><a lang="pt-pt" hreflang="pt-pt" href="../pt-pt/index.html" aria-label="Português (Portugal)" data-locale="pt-pt">Português (Portugal)</a></li><li><a lang="ru-ru" hreflang="ru-ru" href="../ru-ru/index.html" aria-label="Русский" data-locale="ru-ru">Русский</a></li><li><a lang="sv-se" hreflang="sv-se" href="../sv-se/index.html" aria-label="Svenska" data-locale="sv-se">Svenska</a></li><li><a lang="tr-tr" hreflang="tr-tr" href="../tr-tr/index.html" aria-label="Türkçe" data-locale="tr-tr">Türkçe</a></li><li><a lang="uk-ua" hreflang="uk-ua" href="../uk-ua/index.html" aria-label="Українська" data-locale="uk-ua">Українська</a></li><li><a lang="vi-vn" hreflang="vi-vn" href="../vi-vn/index.html" aria-label="Tiếng Việt" data-locale="vi-vn">Tiếng Việt</a></li><li><a lang="zh-cn" hreflang="zh-cn" href="../zh-cn/index.html" aria-label="简体中文" data-locale="zh-cn">简体中文</a></li><li><a lang="zh-tw" hreflang="zh-tw" href="../zh-tw/index.html" aria-label="繁體中文" data-locale="zh-tw">繁體中文</a></li></ul></details></div>
+    <details class="language-menu"><summary aria-label="Idioma: Español"><span lang="es-es">Español</span></summary><ul><li><a lang="cs-cz" hreflang="cs-cz" href="../cs-cz/index.html" aria-label="Čeština" data-locale="cs-cz">Čeština</a></li><li><a lang="de-de" hreflang="de-de" href="../de-de/index.html" aria-label="Deutsch" data-locale="de-de">Deutsch</a></li><li><a lang="en-us" hreflang="en-us" href="../en-us/index.html" aria-label="English" data-locale="en-us">English</a></li><li><a lang="es-es" hreflang="es-es" href="../es-es/index.html" aria-label="Español" data-locale="es-es" aria-current="true">Español</a></li><li><a lang="fr-fr" hreflang="fr-fr" href="../fr-fr/index.html" aria-label="Français" data-locale="fr-fr">Français</a></li><li><a lang="id-id" hreflang="id-id" href="../id-id/index.html" aria-label="Bahasa Indonesia" data-locale="id-id">Bahasa Indonesia</a></li><li><a lang="it-it" hreflang="it-it" href="../it-it/index.html" aria-label="Italiano" data-locale="it-it">Italiano</a></li><li><a lang="ja-jp" hreflang="ja-jp" href="../ja-jp/index.html" aria-label="日本語" data-locale="ja-jp">日本語</a></li><li><a lang="ko-kr" hreflang="ko-kr" href="../ko-kr/index.html" aria-label="한국어" data-locale="ko-kr">한국어</a></li><li><a lang="nl-nl" hreflang="nl-nl" href="../nl-nl/index.html" aria-label="Nederlands" data-locale="nl-nl">Nederlands</a></li><li><a lang="pl-pl" hreflang="pl-pl" href="../pl-pl/index.html" aria-label="Polski" data-locale="pl-pl">Polski</a></li><li><a lang="pt-br" hreflang="pt-br" href="../pt-br/index.html" aria-label="Português (Brasil)" data-locale="pt-br">Português (Brasil)</a></li><li><a lang="pt-pt" hreflang="pt-pt" href="../pt-pt/index.html" aria-label="Português (Portugal)" data-locale="pt-pt">Português (Portugal)</a></li><li><a lang="ru-ru" hreflang="ru-ru" href="../ru-ru/index.html" aria-label="Русский" data-locale="ru-ru">Русский</a></li><li><a lang="sv-se" hreflang="sv-se" href="../sv-se/index.html" aria-label="Svenska" data-locale="sv-se">Svenska</a></li><li><a lang="tr-tr" hreflang="tr-tr" href="../tr-tr/index.html" aria-label="Türkçe" data-locale="tr-tr">Türkçe</a></li><li><a lang="uk-ua" hreflang="uk-ua" href="../uk-ua/index.html" aria-label="Українська" data-locale="uk-ua">Українська</a></li><li><a lang="vi-vn" hreflang="vi-vn" href="../vi-vn/index.html" aria-label="Tiếng Việt" data-locale="vi-vn">Tiếng Việt</a></li><li><a lang="zh-cn" hreflang="zh-cn" href="../zh-cn/index.html" aria-label="简体中文" data-locale="zh-cn">简体中文</a></li><li><a lang="zh-tw" hreflang="zh-tw" href="../zh-tw/index.html" aria-label="繁體中文" data-locale="zh-tw">繁體中文</a></li></ul></details></div>
   </header>
 
   <main id="main">
     <section class="wrap hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow">Mod para Minecraft Edición Java</p>
-        <h1 id="hero-title">Funda tu propio <em>Estado</em></h1>
-        <p class="intro">Funda ciudades, gestiona el tesoro público y negocia con tus vecinos. PoliticsMod añade simulación política y económica a Minecraft.</p>
+        <p class="eyebrow">Un mod para Minecraft: Java Edition</p>
+        <h1 id="hero-title">Construye tu propia <em>nación</em></h1>
+        <p class="intro">Establezca un país, construya ciudades, recauda impuestos y paga salarios, celebra elecciones, aprueba leyes, responde a eventos, elige una ideología y trata con sus vecinos mediante comercio, alianzas o asedios.</p>
         <div class="actions">
-          <a class="button primary" href="#install">Descargar mod</a>
-          <a class="button secondary" href="./wiki/index.html">Abrir wiki</a>
+          <a class="button primary" href="#install">Descargar</a>
+          <a class="button secondary" href="./wiki/start.html">Cómo comenzar</a>
         </div>
-        <p class="hero-note">Servidores de supervivencia, creativos y RP</p>
+        <p class="hero-note">Servidores de supervivencia, creatividad y juegos de rol</p>
       </div>
       <figure class="hero-media">
-        <img src="../../assets/flag.png" alt="Bandera estatal en un asta de bandera en el mundo de Minecraft">
-        <figcaption>Captura de pantalla de la galería <a href="https://modrinth.com/mod/politicsmod/gallery"> PoliticsMod</a></figcaption>
+        <img src="../../assets/flag.png" alt="Bandera de un país en un palo de bandera en Minecraft">
       </figure>
     </section>
 
     <div class="compat">
       <dl class="wrap compat-inner">
-        <div><dt>Minecraft</dt><dd>1.21.1 y 1.20.1</dd></div>
-        <div><dt>Cargador de mods</dt><dd>Fabric, Forge, NeoForge</dd></div>
-        <div><dt>Instalación</dt><dd>Cliente y servidor</dd></div>
+        <div><dt>Minecraft</dt><dd>1.21.1 · 1.20.1</dd></div>
+        <div><dt>Cargador de módulos</dt><dd>Fabric, Forge, NeoForge</dd></div>
+        <div><dt>Instalar en</dt><dd>Cliente y servidor</dd></div>
+        <div><dt>Los idiomas</dt><dd>20</dd></div>
       </dl>
     </div>
 
     <section class="wrap section" id="features" aria-labelledby="features-title">
       <p class="eyebrow">Características</p>
-      <h2 id="features-title">Cómo vive el estado</h2>
-      <div class="feature-grid">
-        <article><h3><a href="./wiki/territory.html">Ciudades y fronteras</a></h3><p>Funda una capital, nombra alcaldes, adjunta fragmentos en el mapa y establece reglas para proteger el territorio.</p></article>
-        <article><h3><a href="./wiki/economy.html">Tesorería y comercio</a></h3><p>Recaudar impuestos, pagar salarios y comerciar con otros países a través del mercado común.</p></article>
-        <article><h3><a href="./wiki/diplomacy.html">Diplomacia</a></h3><p>Abrir embajadas, concluir alianzas y tratados de paz. Las guerras y los asedios cambian los límites del mapa.</p></article>
-        <article><h3><a href="./wiki/government.html">Elecciones y eventos</a></h3><p>Realizar elecciones, aprobar leyes y decidir cómo responder a los disturbios urbanos y otros eventos.</p></article>
-      </div>
+      <h2 id="features-title">Un país que vive su propia vida</h2>
+      <p class="section-lead">PoliticsMod está inspirado en los grandes juegos de estrategia de Paradox y Tropico. Un país tiene tierra, dinero y gente. También es estable o tembloroso, respetado o dudado, y cada número en el menú muestra lo que lo hizo.</p>
+      <div class="feature-grid"><article><h3><a href="./wiki/territory.html">Tierras y ciudades</a></h3><p>Encontró un país con la Piedra Fundadora, agregó ciudades, compró trozos en el mapa y eligió lo que los extraños pueden hacer en su tierra.</p></article><article><h3><a href="./wiki/economy.html">El Tesoro y el mercado</a></h3><p>Bloques de impuestos, salarios y impuestos sobre la renta, carteras personales, un mercado compartido por cada nación, deuda y préstamos entre aliados.</p></article><article><h3><a href="./wiki/realm.html">Estabilidad y prestigio</a></h3><p>La estabilidad, la legitimidad y el prestigio responden a sus decisiones.</p></article><article><h3><a href="./wiki/events.html">Eventos y decisiones</a></h3><p>cosechas, plagas, huelgas, enviados y escándalos que el líder tiene que responder decisiones grandes como un reino o un imperio y metas con recompensas.</p></article><article><h3><a href="./wiki/ideologies.html">Ideologías y partidos</a></h3><p>Cuatro ejes de puntos de vista políticos, una prueba de 20 declaraciones, 13 ideologías reales o 167 zonas nombradas, partidos y aldeanos con sus propios puntos de vista.</p></article><article><h3><a href="./wiki/diplomacy.html">Diplomacia y guerra</a></h3><p>Las alianzas, las embajadas y el libre comercio.</p></article><article><h3><a href="./wiki/citizens.html">Ciudadanos y elecciones</a></h3><p>Líderes, alcaldes y ciudadanos con sus propios derechos, elecciones para líder y alcalde, peticiones y aldeanos que se postulan para alcalde.</p></article><article><h3><a href="./wiki/interface.html">Un menú claro</a></h3><p>Todo está en el menú de países (<kbd>K</kbd>): modos de mapa, un libro mayor con gráficos, noticias, alertas e indicios sobre cada número.</p></article></div>
+      <dl class="stats"><div><dt>acontecimientos</dt><dd>64</dd></div><div><dt>Las decisiones</dt><dd>11</dd></div><div><dt>objetivos</dt><dd>11</dd></div><div><dt>ideologías</dt><dd>13</dd></div><div><dt>zonas denominadas del modo dinámico</dt><dd>167</dd></div><div><dt>configuración del servidor</dt><dd>108</dd></div></dl>
+    </section>
+
+    <section class="wrap section gallery-section" id="gallery" aria-labelledby="gallery-title">
+      <p class="eyebrow">Las capturas de pantalla</p>
+      <h2 id="gallery-title">Cómo se ve.</h2>
+      <div class="gallery"><figure><a href="../../assets/shots/overview.webp"><img src="../../assets/shots/overview.webp" alt="El menú del país: Tesoro, estabilidad, legitimidad, prestigio y ciudades" loading="lazy"></a><figcaption>El menú del país: Tesoro, estabilidad, legitimidad, prestigio y ciudades</figcaption></figure><figure><a href="../../assets/shots/map.webp"><img src="../../assets/shots/map.webp" alt="La pestaña Mapa en modo de disturbios: reclamar tierras, desarrollar ciudades, cambiar los modos de mapa" loading="lazy"></a><figcaption>La pestaña Mapa en modo de disturbios: reclamar tierras, desarrollar ciudades, cambiar los modos de mapa</figcaption></figure><figure><a href="../../assets/shots/ideologies.webp"><img src="../../assets/shots/ideologies.webp" alt="Ideologías: la brújula pintada con las zonas del modo dinámico" loading="lazy"></a><figcaption>Ideologías: la brújula pintada con las zonas del modo dinámico</figcaption></figure><figure><a href="../../assets/shots/events.webp"><img src="../../assets/shots/events.webp" alt="La pestaña Decisiones: un evento espera la respuesta del líder" loading="lazy"></a><figcaption>La pestaña Decisiones: un evento espera la respuesta del líder</figcaption></figure><figure><a href="../../assets/shots/world.webp"><img src="../../assets/shots/world.webp" alt="Bloques políticos en una ciudad: bloques de impuestos, una imprenta, un tribuno, un monumento y un palo de bandera" loading="lazy"></a><figcaption>Bloques políticos en una ciudad: bloques de impuestos, una imprenta, un tribuno, un monumento y un palo de bandera</figcaption></figure><figure><a href="../../assets/shots/settings.webp"><img src="../../assets/shots/settings.webp" alt="La pantalla de configuración: cada configuración del servidor por sección" loading="lazy"></a><figcaption>La pantalla de configuración: cada configuración del servidor por sección</figcaption></figure></div>
+    </section>
+
+    <section class="wrap section" id="loop" aria-labelledby="loop-title">
+      <p class="eyebrow">Cómo se juega</p>
+      <h2 id="loop-title">Un ciclo de un país</h2>
+      <ol class="steps loop"><li><h3>Los impuestos llegan</h3><p>Cada ciclo económico (3 minutos por defecto) los bloques de impuestos, las embajadas y los aldeanos traen dinero, y la tierra, los salarios y los préstamos cuestan.</p></li><li><h3>El país cambia</h3><p>La estabilidad, la legitimidad y el prestigio se mueven, las nuevas tierras se establecen hacia el núcleo, y las ciudades se calman o se inquietan más.</p></li><li><h3>Algo ocurre</h3><p>De vez en cuando llega un evento, y el líder decide cómo responder.</p></li><li><h3>Cambios de vista</h3><p>Los impuestos, las leyes, las guerras y los aliados arrastran al país a lo largo de cuatro ejes políticos.</p></li></ol>
       <aside class="first-step">
-        <div><h3>Primeros pasos en el juego</h3><p>Coloca la Piedra Fundacional en el centro de la zona libre de trozos de 5×5. Haga clic derecho en la piedra e ingrese el nombre del país. Abra el panel de control con la tecla <kbd>K</kbd>.</p></div>
-        <a class="button secondary" href="./wiki/start.html">Inicio rápido</a>
+        <div><h3>Su primer país</h3><p>Crea una piedra fundacional y colocala en el medio de 5 × 5 trozos libres. Haga clic derecho en ella y nombra su país, y luego presione <kbd>K</kbd> para el menú de países.</p></div>
+        <a class="button secondary" href="./wiki/start.html">Guía paso a paso</a>
       </aside>
     </section>
 
     <section class="install section" id="install" aria-labelledby="install-title">
       <div class="wrap">
         <p class="eyebrow">Instalación</p>
-        <h2 id="install-title">Selecciona tu versión</h2>
+        <h2 id="install-title">Elige tu estilo .</h2>
         <div class="install-grid">
           <div class="download-panel">
-            <h3><a href="https://github.com/krona04/politics-mod/releases/tag/v0.5.1">Versión 0.5.1</a></h3>
-            <p class="release-note">Acceso temprano. La mecánica puede cambiar y pueden ocurrir errores.</p>
+            <h3><a href="https://github.com/krona04/politics-mod/releases/tag/v0.5.1">La liberación 0.5.1</a></h3>
+            <p class="release-note">Acceso temprano: la mecánica todavía puede cambiar, y los errores ocurren.</p>
             <table>
-              <thead><tr><th scope="col">Minecraft</th><th scope="col">Cargador de mods</th><th scope="col">Archivo</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">1.21.1</th><td>Fabric</td><td><a href="https://github.com/krona04/politics-mod/releases/download/v0.5.1/politicsmod-fabric-1.21.1-0.5.1.jar" aria-label="Descargar PoliticsMod para Fabric y Minecraft 1.21.1">Descargar <span>.jar</span></a></td></tr>
-                <tr><th scope="row">1.21.1</th><td>NeoForge</td><td><a href="https://github.com/krona04/politics-mod/releases/download/v0.5.1/politicsmod-neoforge-1.21.1-0.5.1.jar" aria-label="Descargar PoliticsMod para NeoForge y Minecraft 1.21.1">Descargar <span>.jar</span></a></td></tr>
-                <tr><th scope="row">1.20.1</th><td>Fabric</td><td><a href="https://github.com/krona04/politics-mod/releases/download/v0.5.1/politicsmod-fabric-1.20.1-0.5.1.jar" aria-label="Descargar PoliticsMod para Fabric y Minecraft 1.20.1">Descargar <span>.jar</span></a></td></tr>
-                <tr><th scope="row">1.20.1</th><td>Forge</td><td><a href="https://github.com/krona04/politics-mod/releases/download/v0.5.1/politicsmod-forge-1.20.1-0.5.1.jar" aria-label="Descargar PoliticsMod para Forge y Minecraft 1.20.1">Descargar <span>.jar</span></a></td></tr>
-              </tbody>
+              <thead><tr><th scope="col">Minecraft</th><th scope="col">Cargador de módulos</th><th scope="col">Archivo</th></tr></thead>
+              <tbody><tr><th scope="row">1.21.1</th><td>Fabric</td><td><a href="https://github.com/krona04/politics-mod/releases/download/v0.5.1/politicsmod-fabric-1.21.1-0.5.1.jar" aria-label="Descargar PoliticsMod para Fabric y Minecraft 1.21.1">Descargar <span>.jar</span></a></td></tr><tr><th scope="row">1.21.1</th><td>NeoForge</td><td><a href="https://github.com/krona04/politics-mod/releases/download/v0.5.1/politicsmod-neoforge-1.21.1-0.5.1.jar" aria-label="Descargar PoliticsMod para NeoForge y Minecraft 1.21.1">Descargar <span>.jar</span></a></td></tr><tr><th scope="row">1.20.1</th><td>Fabric</td><td><a href="https://github.com/krona04/politics-mod/releases/download/v0.5.1/politicsmod-fabric-1.20.1-0.5.1.jar" aria-label="Descargar PoliticsMod para Fabric y Minecraft 1.20.1">Descargar <span>.jar</span></a></td></tr><tr><th scope="row">1.20.1</th><td>Forge</td><td><a href="https://github.com/krona04/politics-mod/releases/download/v0.5.1/politicsmod-forge-1.20.1-0.5.1.jar" aria-label="Descargar PoliticsMod para Forge y Minecraft 1.20.1">Descargar <span>.jar</span></a></td></tr></tbody>
             </table>
             <div class="download-links">
               <a href="./versions.html">Todas las versiones y cambios</a>
@@ -89,9 +94,9 @@
             </div>
           </div>
           <ol class="steps">
-            <li><h3>Seleccione el gestor de arranque</h3><p>Instale Fabric, Forge o NeoForge para su versión de Minecraft y descargue el .jar correspondiente de la tabla.</p></li>
-            <li><h3>Descargar dependencias</h3><p>Agregue <a href="https://modrinth.com/mod/architectury-api">Architectury API</a> y <a href="https://modrinth.com/mod/geckolib">GeckoLib</a> para la misma versión del juego y cargador. Fabric también requiere <a href="https://modrinth.com/mod/fabric-api">Fabric API</a>.</p></li>
-            <li><h3>Transferir archivos a mods</h3><p>Coloca el mod y las dependencias .jar en la carpeta <code>mods</code> de tu perfil de juego. Para jugar en línea, instale los mismos archivos en el servidor y para cada jugador, luego reinicie el juego y el servidor.</p></li>
+            <li><h3>Elige un cargador de módulos</h3><p>Instala Fabric, Forge o NeoForge para tu versión de Minecraft y descarga el archivo correspondiente de la tabla.</p></li>
+            <li><h3>Añadir las dependencias</h3><p>Ponga <a href="https://modrinth.com/mod/architectury-api">Architectury API</a> y <a href="https://modrinth.com/mod/geckolib">GeckoLib</a> para la misma versión del juego y cargador junto a él. Fabric también necesita <a href="https://modrinth.com/mod/fabric-api">Fabric API</a>.</p></li>
+            <li><h3>Copia en mods</h3><p>Pon los archivos en el <code>mods</code> Para el multijugador, el servidor y cada jugador necesitan los mismos archivos.</p></li>
           </ol>
         </div>
       </div>
@@ -99,11 +104,12 @@
   </main>
 
   <footer class="wrap footer">
-    <div><strong>PoliticsMod</strong><span>Autor: Krona04</span></div>
-    <nav aria-label="Enlaces de proyectos">
+    <div><strong>PoliticsMod</strong><span>Fabricado por Krona04</span></div>
+    <nav aria-label="Enlaces del proyecto">
       <a href="./wiki/index.html">Wiki</a>
-      <a href="https://github.com/krona04/politics-mod">Repositorio</a>
-      <a href="https://github.com/krona04/politics-mod/issues">Informar un error</a>
+      <a href="https://github.com/krona04/politics-mod">Código fuente</a>
+      <a href="https://github.com/krona04/politics-mod/issues">Informar de un problema</a>
+      <a href="https://ko-fi.com/krona04">Ko-fi</a>
       <a href="https://github.com/krona04/politics-mod/blob/main/LICENSE.txt">GPL-3.0</a>
     </nav>
   </footer>

@@ -74,8 +74,12 @@ public record EconomySummary(
         if (country.federalTaxRate > 0) for (int gross : cityGross.values()) federal += gross * country.federalTaxRate / 100;
 
         int active = 0;
+        int embassies = 0;
         for (String partner : country.embassyLinks.values()) {
-            if (mgr.getCountry(partner) != null && !mgr.isAtWar(countryName, partner)) active++;
+            if (mgr.getCountry(partner) != null && !mgr.isAtWar(countryName, partner)) {
+                active++;
+                embassies += PoliticsManager.embassyIncome(country, mgr.getCountry(partner));
+            }
         }
 
         String tributeTo = "";
@@ -123,7 +127,7 @@ public record EconomySummary(
                 chunks[0],
                 direct,
                 federal,
-                active * PoliticsManager.embassyIncome(country),
+                embassies,
                 PoliticsManager.upkeep(country, chunks[0]),
                 tributeTo,
                 tributeAmount,

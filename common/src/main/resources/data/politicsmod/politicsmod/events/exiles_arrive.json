@@ -1,0 +1,47 @@
+{
+  "mean_time": 150,
+  "conditions": [
+    {
+      "type": "ideologies_enabled",
+      "hidden": true
+    },
+    {
+      "type": "cities",
+      "min": 1
+    }
+  ],
+  "options": [
+    {
+      "effects": [
+        {
+          "type": "shift_axis",
+          "axis": "diplomacy",
+          "amount": 15
+        },
+        {
+          "type": "modifier",
+          "modifier": "tax_income",
+          "value": 5,
+          "cycles": 60
+        },
+        {
+          "type": "stability",
+          "amount": -5
+        }
+      ]
+    },
+    {
+      "effects": [
+        {
+          "type": "shift_axis",
+          "axis": "diplomacy",
+          "amount": -15
+        },
+        {
+          "type": "stability",
+          "amount": 5
+        }
+      ]
+    }
+  ]
+}

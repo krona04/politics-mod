@@ -21,6 +21,10 @@ public record BorderSettingsPayload(int action) implements CustomPacketPayload {
     /** /politicsmod hud: HUD_CYCLE opens the HUD settings, then one action per ClientHudSettings.Mode in order (0.5.1). */
     public static final int HUD_CYCLE = 2;
     public static final int HUD_MODE_FIRST = 3;
+    /** /politicsmod config: opens the settings screen. */
+    public static final int OPEN_CONFIG = 100;
+    /** Right click on a tribune: the political test. */
+    public static final int OPEN_TEST = 101;
 
     public static final Type<BorderSettingsPayload> TYPE =
             new Type<>(ResourceLocation.fromNamespaceAndPath(Politicsmod.MODID, "border_settings"));
@@ -36,7 +40,11 @@ public record BorderSettingsPayload(int action) implements CustomPacketPayload {
 
     public static void handle(final BorderSettingsPayload payload, final NetworkManager.PacketContext context) {
         context.queue(() -> {
-            if (payload.action() == CYCLE_STYLE) {
+            if (payload.action() == OPEN_TEST) {
+                net.krona.politicsmod.client.IdeologyTestScreen.openAlone();
+            } else if (payload.action() == OPEN_CONFIG) {
+                net.krona.politicsmod.client.config.ConfigScreen.open();
+            } else if (payload.action() == CYCLE_STYLE) {
                 ClientBorderSettings.cycleStyle();
             } else if (payload.action() == HUD_CYCLE) {
                 net.krona.politicsmod.client.ClientHudSettings.openSettings();

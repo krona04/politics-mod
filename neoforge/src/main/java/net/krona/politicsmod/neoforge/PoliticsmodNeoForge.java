@@ -15,12 +15,14 @@ import net.krona.politicsmod.platform.neoforge.PermissionsImpl;
 @Mod(Politicsmod.MODID)
 public final class PoliticsmodNeoForge {
 
-    public PoliticsmodNeoForge() {
+    public PoliticsmodNeoForge(net.neoforged.fml.ModContainer container) {
         Politicsmod.init();
         NeoForge.EVENT_BUS.addListener(PermissionsImpl::onGatherNodes);
 
         if (FMLEnvironment.dist == Dist.CLIENT) {
             PoliticsmodClient.init();
+            // The Config button in the mods list
+            net.krona.politicsmod.neoforge.client.ConfigScreenFactory.register(container);
         }
     }
 }

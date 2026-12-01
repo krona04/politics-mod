@@ -18,6 +18,8 @@ public final class VillagerCitizen {
     public long chunk;
     /** Economy cycle it was last seen in. */
     public long seenCycle;
+    /** Views on the four axes (0.5.2); null until IdeologyService.views makes them up. */
+    public float[] views;
 
     public VillagerCitizen(UUID id, String name, String city, String profession, long chunk, long seenCycle) {
         this.id = id;
@@ -36,12 +38,15 @@ public final class VillagerCitizen {
         t.putString("profession", profession);
         t.putLong("chunk", chunk);
         t.putLong("seen", seenCycle);
+        if (views != null) net.krona.politicsmod.ideology.Views.save(t, "views", views);
         return t;
     }
 
     public static VillagerCitizen load(CompoundTag t) {
         if (!t.hasUUID("id")) return null;
-        return new VillagerCitizen(t.getUUID("id"), t.getString("name"), t.getString("city"), t.getString("profession"),
-                t.getLong("chunk"), t.getLong("seen"));
+        VillagerCitizen v = new VillagerCitizen(t.getUUID("id"), t.getString("name"), t.getString("city"),
+                t.getString("profession"), t.getLong("chunk"), t.getLong("seen"));
+        if (t.contains("views")) v.views = net.krona.politicsmod.ideology.Views.load(t, "views");
+        return v;
     }
 }

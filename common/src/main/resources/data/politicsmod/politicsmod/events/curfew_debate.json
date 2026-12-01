@@ -1,0 +1,42 @@
+{
+  "mean_time": 120,
+  "conditions": [
+    {
+      "type": "ideologies_enabled",
+      "hidden": true
+    }
+  ],
+  "city": true,
+  "options": [
+    {
+      "effects": [
+        {
+          "type": "shift_axis",
+          "axis": "state",
+          "amount": -15
+        },
+        {
+          "type": "city_modifier",
+          "modifier": "unrest",
+          "value": -5,
+          "cycles": 40
+        }
+      ]
+    },
+    {
+      "effects": [
+        {
+          "type": "shift_axis",
+          "axis": "state",
+          "amount": 10
+        },
+        {
+          "type": "city_modifier",
+          "modifier": "unrest",
+          "value": 5,
+          "cycles": 30
+        }
+      ]
+    }
+  ]
+}

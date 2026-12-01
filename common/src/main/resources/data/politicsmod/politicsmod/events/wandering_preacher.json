@@ -1,0 +1,47 @@
+{
+  "mean_time": 150,
+  "conditions": [
+    {
+      "type": "ideologies_enabled",
+      "hidden": true
+    },
+    {
+      "type": "population",
+      "min": 3
+    }
+  ],
+  "options": [
+    {
+      "effects": [
+        {
+          "type": "set_flag",
+          "flag": "faith",
+          "cycles": 600
+        },
+        {
+          "type": "shift_axis",
+          "axis": "society",
+          "amount": -15
+        },
+        {
+          "type": "legitimacy",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "effects": [
+        {
+          "type": "shift_axis",
+          "axis": "society",
+          "amount": 10
+        },
+        {
+          "type": "shift_axis",
+          "axis": "state",
+          "amount": -5
+        }
+      ]
+    }
+  ]
+}

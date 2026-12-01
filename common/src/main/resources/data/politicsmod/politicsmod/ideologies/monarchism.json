@@ -1,0 +1,16 @@
+{
+  "order": 90,
+  "color": "8A4FC4",
+  "position": [
+    10,
+    -35,
+    -55,
+    -80
+  ],
+  "modifiers": {
+    "tax_income": 5,
+    "unrest": 5
+  },
+  "prestige": 3,
+  "min_rank": 1
+}
