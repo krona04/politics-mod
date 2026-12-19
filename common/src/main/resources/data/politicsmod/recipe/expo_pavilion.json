@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BGB",
+    "GFG",
+    "QQQ"
+  ],
+  "key": {
+    "B": {
+      "tag": "minecraft:banners"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "F": {
+      "item": "minecraft:item_frame"
+    },
+    "Q": {
+      "item": "minecraft:quartz_block"
+    }
+  },
+  "result": {
+    "id": "politicsmod:expo_pavilion",
+    "count": 1
+  }
+}

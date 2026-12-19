@@ -67,9 +67,15 @@ public class OverviewTab extends DashboardTab {
         Component save = Component.translatable("gui.politicsmod.overview.save_flag");
         int bw = FlatButton.widthFor(save);
         int by = y + h - 15;
-        urlInput = add(new EditBox(font, x + 1, by + 1, w - bw - 6, 13, Component.literal("URL")));
+        // The flag editor (0.5.3); a link to a picture still works next to it
+        Component design = Component.translatable("gui.politicsmod.overview.design_flag");
+        int dw = FlatButton.widthFor(design) + 6;
+        add(new FlatButton(x, by, dw, 15, design, () -> net.minecraft.client.Minecraft.getInstance().setScreen(
+                new net.krona.politicsmod.client.FlagEditorScreen(screen, screen.countryName(), screen.flagUrl(), motto(),
+                        screen::setFlagUrl, screen::runCommand))).tooltip(Component.translatable("gui.politicsmod.overview.design_flag_hint")));
+        urlInput = add(new EditBox(font, x + dw + 5, by + 1, w - bw - 10 - dw, 13, Component.literal("URL")));
         urlInput.setMaxLength(256);
-        urlInput.setValue(screen.flagUrl() == null ? "" : screen.flagUrl());
+        urlInput.setValue(shownUrl());
         urlInput.setHint(Component.translatable("gui.politicsmod.dashboard.paste_url").withStyle(ChatFormatting.DARK_GRAY));
         btnSaveUrl = add(new FlatButton(x + w - bw, by, bw, 15, save, FlatButton.Style.PRIMARY, () -> {
             screen.setFlagUrl(urlInput.getValue().trim());
@@ -77,9 +83,20 @@ public class OverviewTab extends DashboardTab {
         }));
     }
 
+    /** A link shows in the field; a flag made in the editor does not (its text means nothing to people). */
+    private String shownUrl() {
+        String url = screen.flagUrl();
+        return url == null || net.krona.politicsmod.symbols.FlagDesign.isDesign(url) ? "" : url;
+    }
+
+    private String motto() {
+        CountryDetailsPayload d = details();
+        return d == null || d.statecraft() == null ? "" : d.statecraft().honors().motto();
+    }
+
     @Override
     public void update() {
-        if (btnSaveUrl != null) btnSaveUrl.active = !urlInput.getValue().trim().equals(screen.flagUrl());
+        if (btnSaveUrl != null) btnSaveUrl.active = !urlInput.getValue().trim().equals(shownUrl());
         CountryDetailsPayload d = details();
         boolean show = screen.isLeader() && realmShown() && d.realm().stability() < 3;
         btnStabilize.visible = show;
@@ -113,8 +130,13 @@ public class OverviewTab extends DashboardTab {
         UiKit.text(g, font, Component.literal(screen.countryName()).withStyle(ChatFormatting.BOLD), tx, y + 1, tw, UiKit.ACCENT);
         String capital = d == null || d.capital().isEmpty() ? "—" : d.capital();
         UiKit.text(g, font, Component.translatable("gui.politicsmod.overview.capital", capital), tx, y + 12, tw, UiKit.TEXT_DIM);
-        UiKit.text(g, font, Component.translatable("gui.politicsmod.info.role", CountryDashboardScreen.roleName(screen.playerRole())),
-                tx, y + 23, tw, UiKit.TEXT_DIM);
+        String motto = motto();
+        if (motto.isEmpty()) {
+            UiKit.text(g, font, Component.translatable("gui.politicsmod.info.role", CountryDashboardScreen.roleName(screen.playerRole())),
+                    tx, y + 23, tw, UiKit.TEXT_DIM);
+        } else {
+            UiKit.text(g, font, Component.literal("« " + motto + " »").withStyle(ChatFormatting.ITALIC), tx, y + 23, tw, UiKit.TEXT);
+        }
         if (d == null) {
             loading(g);
             return;

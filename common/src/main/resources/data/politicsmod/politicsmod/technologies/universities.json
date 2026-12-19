@@ -1,0 +1,14 @@
+{
+  "branch": "society",
+  "tier": 3,
+  "order": 24,
+  "cost": 300,
+  "requires": [
+    "libraries",
+    "bureaucracy"
+  ],
+  "modifiers": {
+    "tax_income": 5
+  },
+  "research": 30
+}

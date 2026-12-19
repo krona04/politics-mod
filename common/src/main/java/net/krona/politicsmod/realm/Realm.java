@@ -98,6 +98,7 @@ public final class Realm {
         IdeologyEffects ideology = IdeologyEffects.of(c);
         // Unrest is counted per city, see unrest()
         if (ideology != null && type != ModifierType.UNREST) ideology.explain(type, b);
+        if (type != ModifierType.UNREST) net.krona.politicsmod.tech.TechService.explain(c, type, b);
         long now = System.currentTimeMillis();
         for (TimedModifier m : c.modifiers) {
             if (m.type() == type && !m.expired(now)) b.add(m.value(), "realm.politicsmod.source.named", m.name());
@@ -201,6 +202,7 @@ public final class Realm {
             ideology.explain(ModifierType.UNREST, b);
             IdeologyService.cityUnrest(c, city, b);
         }
+        net.krona.politicsmod.tech.TechService.explain(c, ModifierType.UNREST, b);
         long now = System.currentTimeMillis();
         for (TimedModifier m : c.modifiers) {
             if (m.type() == ModifierType.UNREST && !m.expired(now)) b.add(m.value(), "realm.politicsmod.source.named", m.name());

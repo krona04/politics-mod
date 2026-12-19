@@ -1,0 +1,12 @@
+{
+  "branch": "administration",
+  "tier": 2,
+  "order": 14,
+  "cost": 150,
+  "requires": [
+    "postal_service"
+  ],
+  "modifiers": {
+    "upkeep": -10
+  }
+}

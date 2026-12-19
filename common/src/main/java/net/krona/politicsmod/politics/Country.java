@@ -72,6 +72,10 @@ public class Country {
 
     // Statecraft (0.5.1): rank, events, decisions, goals
     public net.krona.politicsmod.statecraft.CountryStatecraft statecraft = new net.krona.politicsmod.statecraft.CountryStatecraft();
+    /** Orders and awards (0.5.3). */
+    public net.krona.politicsmod.honors.CountryHonors honors = new net.krona.politicsmod.honors.CountryHonors();
+    /** The country's motto, "" for none (0.5.3). */
+    public String motto = "";
     /** Economy cycle the country was founded in; -1 for countries from before 0.5.1. */
     public long foundedCycle = -1;
 
@@ -309,6 +313,8 @@ public class Country {
 
         // Statecraft and villagers
         tag.put("statecraft", statecraft.save());
+        tag.put("honors", honors.save());
+        tag.putString("motto", motto);
         tag.putLong("foundedCycle", foundedCycle);
         ListTag villagerList = new ListTag();
         for (net.krona.politicsmod.villagers.VillagerCitizen v : villagers.values()) villagerList.add(v.save());
@@ -456,6 +462,8 @@ public class Country {
         }
 
         country.statecraft = net.krona.politicsmod.statecraft.CountryStatecraft.load(tag.getCompound("statecraft"));
+        country.honors = net.krona.politicsmod.honors.CountryHonors.load(tag.getCompound("honors"));
+        country.motto = tag.getString("motto");
         country.foundedCycle = tag.contains("foundedCycle") ? tag.getLong("foundedCycle") : -1;
         ListTag villagerList = tag.getList("villagers", Tag.TAG_COMPOUND);
         for (int i = 0; i < villagerList.size(); i++) {

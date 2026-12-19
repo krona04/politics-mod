@@ -1,0 +1,9 @@
+{
+  "branch": "treasury",
+  "tier": 1,
+  "order": 10,
+  "cost": 60,
+  "modifiers": {
+    "tax_income": 5
+  }
+}

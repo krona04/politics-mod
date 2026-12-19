@@ -63,5 +63,9 @@ public final class PoliticsmodClient {
         }, net.krona.politicsmod.registry.ModBlocks.MONUMENT);
         dev.architectury.registry.client.rendering.ColorHandlerRegistry.registerItemColors(
                 (stack, tint) -> tint == 0 ? 0xFFC9A227 : 0xFFFFFFFF, net.krona.politicsmod.registry.ModItems.MONUMENT);
+        // The ribbon of a medal wears its order's colour
+        dev.architectury.registry.client.rendering.ColorHandlerRegistry.registerItemColors(
+                (stack, tint) -> tint == 0 ? 0xFF000000 | net.krona.politicsmod.honors.Medals.color(stack) : 0xFFFFFFFF,
+                net.krona.politicsmod.registry.ModItems.MEDAL);
     }
 }

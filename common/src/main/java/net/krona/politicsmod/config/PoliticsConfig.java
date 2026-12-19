@@ -177,6 +177,19 @@ public final class PoliticsConfig {
     @ConfigDoc("Sieges one country can run at the same time.")
     public int maxSiegesPerCountry = 1;
 
+    // ── World Expo (0.5.3) ───────────────────────────────────────────────
+    @ConfigSection("diplomacy")
+    @ConfigDoc("The World Expo: every few hours countries show exhibits in their pavilions and players vote.")
+    public boolean expoEnabled = true;
+    @ConfigDoc("Economy cycles from the end of one expo to the opening of the next.")
+    public int expoIntervalCycles = 160;
+    @ConfigDoc("How long an expo stays open, economy cycles.")
+    public int expoDurationCycles = 40;
+    @ConfigDoc("Points one player's vote gives a country at the expo.")
+    public int expoVotePoints = 5;
+    @ConfigDoc("Prestige of the winner of an expo; the second gets half, the third a fifth.")
+    public int expoWinnerPrestige = 10;
+
     // ── Debt and loans ───────────────────────────────────────────────────
     @ConfigSection("economy")
     @ConfigDoc("How far a treasury may go below zero, $. Upkeep and loan payments stop at this limit.")
@@ -258,6 +271,8 @@ public final class PoliticsConfig {
     @ConfigSection("statecraft")
     @ConfigDoc("Events, decisions and goals from datapacks. Off: none fire, none can be taken, ranks stay as they are.")
     public boolean statecraftEnabled = true;
+    @ConfigDoc("The reform tree: knowledge points every cycle, reforms that give the country lasting bonuses.")
+    public boolean technologiesEnabled = true;
     @ConfigDoc("At least this many economy cycles between two events of one country (10 = 30 minutes).")
     public int eventMinGapCycles = 10;
     @ConfigDoc("Cycles the leader has to answer an event before its default option happens, unless the event sets its own.")
@@ -304,6 +319,8 @@ public final class PoliticsConfig {
     @ConfigSection("other")
     @ConfigDoc("Give the in-game guide book to every player the first time they join.")
     public boolean giveGuideOnFirstJoin = true;
+    @ConfigDoc("From 19 December to 2 January, the birthday of PoliticsMod: fireworks and a memorial medal for every player once a year.")
+    public boolean anniversaryGifts = true;
 
     // ── Updates ──────────────────────────────────────────────────────────
     @ConfigSection("other")

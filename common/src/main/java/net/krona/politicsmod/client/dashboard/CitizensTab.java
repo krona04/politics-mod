@@ -164,6 +164,7 @@ public class CitizensTab extends DashboardTab {
                 g.drawString(font, Component.translatable("gui.politicsmod.citizens.salary", m.salary()), x + w * 47 / 100, ry + 2, UiKit.WARN, false);
             }
             UiKit.textRight(g, font, CountryDashboardScreen.roleName(m.role()), x + w - 6, ry + 2, roleColor(m.role()));
+            awardRibbons(g, d, m.name(), x + w * 45 / 100 - 12, ry);
             net.krona.politicsmod.ideology.IdeologyView.Person views = d.ideology().person(m.name(), null);
             if (views != null) {
                 int markX = x + w * 45 / 100 - 8;
@@ -176,6 +177,34 @@ public class CitizensTab extends DashboardTab {
             UiKit.textRight(g, font, Component.literal((scroll + 1) + "–" + Math.min(members.size(), scroll + rows) + "/" + members.size()),
                     btnPlayers.getX() - 4, y, UiKit.TEXT_MUTED);
         }
+    }
+
+    /** Small ribbons of a citizen's awards, right-aligned before x; their names and reasons on hover (0.5.3). */
+    private void awardRibbons(GuiGraphics g, CountryDetailsPayload d, String name, int right, int ry) {
+        if (d.statecraft() == null) return;
+        net.krona.politicsmod.honors.HonorsService.View honors = d.statecraft().honors();
+        List<net.krona.politicsmod.honors.CountryHonors.Award> awards = new java.util.ArrayList<>();
+        for (net.krona.politicsmod.honors.CountryHonors.Award a : honors.awards()) if (a.playerName().equals(name)) awards.add(a);
+        if (awards.isEmpty()) return;
+        int shown = Math.min(5, awards.size());
+        int left = right - shown * 4;
+        List<Component> tip = new java.util.ArrayList<>();
+        tip.add(Component.translatable("gui.politicsmod.citizens.awards", name).withStyle(ChatFormatting.GOLD));
+        for (int i = 0; i < awards.size(); i++) {
+            net.krona.politicsmod.honors.CountryHonors.Award a = awards.get(i);
+            net.krona.politicsmod.honors.CountryHonors.Order o = net.krona.politicsmod.honors.HonorsService.orderOf(honors, a.order());
+            int color = o == null ? 0x9AA0AA : o.color();
+            if (i < shown) {
+                int bx = left + i * 4;
+                g.fill(bx, ry + 2, bx + 3, ry + 10, 0xFF000000 | color);
+                g.fill(bx, ry + 8, bx + 3, ry + 10, 0xFFE0B040);
+            }
+            Component line = Component.literal("■ ").withStyle(s -> s.withColor(color))
+                    .append(Component.literal(o == null ? a.order() : o.name()).withStyle(ChatFormatting.WHITE));
+            if (!a.reason().isEmpty()) line = line.copy().append(Component.literal(" — " + a.reason()).withStyle(ChatFormatting.GRAY));
+            tip.add(line);
+        }
+        hover(left, ry, shown * 4, 11, tip);
     }
 
     /** Villagers living in the cities: name, profession and city. They pay a little tax and may run for mayor. */

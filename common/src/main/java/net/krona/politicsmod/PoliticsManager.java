@@ -53,6 +53,10 @@ public class PoliticsManager extends SavedData {
     private final Map<UUID, Wallet>                         wallets      = new HashMap<>();
     private final Map<ChunkPos, Plot>                       plots        = new HashMap<>();
     private final Set<UUID>                                 guideGiven   = new HashSet<>();
+    /** "uuid/age" of players who got the anniversary medal of that birthday of the mod (0.5.3). */
+    private final Set<String>                               anniversaryGiven = new HashSet<>();
+    /** The World Expo (0.5.3). */
+    private net.krona.politicsmod.expo.Expo                 expo = new net.krona.politicsmod.expo.Expo();
     private final List<NewsEntry>                           news         = new ArrayList<>();
     private final List<Loan>                                loans        = new ArrayList<>();
 
@@ -201,6 +205,10 @@ public class PoliticsManager extends SavedData {
             guideList.add(g);
         }
         tag.put("guideGiven", guideList);
+        ListTag anniversaryList = new ListTag();
+        for (String s : anniversaryGiven) anniversaryList.add(net.minecraft.nbt.StringTag.valueOf(s));
+        tag.put("anniversaryGiven", anniversaryList);
+        tag.put("expo", expo.save());
 
         ListTag newsList = new ListTag();
         for (NewsEntry n : news) newsList.add(n.save());
@@ -311,6 +319,9 @@ public class PoliticsManager extends SavedData {
         for (int i = 0; i < guideList.size(); i++) {
             if (guideList.getCompound(i).hasUUID("player")) m.guideGiven.add(guideList.getCompound(i).getUUID("player"));
         }
+        ListTag anniversaryList = tag.getList("anniversaryGiven", Tag.TAG_STRING);
+        for (int i = 0; i < anniversaryList.size(); i++) m.anniversaryGiven.add(anniversaryList.getString(i));
+        m.expo = net.krona.politicsmod.expo.Expo.load(tag.getCompound("expo"));
 
         ListTag newsList = tag.getList("news", Tag.TAG_COMPOUND);
         for (int i = 0; i < newsList.size(); i++) m.news.add(NewsEntry.load(newsList.getCompound(i)));
@@ -616,6 +627,17 @@ public class PoliticsManager extends SavedData {
     // ── GUIDE ────────────────────────────────────────────────────────────
 
     /** True the first time it is called for a player. */
+    public net.krona.politicsmod.expo.Expo expo() {
+        return expo;
+    }
+
+    /** True the first time a player gets the medal of this birthday of the mod. */
+    public boolean markAnniversaryGiven(UUID player, int age) {
+        boolean first = anniversaryGiven.add(player + "/" + age);
+        if (first) setDirty();
+        return first;
+    }
+
     public boolean markGuideGiven(UUID player) {
         boolean first = guideGiven.add(player);
         if (first) setDirty();

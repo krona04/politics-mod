@@ -78,6 +78,10 @@ public final class ModBlocks {
             () -> new net.krona.politicsmod.block.PoliticalBlockTypes.Tribune(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.WOOD).strength(2.0f).sound(SoundType.WOOD).noOcclusion()));
 
+    public static final RegistrySupplier<Block> EXPO_PAVILION = BLOCKS.register("expo_pavilion",
+            () -> new net.krona.politicsmod.block.ExpoPavilionBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.QUARTZ).strength(3.0f).requiresCorrectToolForDrops().noOcclusion()));
+
     public static final RegistrySupplier<Block> MONUMENT = BLOCKS.register("monument",
             () -> new net.krona.politicsmod.block.PoliticalBlockTypes.Monument(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.QUARTZ).strength(4.0f).requiresCorrectToolForDrops().noOcclusion()));

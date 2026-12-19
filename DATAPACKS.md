@@ -221,6 +221,31 @@ used there. Names come from `ideology.<namespace>.<name>.name` or `name`. Zones 
 country's effects follow its position on each axis. Conditions and effects that take an ideology id (`ideology`,
 `set_ideology`, …) use zone ids; the 13 classic ids are zones too.
 
+## Reforms (0.5.3)
+
+```
+data/<namespace>/politicsmod/technologies/<name>.json
+```
+
+```json
+{"branch": "treasury", "tier": 2, "cost": 150, "requires": ["census"], "modifiers": {"tax_income": 5, "embassy_income": 5}}
+```
+
+| Field | Meaning | Default |
+|---|---|---|
+| `branch` | Column of the tree: `treasury`, `administration`, `diplomacy`, `military`, `society` or a branch of your own (it gets a column after them, named by `tech.politicsmod.branch.<branch>`) | required |
+| `tier` | Row of the tree, 1 at the top | 1 |
+| `cost` | Knowledge points it takes | 100 |
+| `requires` | Reforms that must be researched first (lines are drawn within a branch; others show in the tooltip) | none |
+| `modifiers` | What it gives for good: the modifier names of the `modifier` effect | none |
+| `research` | Percent more knowledge points per cycle | 0 |
+| `order` | Position within its tier | 100 |
+
+Names come from `tech.<namespace>.<name>.name` and `.desc`, or `name` and `description`. A country gets knowledge points
+every cycle: 2, plus one per city, one per two levels of development and one per active embassy; `research` adds
+percent on top. The leader picks a reform (`/politicsmod tech research <id>` or the Reforms page of the Decisions
+tab); progress on a reform is kept when the leader switches to another.
+
 ## Testing
 
 `/politicsmod event fire <id> <country>` (operators) starts an event at once. A file with a mistake is skipped. The

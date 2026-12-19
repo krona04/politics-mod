@@ -1,0 +1,9 @@
+{
+  "branch": "administration",
+  "tier": 1,
+  "order": 13,
+  "cost": 60,
+  "modifiers": {
+    "unrest": -3
+  }
+}

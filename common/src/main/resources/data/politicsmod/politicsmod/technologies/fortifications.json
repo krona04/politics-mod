@@ -1,0 +1,9 @@
+{
+  "branch": "military",
+  "tier": 1,
+  "order": 19,
+  "cost": 60,
+  "modifiers": {
+    "siege_defense": 20
+  }
+}

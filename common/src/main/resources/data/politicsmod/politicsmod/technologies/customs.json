@@ -1,0 +1,13 @@
+{
+  "branch": "treasury",
+  "tier": 2,
+  "order": 11,
+  "cost": 150,
+  "requires": [
+    "census"
+  ],
+  "modifiers": {
+    "tax_income": 5,
+    "embassy_income": 5
+  }
+}

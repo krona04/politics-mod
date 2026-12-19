@@ -47,6 +47,7 @@ public final class ModEvents {
                 manager.syncToPlayer(player);
                 ModNetworking.toPlayer(player, net.krona.politicsmod.network.SyncFlagsPayload.of(manager));
                 net.krona.politicsmod.statecraft.StatecraftService.remind(manager, player);
+                net.krona.politicsmod.honors.HonorsService.onJoin(manager, player);
             }
         });
 
@@ -72,6 +73,7 @@ public final class ModEvents {
                     net.krona.politicsmod.commands.RealmCommands.register(dispatcher);
                     net.krona.politicsmod.commands.StatecraftCommands.register(dispatcher);
                     net.krona.politicsmod.commands.IdeologyCommands.register(dispatcher);
+                    net.krona.politicsmod.commands.HonorsCommands.register(dispatcher);
                 });
 
         BlockEvent.BREAK.register(

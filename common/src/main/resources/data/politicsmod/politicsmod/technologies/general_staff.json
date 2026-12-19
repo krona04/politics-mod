@@ -1,0 +1,12 @@
+{
+  "branch": "military",
+  "tier": 3,
+  "order": 21,
+  "cost": 300,
+  "requires": [
+    "standing_army"
+  ],
+  "modifiers": {
+    "siege_defense": 30
+  }
+}

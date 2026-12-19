@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "politicsmod:item/medal_ribbon",
+    "layer1": "politicsmod:item/medal_disc"
+  }
+}

@@ -45,6 +45,9 @@ public final class StatecraftService {
     // ── The cycle ────────────────────────────────────────────────────────
 
     public static void cycle(PoliticsManager mgr) {
+        // The reform tree goes on even with events switched off
+        if (PoliticsConfig.get().technologiesEnabled) net.krona.politicsmod.tech.TechService.cycle(mgr);
+        net.krona.politicsmod.expo.ExpoService.cycle(mgr);
         if (!enabled()) return;
         long cycle = mgr.getCycleCount();
         for (Country c : new ArrayList<>(mgr.getCountries().values())) {
@@ -288,14 +291,22 @@ public final class StatecraftService {
     }
 
     public record View(boolean enabled, int rank, boolean canAnswer, boolean canDecide, List<EventView> events,
-                       List<RecentView> recent, List<DecisionView> decisions, List<GoalView> goals) {
+                       List<RecentView> recent, List<DecisionView> decisions, List<GoalView> goals,
+                       net.krona.politicsmod.tech.TechService.View tech,
+                       net.krona.politicsmod.honors.HonorsService.View honors) {
+    }
+
+    private static net.krona.politicsmod.tech.TechService.View techView(PoliticsManager mgr, Country c, UUID viewer) {
+        return PoliticsConfig.get().technologiesEnabled ? net.krona.politicsmod.tech.TechService.view(mgr, c, viewer)
+                : net.krona.politicsmod.tech.TechService.View.EMPTY;
     }
 
     public static final int AVAILABLE = 0, LOCKED = 1, TAKEN = 2, COOLDOWN = 3;
 
     public static View view(PoliticsManager mgr, Country c, UUID viewer) {
         // Switched off: nothing waits for an answer and nothing can be taken, whatever the country remembers
-        if (!enabled()) return new View(false, c.statecraft.rank, false, false, List.of(), List.of(), List.of(), List.of());
+        if (!enabled()) return new View(false, c.statecraft.rank, false, false, List.of(), List.of(), List.of(), List.of(),
+                techView(mgr, c, viewer), net.krona.politicsmod.honors.HonorsService.view(c));
         long cycle = mgr.getCycleCount();
         int cycleSeconds = PoliticsConfig.get().economyCycleTicks / 20;
         Scope base = new Scope(mgr, c, null);
@@ -353,7 +364,7 @@ public final class StatecraftService {
         goals.sort((a, b) -> Boolean.compare(a.done(), b.done()));
 
         return new View(enabled(), st.rank, mayAnswer(c, viewer), c.getRole(viewer) == CountryRole.LEADER,
-                events, recent, decisions, goals);
+                events, recent, decisions, goals, techView(mgr, c, viewer), net.krona.politicsmod.honors.HonorsService.view(c));
     }
 
     // ── Serialization ────────────────────────────────────────────────────
@@ -402,6 +413,8 @@ public final class StatecraftService {
             b.writeCollection(g.requirements(), Line::write);
             b.writeCollection(g.reward(), Line::write);
         });
+        net.krona.politicsmod.tech.TechService.write(buf, v.tech());
+        net.krona.politicsmod.honors.HonorsService.write(buf, v.honors());
     }
 
     public static View read(net.minecraft.network.FriendlyByteBuf buf) {
@@ -417,6 +430,7 @@ public final class StatecraftService {
                 b.readList(Line::read), b.readList(Line::read)));
         List<GoalView> goals = buf.readList(b -> new GoalView(b.readUtf(), b.readUtf(), b.readUtf(), b.readBoolean(), b.readVarInt(),
                 b.readList(Line::read), b.readList(Line::read)));
-        return new View(enabled, rank, canAnswer, canDecide, events, recent, decisions, goals);
+        return new View(enabled, rank, canAnswer, canDecide, events, recent, decisions, goals,
+                net.krona.politicsmod.tech.TechService.read(buf), net.krona.politicsmod.honors.HonorsService.read(buf));
     }
 }

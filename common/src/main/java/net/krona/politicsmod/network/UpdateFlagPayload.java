@@ -45,7 +45,8 @@ public record UpdateFlagPayload(String countryName, String flagUrl) implements C
                     if (country != null && country.getRole(player.getUUID()) == CountryRole.LEADER) {
 
                         String url = payload.flagUrl().trim();
-                        if (!url.isEmpty() && (url.length() > 256 || !(url.startsWith("https://") || url.startsWith("http://")))) {
+                        boolean design = net.krona.politicsmod.symbols.FlagDesign.parse(url) != null;
+                        if (!url.isEmpty() && !design && (url.length() > 256 || !(url.startsWith("https://") || url.startsWith("http://")))) {
                             player.sendSystemMessage(Component.translatable("message.politicsmod.flag.invalid_url").withStyle(ChatFormatting.RED));
                             return;
                         }

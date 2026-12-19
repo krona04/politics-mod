@@ -51,6 +51,15 @@ public final class ModItems {
     public static final RegistrySupplier<Item> FLAGPOLE = ITEMS.register("flagpole",
             () -> new BlockItem(ModBlocks.FLAGPOLE.get(), new Item.Properties()));
 
+    public static final RegistrySupplier<Item> EXPO_PAVILION = ITEMS.register("expo_pavilion",
+            () -> new BlockItem(ModBlocks.EXPO_PAVILION.get(), new Item.Properties()));
+
+    public static final RegistrySupplier<Item> MEDAL = ITEMS.register("medal",
+            () -> new Item(new Item.Properties().stacksTo(1)));
+
+    public static final RegistrySupplier<Item> ANNIVERSARY_MEDAL = ITEMS.register("anniversary_medal",
+            () -> new Item(new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.EPIC)));
+
     public static final RegistrySupplier<Item> GUIDE_BOOK = ITEMS.register("guide_book",
             () -> new net.krona.politicsmod.item.GuideBookItem(new Item.Properties().stacksTo(1)));
 

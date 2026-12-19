@@ -1,0 +1,13 @@
+{
+  "branch": "society",
+  "tier": 2,
+  "order": 23,
+  "cost": 150,
+  "requires": [
+    "schools"
+  ],
+  "modifiers": {
+    "unrest": -2
+  },
+  "research": 20
+}

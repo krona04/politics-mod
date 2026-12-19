@@ -1,0 +1,13 @@
+{
+  "branch": "treasury",
+  "tier": 3,
+  "order": 12,
+  "cost": 300,
+  "requires": [
+    "customs"
+  ],
+  "modifiers": {
+    "tax_income": 10,
+    "upkeep": -10
+  }
+}

@@ -29,6 +29,8 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.VAULT_BLOCK.get());
                         output.accept(ModItems.TRADE_WAREHOUSE.get());
                         output.accept(ModItems.FLAGPOLE.get());
+                        output.accept(ModItems.EXPO_PAVILION.get());
+                        output.accept(ModItems.ANNIVERSARY_MEDAL.get());
                         output.accept(ModItems.PARTY_HEADQUARTERS.get());
                         output.accept(ModItems.PRINTING_PRESS.get());
                         output.accept(ModItems.TRIBUNE.get());

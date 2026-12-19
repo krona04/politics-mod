@@ -1,0 +1,13 @@
+{
+  "branch": "military",
+  "tier": 2,
+  "order": 20,
+  "cost": 150,
+  "requires": [
+    "fortifications"
+  ],
+  "modifiers": {
+    "siege_defense": 20,
+    "unrest": -2
+  }
+}

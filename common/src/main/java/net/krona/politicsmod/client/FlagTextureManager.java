@@ -44,6 +44,7 @@ public class FlagTextureManager {
         if (url == null || url.isEmpty()) return null;
         ResourceLocation cached = TEXTURE_CACHE.get(url);
         if (cached != null) return cached;
+        if (net.krona.politicsmod.symbols.FlagDesign.isDesign(url)) return drawDesign(url);
 
         Long started = LOADING.get(url);
         if (started != null && System.currentTimeMillis() - started < RETRY_MS) return null;
@@ -73,6 +74,26 @@ public class FlagTextureManager {
                 Politicsmod.LOGGER.warn("Could not load flag {}: {}", urlString, e.toString());
             }
         });
+    }
+
+    /** A flag made in the editor (0.5.3) is drawn here, not downloaded. */
+    private static ResourceLocation drawDesign(String flag) {
+        net.krona.politicsmod.symbols.FlagDesign design = net.krona.politicsmod.symbols.FlagDesign.parse(flag);
+        if (design == null) return null;
+        int[] px = design.render();
+        int w = net.krona.politicsmod.symbols.FlagDesign.WIDTH, h = net.krona.politicsmod.symbols.FlagDesign.HEIGHT;
+        NativeImage image = new NativeImage(w, h, false);
+        for (int y = 0; y < h; y++) {
+            for (int x = 0; x < w; x++) {
+                int c = px[y * w + x];
+                // NativeImage stores ABGR
+                image.setPixelRGBA(x, y, (c & 0xFF00FF00) | ((c >> 16) & 0xFF) | ((c & 0xFF) << 16));
+            }
+        }
+        ResourceLocation id = ResourceLocation.fromNamespaceAndPath("politicsmod", "flags/design_" + Integer.toHexString(flag.hashCode()));
+        Minecraft.getInstance().getTextureManager().register(id, new DynamicTexture(image));
+        TEXTURE_CACHE.put(flag, id);
+        return id;
     }
 
     /** GET with redirects followed by hand: HttpURLConnection does not follow http → https on its own. */

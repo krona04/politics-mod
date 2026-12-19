@@ -1,0 +1,13 @@
+{
+  "branch": "diplomacy",
+  "tier": 3,
+  "order": 18,
+  "cost": 300,
+  "requires": [
+    "consulates"
+  ],
+  "modifiers": {
+    "embassy_income": 10,
+    "siege_defense": 10
+  }
+}

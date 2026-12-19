@@ -1,0 +1,9 @@
+{
+  "branch": "diplomacy",
+  "tier": 1,
+  "order": 16,
+  "cost": 60,
+  "modifiers": {
+    "embassy_income": 10
+  }
+}

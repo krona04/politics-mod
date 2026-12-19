@@ -45,6 +45,12 @@ public final class CountryStatecraft {
     public final Map<String, Long> flags = new HashMap<>();
     /** Cycle of the last event that fired, to space them out. */
     public long lastEventCycle = -1_000_000L;
+    /** Researched reforms of the tree (0.5.3), in the order they were researched. */
+    public final Set<String> techs = new LinkedHashSet<>();
+    /** The reform being researched, "" for none. */
+    public String researching = "";
+    /** Knowledge points put into reforms not yet researched; kept when the leader switches. */
+    public final Map<String, Integer> techProgress = new HashMap<>();
 
     public boolean hasFlag(String flag, long cycle) {
         Long end = flags.get(flag);
@@ -88,6 +94,13 @@ public final class CountryStatecraft {
         ListTag active = new ListTag();
         for (String g : goalsActive) active.add(StringTag.valueOf(g));
         t.put("goalsActive", active);
+        ListTag techList = new ListTag();
+        for (String id : techs) techList.add(StringTag.valueOf(id));
+        t.put("techs", techList);
+        t.putString("researching", researching);
+        CompoundTag progress = new CompoundTag();
+        for (Map.Entry<String, Integer> e : techProgress.entrySet()) progress.putInt(e.getKey(), e.getValue());
+        t.put("techProgress", progress);
         return t;
     }
 
@@ -113,6 +126,11 @@ public final class CountryStatecraft {
         readLongMap(t.getCompound("flags"), s.flags);
         ListTag active = t.getList("goalsActive", Tag.TAG_STRING);
         for (int i = 0; i < active.size(); i++) s.goalsActive.add(active.getString(i));
+        ListTag techList = t.getList("techs", Tag.TAG_STRING);
+        for (int i = 0; i < techList.size(); i++) s.techs.add(techList.getString(i));
+        s.researching = t.getString("researching");
+        CompoundTag progress = t.getCompound("techProgress");
+        for (String key : progress.getAllKeys()) s.techProgress.put(key, progress.getInt(key));
         return s;
     }
 

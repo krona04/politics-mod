@@ -1,0 +1,13 @@
+{
+  "branch": "administration",
+  "tier": 3,
+  "order": 15,
+  "cost": 300,
+  "requires": [
+    "bureaucracy"
+  ],
+  "modifiers": {
+    "unrest": -5,
+    "land_price": -10
+  }
+}

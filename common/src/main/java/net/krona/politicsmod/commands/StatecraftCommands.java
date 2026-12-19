@@ -72,6 +72,21 @@ public final class StatecraftCommands {
             .then(Commands.literal("goals")
                 .requires(src -> Permissions.command(src, "statecraft"))
                 .executes(StatecraftCommands::listGoals))
+            .then(Commands.literal("tech")
+                .requires(src -> Permissions.command(src, "statecraft"))
+                .executes(StatecraftCommands::listTech)
+                .then(Commands.literal("list").executes(StatecraftCommands::listTech))
+                .then(Commands.literal("research")
+                    .then(Commands.argument("id", ResourceLocationArgument.id())
+                        .suggests((ctx, b) -> SharedSuggestionProvider.suggest(net.krona.politicsmod.tech.Technologies.all().stream()
+                                .map(net.krona.politicsmod.tech.Technology::id), b))
+                        .executes(ctx -> {
+                            ServerPlayer p = ctx.getSource().getPlayerOrException();
+                            PoliticsManager mgr = PoliticsManager.get(p.level());
+                            if (mgr == null) return 0;
+                            return net.krona.politicsmod.tech.TechService.research(mgr, p,
+                                    ResourceLocationArgument.getId(ctx, "id").toString());
+                        }))))
             .then(Commands.literal("hud")
                 .requires(src -> Permissions.command(src, "hud"))
                 .executes(ctx -> hud(ctx, BorderSettingsPayload.HUD_CYCLE))
@@ -284,6 +299,38 @@ public final class StatecraftCommands {
             all.addAll(g.reward());
             m.player.sendSystemMessage(hoverLines(line, all, Component.translatable(g.desc(), m.country.getName(), "")
                     .withStyle(ChatFormatting.WHITE)));
+        }
+        return 1;
+    }
+
+    private static int listTech(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+        Mine m = mine(ctx);
+        if (m == null) return 0;
+        net.krona.politicsmod.tech.TechService.View v = net.krona.politicsmod.tech.TechService.view(m.mgr, m.country, m.player.getUUID());
+        m.player.sendSystemMessage(Component.translatable("message.politicsmod.tech.points", v.points().total())
+                .withStyle(ChatFormatting.GOLD));
+        for (net.krona.politicsmod.tech.TechService.Node n : v.nodes()) {
+            ChatFormatting color = switch (n.state()) {
+                case net.krona.politicsmod.tech.TechService.DONE -> ChatFormatting.GREEN;
+                case net.krona.politicsmod.tech.TechService.RESEARCHING -> ChatFormatting.AQUA;
+                case net.krona.politicsmod.tech.TechService.AVAILABLE -> ChatFormatting.WHITE;
+                default -> ChatFormatting.DARK_GRAY;
+            };
+            String mark = switch (n.state()) {
+                case net.krona.politicsmod.tech.TechService.DONE -> "✔ ";
+                case net.krona.politicsmod.tech.TechService.RESEARCHING -> "▶ ";
+                default -> "◇ ";
+            };
+            MutableComponent line = Component.literal(mark).withStyle(color).append(Component.translatable(n.name()).withStyle(color))
+                    .append(Component.literal("  " + n.progress() + "/" + n.cost()).withStyle(ChatFormatting.GRAY));
+            if (v.canResearch() && n.state() == net.krona.politicsmod.tech.TechService.AVAILABLE) {
+                line.append(Component.literal(" ")).append(Component.translatable("message.politicsmod.tech.research_link")
+                        .withStyle(s -> s.withColor(ChatFormatting.AQUA).withUnderlined(true)
+                                .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/politicsmod tech research " + n.id()))));
+            }
+            List<Line> all = new ArrayList<>(n.requires());
+            all.addAll(n.effects());
+            m.player.sendSystemMessage(hoverLines(line, all, Component.translatable(n.desc()).withStyle(ChatFormatting.WHITE)));
         }
         return 1;
     }
