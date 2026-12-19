@@ -33,7 +33,7 @@
     <form class="version-filters" aria-label="釋放過濾器" hidden>
       <div><label for="minecraft">我的世界版本</label><select name="minecraft" id="minecraft"><option value="">所有版本</option><option value="1.21.1">1.21.1</option><option value="1.20.1">1.20.1</option></select></div>
       <div><label for="loader">模組載入器</label><select name="loader" id="loader"><option value="">所有裝載機</option><option value="fabric">Fabric</option><option value="forge">Forge</option><option value="neoforge">NeoForge</option></select></div>
-      <div><label for="release">政治模組版本</label><select name="release" id="release"><option value="">所有版本</option><option value="v0-5-2">0.5.2</option><option value="v0-5-1">0.5.1</option><option value="v0-5">0.5</option><option value="v0-4-1">0.4.1</option><option value="v0-4">0.4</option><option value="v0-3">0.3</option><option value="v0-2">0.2</option><option value="v0-1">0.1</option></select></div>
+      <div><label for="release">政治模組版本</label><select name="release" id="release"><option value="">所有版本</option><option value="v0-5-3">0.5.3</option><option value="v0-5-2">0.5.2</option><option value="v0-5-1">0.5.1</option><option value="v0-5">0.5</option><option value="v0-4-1">0.4.1</option><option value="v0-4">0.4</option><option value="v0-3">0.3</option><option value="v0-2">0.2</option><option value="v0-1">0.1</option></select></div>
       <button type="reset" class="button secondary">重置</button>
     </form>
     <div class="versions-subhead">
@@ -42,14 +42,27 @@
     </div>
     <div class="empty-releases" hidden><p>這些過濾器沒有組件。選擇其他版本或重置過濾器。</p></div>
     <div class="release-list">
+      <article id="v0-5-3" class="release-card" data-release="v0-5-3" aria-labelledby="title-v0-5-3">
+        <header class="release-header">
+          <div class="release-meta"><time datetime="2026-12-19">2026-12-19</time><span class="release-badge">最新發布</span></div>
+          <h2 id="title-v0-5-3">PoliticsMod 0.5.3</h2>
+          <p>一周年</p>
+        </header>
+        <ul class="release-files" aria-label="檔案下載"><li data-build data-minecraft="1.20.1" data-loader="fabric"><span><strong>Fabric</strong><span class="build-mc">Minecraft 1.20.1</span></span><a href="https://github.com/krona04/politics-mod/releases/download/v0.5.3/politicsmod-fabric-1.20.1-0.5.3.jar" aria-label="下載適用於 Fabric 和 Minecraft 1.20.1 的 PoliticsMod 0.5.3" title="politicsmod-fabric-1.20.1-0.5.3.jar">下載.jar</a></li><li data-build data-minecraft="1.21.1" data-loader="fabric"><span><strong>Fabric</strong><span class="build-mc">Minecraft 1.21.1</span></span><a href="https://github.com/krona04/politics-mod/releases/download/v0.5.3/politicsmod-fabric-1.21.1-0.5.3.jar" aria-label="下載適用於 Fabric 和 Minecraft 1.21.1 的 PoliticsMod 0.5.3" title="politicsmod-fabric-1.21.1-0.5.3.jar">下載.jar</a></li><li data-build data-minecraft="1.20.1" data-loader="forge"><span><strong>Forge</strong><span class="build-mc">Minecraft 1.20.1</span></span><a href="https://github.com/krona04/politics-mod/releases/download/v0.5.3/politicsmod-forge-1.20.1-0.5.3.jar" aria-label="下載適用於 Forge 和 Minecraft 1.20.1 的 PoliticsMod 0.5.3" title="politicsmod-forge-1.20.1-0.5.3.jar">下載.jar</a></li><li data-build data-minecraft="1.21.1" data-loader="neoforge"><span><strong>NeoForge</strong><span class="build-mc">Minecraft 1.21.1</span></span><a href="https://github.com/krona04/politics-mod/releases/download/v0.5.3/politicsmod-neoforge-1.21.1-0.5.3.jar" aria-label="下載 NeoForge 和 Minecraft 1.21.1 的 PoliticsMod 0.5.3" title="politicsmod-neoforge-1.21.1-0.5.3.jar">下載.jar</a></li></ul>
+        <details class="release-changes" open>
+          <summary>變更日誌</summary>
+          <ul><li>週年版本：PoliticsMod 一歲了。</li><li>改革：五個分支共 15 項改革，用知識點數研究。</li><li>勳章：領袖設立勳章，並附上理由授予公民。</li><li>帶圖層和徽記的國旗編輯器，以及國家格言。</li><li>世界博覽會：展館、稀有物品積分、玩家投票和冠軍獎勵。</li><li>12 月 19 日至 1 月 2 日的生日紀念章和煙火。</li><li>所有新內容均已翻譯為全部 20 種語言。</li></ul>
+          <a href="https://github.com/krona04/politics-mod/releases/tag/v0.5.3">GitHub 上的完整更改列表</a>
+        </details>
+      </article>
       <article id="v0-5-2" class="release-card" data-release="v0-5-2" aria-labelledby="title-v0-5-2">
         <header class="release-header">
-          <div class="release-meta"><time datetime="2026-12-01">2026-12-01</time><span class="release-badge">最新發布</span></div>
+          <div class="release-meta"><time datetime="2026-12-01">2026-12-01</time></div>
           <h2 id="title-v0-5-2">PoliticsMod 0.5.2</h2>
           <p>意識形態</p>
         </header>
         <ul class="release-files" aria-label="檔案下載"><li data-build data-minecraft="1.20.1" data-loader="fabric"><span><strong>Fabric</strong><span class="build-mc">Minecraft 1.20.1</span></span><a href="https://github.com/krona04/politics-mod/releases/download/v0.5.2/politicsmod-fabric-1.20.1-0.5.2.jar" aria-label="下載適用於 Fabric 和 Minecraft 1.20.1 的 PoliticsMod 0.5.2" title="politicsmod-fabric-1.20.1-0.5.2.jar">下載.jar</a></li><li data-build data-minecraft="1.21.1" data-loader="fabric"><span><strong>Fabric</strong><span class="build-mc">Minecraft 1.21.1</span></span><a href="https://github.com/krona04/politics-mod/releases/download/v0.5.2/politicsmod-fabric-1.21.1-0.5.2.jar" aria-label="下載適用於 Fabric 和 Minecraft 1.21.1 的 PoliticsMod 0.5.2" title="politicsmod-fabric-1.21.1-0.5.2.jar">下載.jar</a></li><li data-build data-minecraft="1.20.1" data-loader="forge"><span><strong>Forge</strong><span class="build-mc">Minecraft 1.20.1</span></span><a href="https://github.com/krona04/politics-mod/releases/download/v0.5.2/politicsmod-forge-1.20.1-0.5.2.jar" aria-label="下載適用於 Forge 和 Minecraft 1.20.1 的 PoliticsMod 0.5.2" title="politicsmod-forge-1.20.1-0.5.2.jar">下載.jar</a></li><li data-build data-minecraft="1.21.1" data-loader="neoforge"><span><strong>NeoForge</strong><span class="build-mc">Minecraft 1.21.1</span></span><a href="https://github.com/krona04/politics-mod/releases/download/v0.5.2/politicsmod-neoforge-1.21.1-0.5.2.jar" aria-label="下載 NeoForge 和 Minecraft 1.21.1 的 PoliticsMod 0.5.2" title="politicsmod-neoforge-1.21.1-0.5.2.jar">下載.jar</a></li></ul>
-        <details class="release-changes" open>
+        <details class="release-changes">
           <summary>變更日誌</summary>
           <ul><li>國家和人民現在在四條軸上擁有政治觀點。法律、稅收、戰爭和同盟會推動國家移動，每次變化都有解釋。</li><li>十三種真實的意識形態，各有加成與懲罰。領袖可以宣布官方路線。</li><li>全新的動態模式：167 個以真實政治流派命名的區域，以及隨國家精確立場變化的效果。</li><li>由 20 條陳述組成的政治測試、玩家政黨、有觀點的村民，以及有關意識形態的事件和決議。</li><li>整個模組的設定畫面，以及設定檔中每個值上方的註解。</li><li>所有新內容都已翻譯成全部 20 種語言。</li></ul>
           <a href="https://github.com/krona04/politics-mod/releases/tag/v0.5.2">GitHub 上的完整更改列表</a>
